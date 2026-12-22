@@ -1,0 +1,154 @@
+// Tes logika: penyimpanan, perhitungan progres, terjemahan, dan data materi.
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import levels from '../data/levels.json';
+import units from '../data/units.json';
+import { vocabulary } from '../data/vocabulary/index.js';
+import { buildVocabularyQuiz, isLowScore } from '../utils/quiz.js';
+import { SKILLS } from '../data/constants.js';
+import { dictionaries, translate } from '../i18n/translate.js';
+import { BACKUP_KEY, STORAGE_KEY, createDefaultData, detectLanguage, loadData, sanitizeData, saveData } from '../services/storage.js';
+import { countLevelSteps, countStepsDone, countToday, getCurrentUnit, getDayPart, getLastScore, getNextStep, getRelativeDay } from '../utils/progress.js';
+
+const record = (changes) => ({ skill: 'vocabulary', level: 'A2', step: 1, at: '2026-12-22T10:00:00', ...changes });
+
+afterEach(() => vi.restoreAllMocks());
+
+describe('penyimpanan', () => {
+  it('memulai dengan data kosong untuk pengguna baru', () => {
+    const { data, status } = loadData();
+    expect(status).toBe('new');
+    expect(data.records).toEqual([]);
+    expect(data.settings.level).toBeNull();
+  });
+
+  it('membaca kembali data yang disimpan', () => {
+    const data = createDefaultData();
+    data.settings = { language: 'id', name: 'Rani', level: 'B1', goal: 5, onboarded: true };
+    data.records = [record()];
+    expect(saveData(data)).toBe(true);
+    expect(loadData()).toEqual({ data, status: 'ok' });
+  });
+
+  it('mengganti nilai yang tidak masuk akal dan mempertahankan yang benar', () => {
+    const data = sanitizeData({
+      settings: { language: 'fr', name: 'x'.repeat(99), level: 'Z9', goal: 100, onboarded: true },
+      records: [record(), record({ step: 9 }), record({ skill: 'dance' }), record({ at: 'kemarin' }), record({ score: { correct: 13, total: 12 } }), null],
+      favorites: ['ripe', 7],
+    });
+    expect(['en', 'id']).toContain(data.settings.language);
+    expect(data.settings).toMatchObject({ level: null, goal: 3, onboarded: false });
+    expect(data.settings.name).toHaveLength(30);
+    expect(data.records).toEqual([record()]);
+    expect(data.favorites).toEqual(['ripe']);
+  });
+
+  it('membuat salinan kalau data rusak', () => {
+    window.localStorage.setItem(STORAGE_KEY, '{rusak');
+    expect(loadData().status).toBe('unreadable');
+    expect(window.localStorage.getItem(BACKUP_KEY)).toBe('{rusak');
+  });
+
+  it('melaporkan gagal kalau penyimpanan diblokir', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    expect(loadData().status).toBe('blocked');
+    expect(saveData(createDefaultData())).toBe(false);
+  });
+
+  it('mengikuti bahasa browser', () => {
+    expect(detectLanguage('id-ID')).toBe('id');
+    expect(detectLanguage('en-US')).toBe('en');
+    expect(detectLanguage('')).toBe('en');
+  });
+});
+
+describe('progres', () => {
+  const records = [record(), record(), record({ step: 2 }), record({ level: 'B1' }), record({ skill: 'grammar', at: '2026-12-21T23:59:00' })];
+
+  it('mengulang langkah yang sama tidak menambah langkah selesai', () => {
+    expect(countStepsDone(records, 'A2', 'vocabulary')).toBe(2);
+    expect(countLevelSteps(records, 'A2')).toBe(3);
+  });
+
+  it('hanya menghitung aktivitas hari ini', () => {
+    expect(countToday(records, new Date('2026-12-22T20:00:00'))).toBe(4);
+    expect(countToday(records, new Date('2026-12-23T00:01:00'))).toBe(0);
+  });
+
+  it('menentukan langkah dan unit berikutnya', () => {
+    const unit = { level: 'A2', skill: 'vocabulary' };
+    const grammar = { level: 'A2', skill: 'grammar' };
+    expect(getNextStep([], unit)).toBe(1);
+    expect(getNextStep(records, unit)).toBe(3);
+    expect(getNextStep([1, 2, 3, 4].map((step) => record({ step })), unit)).toBeNull();
+    expect(getCurrentUnit([], [unit, grammar])).toBe(unit);
+    expect(getCurrentUnit(records, [unit, grammar])).toBe(grammar);
+    expect(getCurrentUnit([1, 2, 3, 4].map((step) => record({ step })), [unit])).toBeNull();
+    const score = { correct: 9, total: 12 };
+    expect(getLastScore([record({ step: 4, score }), record()], unit)).toBe(score);
+  });
+
+  it('mengenali hari ini dan kemarin', () => {
+    const now = new Date('2026-12-22T00:05:00');
+    expect(['2026-12-22T00:01:00', '2026-12-21T23:59:00', '2026-12-20T12:00:00'].map((at) => getRelativeDay(at, now))).toEqual(['today', 'yesterday', null]);
+  });
+
+  it('menentukan sapaan menurut jam', () => {
+    expect([3, 4, 10, 11, 14, 15, 17, 18].map(getDayPart)).toEqual(['evening', 'morning', 'morning', 'midday', 'midday', 'afternoon', 'afternoon', 'evening']);
+  });
+});
+
+describe('terjemahan', () => {
+  it('punya kunci dan isian yang sama di kedua bahasa', () => {
+    expect(Object.keys(dictionaries.id)).toEqual(Object.keys(dictionaries.en));
+    const slots = (text) => (text.match(/\{\w+\}/g) ?? []).sort();
+    for (const key of Object.keys(dictionaries.en)) expect(slots(dictionaries.id[key]), key).toEqual(slots(dictionaries.en[key]));
+  });
+
+  it('mengisi angka dan memakai bentuk tunggal', () => {
+    expect(translate('en', 'goal.count', { count: 1 })).toBe('1 activity a day');
+    expect(translate('en', 'goal.count', { count: 3 })).toBe('3 activities a day');
+    expect(translate('id', 'goal.count', { count: 3 })).toBe('3 aktivitas sehari');
+  });
+});
+
+describe('data materi', () => {
+  it('punya 4 unit untuk setiap level, lengkap dalam dua bahasa', () => {
+    expect(units).toHaveLength(levels.length * SKILLS.length);
+    for (const level of levels) expect(units.filter((u) => u.level === level.code).map((u) => u.skill)).toEqual(SKILLS);
+    for (const unit of units) for (const text of [unit.title, unit.aim]) expect(text.en && text.id, unit.id).toBeTruthy();
+  });
+
+  it('punya 12 kata lengkap di setiap level, tanpa kata atau arti yang sama', () => {
+    expect(Object.keys(vocabulary)).toEqual(units.filter((u) => u.skill === 'vocabulary').map((u) => u.id));
+    for (const words of Object.values(vocabulary)) {
+      expect(words).toHaveLength(12);
+      expect(new Set(words.map((w) => w.meaning.en)).size).toBe(12);
+      expect(new Set(words.map((w) => w.meaning.id)).size).toBe(12);
+      for (const w of words) {
+        expect(w.example && w.translation.id, w.word).toBeTruthy();
+        expect(dictionaries.en[`pos.${w.pos}`], w.pos).toBeTruthy();
+      }
+    }
+    const all = Object.values(vocabulary).flat().map((w) => w.word);
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+describe('kuis', () => {
+  it('membuat satu soal per kata dengan empat pilihan berbeda dan satu jawaban benar', () => {
+    for (const words of Object.values(vocabulary)) {
+      const quiz = buildVocabularyQuiz(words);
+      expect(new Set(quiz.map((q) => q.item)).size).toBe(12);
+      for (const { item, options } of quiz) {
+        expect(new Set(options).size).toBe(4);
+        expect(options).toContain(item);
+      }
+    }
+  });
+
+  it('memakai batas 60%', () => {
+    expect(isLowScore(7, 12)).toBe(true);
+    expect(isLowScore(8, 12)).toBe(false);
+  });
+});

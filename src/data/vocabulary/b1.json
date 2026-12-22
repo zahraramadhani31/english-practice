@@ -1,0 +1,146 @@
+[
+  {
+    "word": "deadline",
+    "pos": "noun",
+    "meaning": {
+      "en": "The last day or time to finish something",
+      "id": "Tenggat waktu"
+    },
+    "example": "The deadline for this report is Friday.",
+    "translation": {
+      "id": "Tenggat laporan ini hari Jumat."
+    }
+  },
+  {
+    "word": "assignment",
+    "pos": "noun",
+    "meaning": {
+      "en": "Work that a teacher gives you to do",
+      "id": "Tugas kuliah"
+    },
+    "example": "I have two assignments this week.",
+    "translation": {
+      "id": "Saya punya dua tugas minggu ini."
+    }
+  },
+  {
+    "word": "coworker",
+    "pos": "noun",
+    "meaning": {
+      "en": "A person who works with you",
+      "id": "Rekan kerja"
+    },
+    "example": "My coworker helped me with the presentation.",
+    "translation": {
+      "id": "Rekan kerja saya membantu presentasi saya."
+    }
+  },
+  {
+    "word": "schedule",
+    "pos": "noun",
+    "meaning": {
+      "en": "A plan that shows when things will happen",
+      "id": "Jadwal"
+    },
+    "example": "Let me check my schedule first.",
+    "translation": {
+      "id": "Saya cek jadwal dulu, ya."
+    }
+  },
+  {
+    "word": "feedback",
+    "pos": "noun",
+    "meaning": {
+      "en": "Comments that help you improve",
+      "id": "Masukan"
+    },
+    "example": "My supervisor gave me useful feedback.",
+    "translation": {
+      "id": "Atasan saya memberi masukan yang berguna."
+    }
+  },
+  {
+    "word": "teamwork",
+    "pos": "noun",
+    "meaning": {
+      "en": "Working well together as a group",
+      "id": "Kerja sama tim"
+    },
+    "example": "Good teamwork saved us a lot of time.",
+    "translation": {
+      "id": "Kerja sama tim yang baik menghemat banyak waktu kami."
+    }
+  },
+  {
+    "word": "experience",
+    "pos": "noun",
+    "meaning": {
+      "en": "Knowledge you get from doing something",
+      "id": "Pengalaman"
+    },
+    "example": "He has three years of experience in sales.",
+    "translation": {
+      "id": "Dia punya pengalaman tiga tahun di bidang penjualan."
+    }
+  },
+  {
+    "word": "postpone",
+    "pos": "verb",
+    "meaning": {
+      "en": "To move an event to a later time",
+      "id": "Menunda"
+    },
+    "example": "They postponed the meeting until Monday.",
+    "translation": {
+      "id": "Mereka menunda rapat sampai hari Senin."
+    }
+  },
+  {
+    "word": "apply for",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To ask for a job or a place at a school, usually in writing",
+      "id": "Melamar atau mendaftar"
+    },
+    "example": "I’m going to apply for an internship.",
+    "translation": {
+      "id": "Saya akan melamar magang."
+    }
+  },
+  {
+    "word": "meet the deadline",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To finish work on time",
+      "id": "Selesai sebelum tenggat"
+    },
+    "example": "We worked late to meet the deadline.",
+    "translation": {
+      "id": "Kami bekerja sampai malam supaya selesai sebelum tenggat."
+    }
+  },
+  {
+    "word": "take notes",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To write down important points",
+      "id": "Mencatat"
+    },
+    "example": "She always takes notes in class.",
+    "translation": {
+      "id": "Dia selalu mencatat di kelas."
+    }
+  },
+  {
+    "word": "be responsible for",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To have the job of taking care of something",
+      "id": "Bertanggung jawab atas"
+    },
+    "example": "You will be responsible for the budget.",
+    "translation": {
+      "id": "Kamu akan bertanggung jawab atas anggaran."
+    }
+  }
+]

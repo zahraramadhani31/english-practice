@@ -1,0 +1,47 @@
+// Kerangka halaman utama: sidebar di layar lebar, menu bawah di HP.
+import { NavLink, Outlet } from 'react-router';
+import { useI18n } from '../../hooks/useI18n.js';
+import Icon from '../common/Icon.jsx';
+import StorageNotice from '../common/StorageNotice.jsx';
+
+// Halaman baru cukup ditambahkan di sini supaya muncul di kedua menu.
+const NAV_ITEMS = [
+  { to: '/dashboard', icon: 'home', label: 'nav.dashboard' },
+  { to: '/learn', icon: 'learn', label: 'nav.path' },
+  { to: '/settings', icon: 'profile', label: 'nav.settings' },
+];
+
+// focus = halaman latihan: di HP menu bawahnya disembunyikan.
+export default function AppLayout({ focus = false }) {
+  const { t } = useI18n();
+  return (
+    <div className={focus ? 'shell shell--focus' : 'shell'}>
+      <aside className="sidebar">
+        <p className="brand">English Practice</p>
+        <nav aria-label={t('nav.main')}>
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.to} to={item.to} className="nav-link">
+              <Icon name={item.icon} />
+              {t(item.label)}
+            </NavLink>
+          ))}
+        </nav>
+        <p className="sidebar__note">{t('nav.saved')}</p>
+      </aside>
+
+      <main className="content">
+        <StorageNotice />
+        <Outlet />
+      </main>
+
+      <nav className="tabbar" aria-label={t('nav.main')}>
+        {NAV_ITEMS.map((item) => (
+          <NavLink key={item.to} to={item.to} className="tab-link">
+            <Icon name={item.icon} size={22} />
+            {t(`${item.label}.short`)}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}

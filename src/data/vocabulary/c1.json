@@ -1,0 +1,146 @@
+[
+  {
+    "word": "trigger",
+    "pos": "verb",
+    "meaning": {
+      "en": "To make something start suddenly",
+      "id": "Memicu"
+    },
+    "example": "The announcement triggered a wave of protests.",
+    "translation": {
+      "id": "Pengumuman itu memicu gelombang protes."
+    }
+  },
+  {
+    "word": "contribute to",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To be one of several causes of something",
+      "id": "Turut menyebabkan"
+    },
+    "example": "Stress can contribute to poor sleep.",
+    "translation": {
+      "id": "Stres bisa turut menyebabkan tidur yang buruk."
+    }
+  },
+  {
+    "word": "stem from",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To have its origin in something",
+      "id": "Berakar dari"
+    },
+    "example": "Many of these problems stem from a lack of funding.",
+    "translation": {
+      "id": "Banyak dari masalah ini berakar dari kurangnya dana."
+    }
+  },
+  {
+    "word": "attribute to",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To say that something is the result of a particular cause",
+      "id": "Menganggap sebagai akibat dari"
+    },
+    "example": "Researchers attribute the decline to climate change.",
+    "translation": {
+      "id": "Para peneliti menganggap penurunan itu sebagai akibat dari perubahan iklim."
+    }
+  },
+  {
+    "word": "exacerbate",
+    "pos": "verb",
+    "meaning": {
+      "en": "To make a bad situation even worse",
+      "id": "Memperburuk"
+    },
+    "example": "The delay exacerbated the shortage.",
+    "translation": {
+      "id": "Keterlambatan itu memperburuk kelangkaan."
+    }
+  },
+  {
+    "word": "mitigate",
+    "pos": "verb",
+    "meaning": {
+      "en": "To make something less harmful or serious",
+      "id": "Mengurangi dampak buruk"
+    },
+    "example": "Planting trees can help mitigate flooding.",
+    "translation": {
+      "id": "Menanam pohon bisa membantu mengurangi dampak banjir."
+    }
+  },
+  {
+    "word": "outweigh",
+    "pos": "verb",
+    "meaning": {
+      "en": "To be greater or more important than something else",
+      "id": "Lebih besar daripada"
+    },
+    "example": "The benefits clearly outweigh the risks.",
+    "translation": {
+      "id": "Manfaatnya jelas lebih besar daripada risikonya."
+    }
+  },
+  {
+    "word": "correlation",
+    "pos": "noun",
+    "meaning": {
+      "en": "A link between two things that change together",
+      "id": "Korelasi"
+    },
+    "example": "A correlation does not prove that one thing causes another.",
+    "translation": {
+      "id": "Korelasi tidak membuktikan bahwa satu hal menyebabkan hal lain."
+    }
+  },
+  {
+    "word": "implication",
+    "pos": "noun",
+    "meaning": {
+      "en": "A possible effect or result of a decision or finding",
+      "id": "Implikasi"
+    },
+    "example": "The study has serious implications for public health.",
+    "translation": {
+      "id": "Penelitian itu punya implikasi serius bagi kesehatan masyarakat."
+    }
+  },
+  {
+    "word": "underlying",
+    "pos": "adjective",
+    "meaning": {
+      "en": "Real and important, but not immediately obvious",
+      "id": "Mendasari"
+    },
+    "example": "We still don’t understand the underlying cause.",
+    "translation": {
+      "id": "Kami masih belum memahami penyebab yang mendasarinya."
+    }
+  },
+  {
+    "word": "inevitable",
+    "pos": "adjective",
+    "meaning": {
+      "en": "Certain to happen and impossible to avoid",
+      "id": "Tak terhindarkan"
+    },
+    "example": "Some delays are inevitable in a project this size.",
+    "translation": {
+      "id": "Beberapa keterlambatan tak terhindarkan dalam proyek sebesar ini."
+    }
+  },
+  {
+    "word": "consequently",
+    "pos": "adverb",
+    "meaning": {
+      "en": "As a result",
+      "id": "Akibatnya"
+    },
+    "example": "The budget was cut. Consequently, the project ended early.",
+    "translation": {
+      "id": "Anggarannya dipotong. Akibatnya, proyek itu berakhir lebih awal."
+    }
+  }
+]

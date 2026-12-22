@@ -1,0 +1,146 @@
+[
+  {
+    "word": "strong evidence",
+    "pos": "phrase",
+    "meaning": {
+      "en": "Facts that clearly support an idea",
+      "id": "Bukti yang kuat"
+    },
+    "example": "There is strong evidence that sleep improves memory.",
+    "translation": {
+      "id": "Ada bukti kuat bahwa tidur meningkatkan daya ingat."
+    }
+  },
+  {
+    "word": "back up a claim",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To give facts that show your statement is true",
+      "id": "Mendukung pernyataan dengan bukti"
+    },
+    "example": "You need data to back up a claim like that.",
+    "translation": {
+      "id": "Kamu perlu data untuk mendukung pernyataan seperti itu."
+    }
+  },
+  {
+    "word": "draw a conclusion",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To decide what is true after studying the facts",
+      "id": "Menarik kesimpulan"
+    },
+    "example": "It’s too early to draw a conclusion.",
+    "translation": {
+      "id": "Masih terlalu dini untuk menarik kesimpulan."
+    }
+  },
+  {
+    "word": "raise a question",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To bring up something that needs an answer",
+      "id": "Memunculkan pertanyaan"
+    },
+    "example": "The results raise a question about safety.",
+    "translation": {
+      "id": "Hasilnya memunculkan pertanyaan tentang keamanan."
+    }
+  },
+  {
+    "word": "make a valid point",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To say something that is reasonable and true",
+      "id": "Menyampaikan hal yang masuk akal"
+    },
+    "example": "You make a valid point about the price.",
+    "translation": {
+      "id": "Pendapatmu tentang harganya masuk akal."
+    }
+  },
+  {
+    "word": "take into account",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To think about something before you decide",
+      "id": "Mempertimbangkan"
+    },
+    "example": "We must take into account the needs of older users.",
+    "translation": {
+      "id": "Kita harus mempertimbangkan kebutuhan pengguna yang lebih tua."
+    }
+  },
+  {
+    "word": "play a key role",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To be a very important part of something",
+      "id": "Berperan penting"
+    },
+    "example": "Teachers play a key role in this program.",
+    "translation": {
+      "id": "Guru berperan penting dalam program ini."
+    }
+  },
+  {
+    "word": "reach an agreement",
+    "pos": "phrase",
+    "meaning": {
+      "en": "To accept a plan together after a discussion",
+      "id": "Mencapai kesepakatan"
+    },
+    "example": "After two hours, they reached an agreement.",
+    "translation": {
+      "id": "Setelah dua jam, mereka mencapai kesepakatan."
+    }
+  },
+  {
+    "word": "a heated debate",
+    "pos": "phrase",
+    "meaning": {
+      "en": "A discussion with strong, angry feelings",
+      "id": "Perdebatan sengit"
+    },
+    "example": "The new law caused a heated debate.",
+    "translation": {
+      "id": "Undang-undang baru itu menimbulkan perdebatan sengit."
+    }
+  },
+  {
+    "word": "a common misconception",
+    "pos": "phrase",
+    "meaning": {
+      "en": "A wrong idea that many people believe",
+      "id": "Anggapan keliru yang umum"
+    },
+    "example": "It’s a common misconception that adults can’t learn new languages.",
+    "translation": {
+      "id": "Anggapan bahwa orang dewasa tidak bisa belajar bahasa baru adalah kekeliruan yang umum."
+    }
+  },
+  {
+    "word": "widely accepted",
+    "pos": "phrase",
+    "meaning": {
+      "en": "Believed to be true by most people",
+      "id": "Diterima secara luas"
+    },
+    "example": "The theory is now widely accepted.",
+    "translation": {
+      "id": "Teori itu kini diterima secara luas."
+    }
+  },
+  {
+    "word": "highly unlikely",
+    "pos": "phrase",
+    "meaning": {
+      "en": "Almost certainly not going to happen",
+      "id": "Sangat kecil kemungkinannya"
+    },
+    "example": "It’s highly unlikely that prices will fall.",
+    "translation": {
+      "id": "Sangat kecil kemungkinannya harga akan turun."
+    }
+  }
+]

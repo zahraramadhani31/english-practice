@@ -1,0 +1,62 @@
+[
+  {
+    "code": "A1",
+    "name": {
+      "en": "Beginner",
+      "id": "Pemula"
+    },
+    "aim": {
+      "en": "You can introduce yourself and understand simple everyday phrases.",
+      "id": "Kamu bisa memperkenalkan diri dan memahami ungkapan sehari-hari yang sederhana."
+    },
+    "sample": "My name is Rani. I live in Bandung."
+  },
+  {
+    "code": "A2",
+    "name": {
+      "en": "Elementary",
+      "id": "Dasar"
+    },
+    "aim": {
+      "en": "You can talk about routines, food and things you did recently.",
+      "id": "Kamu bisa bercerita tentang rutinitas, makanan, dan kegiatan baru-baru ini."
+    },
+    "sample": "Last weekend, I went to the market with my sister."
+  },
+  {
+    "code": "B1",
+    "name": {
+      "en": "Intermediate",
+      "id": "Menengah"
+    },
+    "aim": {
+      "en": "You can describe experiences and explain your plans.",
+      "id": "Kamu bisa menceritakan pengalaman dan menjelaskan rencana."
+    },
+    "sample": "I’ve worked here for two years, and I’m thinking about changing jobs."
+  },
+  {
+    "code": "B2",
+    "name": {
+      "en": "Upper-intermediate",
+      "id": "Menengah atas"
+    },
+    "aim": {
+      "en": "You can discuss opinions and follow longer conversations.",
+      "id": "Kamu bisa membahas pendapat dan mengikuti percakapan panjang."
+    },
+    "sample": "If I had known about the deadline, I would have started much earlier."
+  },
+  {
+    "code": "C1",
+    "name": {
+      "en": "Advanced",
+      "id": "Mahir"
+    },
+    "aim": {
+      "en": "You can speak precisely in academic and professional settings.",
+      "id": "Kamu bisa berbicara dengan tepat di dunia akademik dan kerja."
+    },
+    "sample": "Rarely do we question the assumptions behind the data we rely on."
+  }
+]

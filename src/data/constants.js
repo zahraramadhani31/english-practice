@@ -1,0 +1,5 @@
+// Aturan tetap yang dipakai di banyak file. Ubah di sini, berlaku di mana-mana.
+export const SKILLS = ['vocabulary', 'grammar', 'listening', 'speaking']; // urutan belajar yang disarankan
+export const STEP_COUNT = 4; // Learn, Example, Practice, Check
+export const GOALS = [1, 2, 3, 4, 5]; // pilihan target aktivitas per hari
+export const NAME_MAX = 30;

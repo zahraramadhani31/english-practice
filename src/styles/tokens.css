@@ -1,0 +1,24 @@
+/* Nilai dari design system. Ganti warna di sini, seluruh aplikasi ikut berubah. */
+:root {
+  --primary: #3157d5;
+  --primary-strong: #2444b0;
+  --primary-soft: #dce5ff;
+  --primary-tint: #f1f4ff;
+  --text: #172033;
+  --text-muted: #526077;
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --border: #e5eaf2;
+  --control-border: #8290a6;
+  --success: #16865c;
+  --success-strong: #0f6b49;
+  --success-soft: #e4f4ed;
+  --error: #b3261e;
+  --error-strong: #8f1d17;
+  --error-soft: #fdecea;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+
+  --font: 'Inter Variable', Inter, system-ui, sans-serif;
+}

@@ -1,0 +1,74 @@
+# English Practice
+
+Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Listening, dan Speaking.
+
+**Status: coding tahap 2.** Learning path dan modul Vocabulary sudah bisa dipakai. Tiga modul lain belum ada, jadi ini belum siap dipakai umum.
+
+| Bagian | Status |
+|---|---|
+| Welcome dan onboarding | Selesai |
+| Pilihan bahasa (English dan Indonesia) | Selesai |
+| Penyimpanan data di browser | Selesai |
+| Profile & settings | Selesai |
+| Learning path | Selesai |
+| Modul Vocabulary, 12 kata di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |
+| Hasil kuis | Selesai untuk Vocabulary |
+| Dashboard | Selesai: langkah berikutnya, target, progres, aktivitas terbaru |
+| Kata favorit | Bisa ditandai, halaman daftarnya belum ada |
+| Modul Grammar, Listening, Speaking, dan My progress | Belum dibuat |
+
+## Yang perlu dipasang
+
+- [Node.js](https://nodejs.org) versi LTS, minimal 22.12 atau 24. Cek dengan `node -v`.
+- VS Code.
+
+## Menjalankan aplikasi
+
+1. Ekstrak ZIP, lalu di VS Code pilih **File > Open Folder** dan buka folder `english-practice`.
+2. Buka terminal lewat **Terminal > New Terminal**.
+3. Jalankan `npm install`. Ini mengunduh paket ke folder `node_modules` dan cukup sekali.
+4. Jalankan `npm run dev`. Terminal menampilkan alamat, biasanya `http://localhost:5173`.
+5. Buka alamat itu di browser. Hentikan aplikasi dengan `Ctrl + C`.
+
+## Perintah
+
+| Perintah | Kegunaan |
+|---|---|
+| `npm run dev` | Menjalankan aplikasi saat coding, layar berubah otomatis setiap file disimpan |
+| `npm test` | Menjalankan semua tes otomatis |
+| `npm run build` | Membuat versi siap unggah di folder `dist` |
+| `npm run preview` | Mencoba hasil build |
+
+## Mengubah isi
+
+- Kata, arti, dan contoh kalimat: `src/data/vocabulary/`, satu file untuk setiap level.
+- Teks tombol dan judul: `src/i18n/en.js` dan `src/i18n/id.js`.
+
+## Kalau ada masalah
+
+| Pesan | Penyebab dan solusi |
+|---|---|
+| `npm is not recognized` | Node.js belum terpasang, atau VS Code belum dibuka ulang setelah memasangnya |
+| `running scripts is disabled on this system` | PowerShell membatasi skrip. Klik panah di sebelah tombol + terminal, lalu pilih Command Prompt |
+| `Could not read package.json` | Terminal ada di folder yang salah. Buka folder yang berisi `package.json` |
+| `Unsupported engine` | Versi Node terlalu lama. Pasang versi LTS terbaru |
+| `Port 5173 is in use` | Aplikasi lama masih berjalan. Hentikan dengan `Ctrl + C`, lalu jalankan lagi. Kalau memakai alamat lain, progresmu tidak terlihat di sana |
+| Suara tidak terdengar | Cek volume. Suara berasal dari browser dan perangkatmu, jadi coba Chrome atau Edge |
+
+## Mengulang dari awal
+
+Untuk melihat Welcome lagi, buka DevTools (`F12`) > Application > Local Storage, hapus `english-practice`, lalu muat ulang halaman.
+
+## Dependensi
+
+| Paket | Alasan |
+|---|---|
+| `react`, `react-dom` | Membangun tampilan |
+| `react-router` | Pindah halaman |
+| `@fontsource-variable/inter` | Font Inter ikut di aplikasi, tidak diambil dari server lain |
+| `vite`, `@vitejs/plugin-react` | Menjalankan dan membangun proyek |
+| `vitest`, `jsdom`, `@testing-library/*` | Tes otomatis, tidak ikut ke pengguna |
+
+Tidak ada API key atau file `.env`, karena aplikasi ini belum memakai layanan luar.
+
+Penjelasan cara kerjanya ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), catatan pengujian di [docs/TESTING.md](docs/TESTING.md).

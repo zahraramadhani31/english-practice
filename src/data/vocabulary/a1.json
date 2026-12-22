@@ -1,0 +1,146 @@
+[
+  {
+    "word": "parents",
+    "pos": "noun",
+    "meaning": {
+      "en": "Your mother and father",
+      "id": "Orang tua"
+    },
+    "example": "My parents work in the city.",
+    "translation": {
+      "id": "Orang tua saya bekerja di kota."
+    }
+  },
+  {
+    "word": "brother",
+    "pos": "noun",
+    "meaning": {
+      "en": "A boy or man with the same parents as you",
+      "id": "Saudara laki-laki"
+    },
+    "example": "My brother is ten years old.",
+    "translation": {
+      "id": "Saudara laki-laki saya berumur sepuluh tahun."
+    }
+  },
+  {
+    "word": "sister",
+    "pos": "noun",
+    "meaning": {
+      "en": "A girl or woman with the same parents as you",
+      "id": "Saudara perempuan"
+    },
+    "example": "My sister likes music.",
+    "translation": {
+      "id": "Saudara perempuan saya suka musik."
+    }
+  },
+  {
+    "word": "neighbor",
+    "pos": "noun",
+    "meaning": {
+      "en": "A person who lives near you",
+      "id": "Tetangga"
+    },
+    "example": "Our neighbor has two cats.",
+    "translation": {
+      "id": "Tetangga kami punya dua kucing."
+    }
+  },
+  {
+    "word": "kitchen",
+    "pos": "noun",
+    "meaning": {
+      "en": "The room where you cook",
+      "id": "Dapur"
+    },
+    "example": "My mother is in the kitchen.",
+    "translation": {
+      "id": "Ibu saya ada di dapur."
+    }
+  },
+  {
+    "word": "bedroom",
+    "pos": "noun",
+    "meaning": {
+      "en": "The room where you sleep",
+      "id": "Kamar tidur"
+    },
+    "example": "My bedroom is small.",
+    "translation": {
+      "id": "Kamar tidur saya kecil."
+    }
+  },
+  {
+    "word": "bathroom",
+    "pos": "noun",
+    "meaning": {
+      "en": "The room where you wash",
+      "id": "Kamar mandi"
+    },
+    "example": "The bathroom is next to my room.",
+    "translation": {
+      "id": "Kamar mandinya di sebelah kamar saya."
+    }
+  },
+  {
+    "word": "window",
+    "pos": "noun",
+    "meaning": {
+      "en": "Glass in a wall that you can look through",
+      "id": "Jendela"
+    },
+    "example": "Please open the window.",
+    "translation": {
+      "id": "Tolong buka jendelanya."
+    }
+  },
+  {
+    "word": "door",
+    "pos": "noun",
+    "meaning": {
+      "en": "You open it to go into a room",
+      "id": "Pintu"
+    },
+    "example": "Please close the door.",
+    "translation": {
+      "id": "Tolong tutup pintunya."
+    }
+  },
+  {
+    "word": "chair",
+    "pos": "noun",
+    "meaning": {
+      "en": "A seat for one person",
+      "id": "Kursi"
+    },
+    "example": "This chair is old.",
+    "translation": {
+      "id": "Kursi ini sudah tua."
+    }
+  },
+  {
+    "word": "bed",
+    "pos": "noun",
+    "meaning": {
+      "en": "You sleep on it",
+      "id": "Tempat tidur"
+    },
+    "example": "The cat is on my bed.",
+    "translation": {
+      "id": "Kucingnya ada di tempat tidur saya."
+    }
+  },
+  {
+    "word": "live",
+    "pos": "verb",
+    "meaning": {
+      "en": "To have your home in a place",
+      "id": "Tinggal"
+    },
+    "example": "We live in Bandung.",
+    "translation": {
+      "id": "Kami tinggal di Bandung."
+    }
+  }
+]

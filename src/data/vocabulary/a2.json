@@ -1,0 +1,146 @@
+[
+  {
+    "word": "receipt",
+    "pos": "noun",
+    "meaning": {
+      "en": "Paper that shows what you paid",
+      "id": "Struk belanja"
+    },
+    "example": "Can I have the receipt, please?",
+    "translation": {
+      "id": "Boleh minta struknya?"
+    }
+  },
+  {
+    "word": "ripe",
+    "pos": "adjective",
+    "meaning": {
+      "en": "Ready to eat (for fruit)",
+      "id": "Matang (untuk buah)"
+    },
+    "example": "These bananas aren’t ripe yet.",
+    "translation": {
+      "id": "Pisang-pisang ini belum matang."
+    }
+  },
+  {
+    "word": "on sale",
+    "pos": "phrase",
+    "meaning": {
+      "en": "Cheaper than usual",
+      "id": "Sedang diskon"
+    },
+    "example": "Apples are on sale this week.",
+    "translation": {
+      "id": "Apel sedang diskon minggu ini."
+    }
+  },
+  {
+    "word": "fresh",
+    "pos": "adjective",
+    "meaning": {
+      "en": "Recently picked, made or cooked",
+      "id": "Segar, baru"
+    },
+    "example": "The bread is fresh this morning.",
+    "translation": {
+      "id": "Rotinya baru dibuat pagi ini."
+    }
+  },
+  {
+    "word": "cashier",
+    "pos": "noun",
+    "meaning": {
+      "en": "The person who takes your money in a store",
+      "id": "Kasir"
+    },
+    "example": "Please pay the cashier near the door.",
+    "translation": {
+      "id": "Silakan bayar ke kasir di dekat pintu."
+    }
+  },
+  {
+    "word": "basket",
+    "pos": "noun",
+    "meaning": {
+      "en": "You carry your groceries in it",
+      "id": "Keranjang belanja"
+    },
+    "example": "I only need a basket today.",
+    "translation": {
+      "id": "Hari ini saya hanya perlu keranjang."
+    }
+  },
+  {
+    "word": "a dozen",
+    "pos": "phrase",
+    "meaning": {
+      "en": "Twelve of something",
+      "id": "Selusin"
+    },
+    "example": "We need a dozen eggs.",
+    "translation": {
+      "id": "Kami perlu selusin telur."
+    }
+  },
+  {
+    "word": "ingredient",
+    "pos": "noun",
+    "meaning": {
+      "en": "One of the foods you use to make a dish",
+      "id": "Bahan masakan"
+    },
+    "example": "Rice is the main ingredient.",
+    "translation": {
+      "id": "Beras adalah bahan utamanya."
+    }
+  },
+  {
+    "word": "frozen",
+    "pos": "adjective",
+    "meaning": {
+      "en": "Kept very cold, like ice",
+      "id": "Beku"
+    },
+    "example": "The frozen fish is at the back.",
+    "translation": {
+      "id": "Ikan beku ada di bagian belakang."
+    }
+  },
+  {
+    "word": "spicy",
+    "pos": "adjective",
+    "meaning": {
+      "en": "With a strong, hot taste",
+      "id": "Pedas"
+    },
+    "example": "This sauce is too spicy for me.",
+    "translation": {
+      "id": "Saus ini terlalu pedas untuk saya."
+    }
+  },
+  {
+    "word": "cash",
+    "pos": "noun",
+    "meaning": {
+      "en": "Money in bills and coins",
+      "id": "Uang tunai"
+    },
+    "example": "Can I pay in cash?",
+    "translation": {
+      "id": "Boleh bayar tunai?"
+    }
+  },
+  {
+    "word": "recipe",
+    "pos": "noun",
+    "meaning": {
+      "en": "Instructions for cooking something",
+      "id": "Resep"
+    },
+    "example": "My mother’s recipe is very simple.",
+    "translation": {
+      "id": "Resep ibu saya sangat sederhana."
+    }
+  }
+]

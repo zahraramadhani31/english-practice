@@ -1,0 +1,262 @@
+[
+  {
+    "id": "a1-vocabulary",
+    "level": "A1",
+    "skill": "vocabulary",
+    "title": {
+      "en": "Family and home",
+      "id": "Keluarga dan rumah"
+    },
+    "aim": {
+      "en": "Name the people and things around you.",
+      "id": "Menyebut orang dan benda di sekitarmu."
+    }
+  },
+  {
+    "id": "a1-grammar",
+    "level": "A1",
+    "skill": "grammar",
+    "title": {
+      "en": "Present simple: habits",
+      "id": "Present simple: kebiasaan"
+    },
+    "aim": {
+      "en": "Say what you do every day.",
+      "id": "Menceritakan kegiatan sehari-hari."
+    }
+  },
+  {
+    "id": "a1-listening",
+    "level": "A1",
+    "skill": "listening",
+    "title": {
+      "en": "Meeting a classmate",
+      "id": "Bertemu teman sekelas"
+    },
+    "aim": {
+      "en": "Catch names, places and numbers.",
+      "id": "Menangkap nama, tempat, dan angka."
+    }
+  },
+  {
+    "id": "a1-speaking",
+    "level": "A1",
+    "skill": "speaking",
+    "title": {
+      "en": "Introduce yourself",
+      "id": "Memperkenalkan diri"
+    },
+    "aim": {
+      "en": "Say who you are and where you live.",
+      "id": "Menyebut siapa kamu dan tempat tinggalmu."
+    }
+  },
+  {
+    "id": "a2-vocabulary",
+    "level": "A2",
+    "skill": "vocabulary",
+    "title": {
+      "en": "Food and shopping",
+      "id": "Makanan dan belanja"
+    },
+    "aim": {
+      "en": "Learn 12 words for buying food.",
+      "id": "Mempelajari 12 kata untuk membeli makanan."
+    }
+  },
+  {
+    "id": "a2-grammar",
+    "level": "A2",
+    "skill": "grammar",
+    "title": {
+      "en": "Past simple: last weekend",
+      "id": "Past simple: akhir pekan lalu"
+    },
+    "aim": {
+      "en": "Say what you did and where you went.",
+      "id": "Menceritakan yang kamu lakukan dan tempat yang kamu datangi."
+    }
+  },
+  {
+    "id": "a2-listening",
+    "level": "A2",
+    "skill": "listening",
+    "title": {
+      "en": "At the café",
+      "id": "Di kafe"
+    },
+    "aim": {
+      "en": "Follow a short order between two people.",
+      "id": "Mengikuti percakapan singkat saat memesan."
+    }
+  },
+  {
+    "id": "a2-speaking",
+    "level": "A2",
+    "skill": "speaking",
+    "title": {
+      "en": "Daily routines",
+      "id": "Rutinitas harian"
+    },
+    "aim": {
+      "en": "Describe your morning in at least three sentences.",
+      "id": "Menceritakan pagimu dalam minimal tiga kalimat."
+    }
+  },
+  {
+    "id": "b1-vocabulary",
+    "level": "B1",
+    "skill": "vocabulary",
+    "title": {
+      "en": "Work and study",
+      "id": "Kerja dan kuliah"
+    },
+    "aim": {
+      "en": "Talk about tasks, deadlines and teamwork.",
+      "id": "Membicarakan tugas, tenggat, dan kerja tim."
+    }
+  },
+  {
+    "id": "b1-grammar",
+    "level": "B1",
+    "skill": "grammar",
+    "title": {
+      "en": "Present perfect or past simple?",
+      "id": "Present perfect atau past simple?"
+    },
+    "aim": {
+      "en": "Choose the right tense for your experiences.",
+      "id": "Memilih tense yang tepat untuk pengalamanmu."
+    }
+  },
+  {
+    "id": "b1-listening",
+    "level": "B1",
+    "skill": "listening",
+    "title": {
+      "en": "Planning a group project",
+      "id": "Merencanakan proyek kelompok"
+    },
+    "aim": {
+      "en": "Note who does what, and by when.",
+      "id": "Mencatat siapa mengerjakan apa dan kapan."
+    }
+  },
+  {
+    "id": "b1-speaking",
+    "level": "B1",
+    "skill": "speaking",
+    "title": {
+      "en": "An experience that changed you",
+      "id": "Pengalaman yang mengubahmu"
+    },
+    "aim": {
+      "en": "Tell a story with a beginning, middle and end.",
+      "id": "Bercerita dengan awal, tengah, dan akhir."
+    }
+  },
+  {
+    "id": "b2-vocabulary",
+    "level": "B2",
+    "skill": "vocabulary",
+    "title": {
+      "en": "Opinions and evidence",
+      "id": "Pendapat dan bukti"
+    },
+    "aim": {
+      "en": "Use natural word pairs to support a point.",
+      "id": "Memakai pasangan kata yang alami untuk mendukung pendapat."
+    }
+  },
+  {
+    "id": "b2-grammar",
+    "level": "B2",
+    "skill": "grammar",
+    "title": {
+      "en": "Second and third conditionals",
+      "id": "Second dan third conditional"
+    },
+    "aim": {
+      "en": "Discuss unreal situations, present and past.",
+      "id": "Membahas situasi yang tidak nyata, kini dan lampau."
+    }
+  },
+  {
+    "id": "b2-listening",
+    "level": "B2",
+    "skill": "listening",
+    "title": {
+      "en": "A debate on remote work",
+      "id": "Debat tentang kerja jarak jauh"
+    },
+    "aim": {
+      "en": "Separate each speaker’s claims from their reasons.",
+      "id": "Membedakan pendapat tiap pembicara dan alasannya."
+    }
+  },
+  {
+    "id": "b2-speaking",
+    "level": "B2",
+    "skill": "speaking",
+    "title": {
+      "en": "Defend your opinion",
+      "id": "Mempertahankan pendapat"
+    },
+    "aim": {
+      "en": "Answer an objection without losing your point.",
+      "id": "Menjawab sanggahan tanpa kehilangan pokok pendapat."
+    }
+  },
+  {
+    "id": "c1-vocabulary",
+    "level": "C1",
+    "skill": "vocabulary",
+    "title": {
+      "en": "Cause and effect in academic English",
+      "id": "Sebab akibat dalam bahasa Inggris akademik"
+    },
+    "aim": {
+      "en": "Tell apart near-synonyms such as “trigger” and “contribute to”.",
+      "id": "Membedakan kata yang mirip, seperti “trigger” dan “contribute to”."
+    }
+  },
+  {
+    "id": "c1-grammar",
+    "level": "C1",
+    "skill": "grammar",
+    "title": {
+      "en": "Inversion for emphasis",
+      "id": "Inversi untuk penekanan"
+    },
+    "aim": {
+      "en": "Use forms like “Rarely do we see…” in the right register.",
+      "id": "Memakai bentuk seperti “Rarely do we see…” pada situasi yang tepat."
+    }
+  },
+  {
+    "id": "c1-listening",
+    "level": "C1",
+    "skill": "listening",
+    "title": {
+      "en": "Lecture: how cities adapt",
+      "id": "Kuliah: cara kota beradaptasi"
+    },
+    "aim": {
+      "en": "Follow an argument with implied conclusions.",
+      "id": "Mengikuti argumen yang kesimpulannya tersirat."
+    }
+  },
+  {
+    "id": "c1-speaking",
+    "level": "C1",
+    "skill": "speaking",
+    "title": {
+      "en": "Present a balanced argument",
+      "id": "Menyampaikan argumen berimbang"
+    },
+    "aim": {
+      "en": "Weigh both sides, qualify your claims and conclude.",
+      "id": "Menimbang dua sisi, membatasi klaim, lalu menyimpulkan."
+    }
+  }
+]
