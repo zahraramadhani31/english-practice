@@ -1,0 +1,375 @@
+{
+  "speakers": [
+    {
+      "name": {
+        "en": "Lecturer",
+        "id": "Dosen"
+      },
+      "voice": "female"
+    }
+  ],
+  "words": [
+    {
+      "text": "adapt",
+      "meaning": {
+        "en": "To change in order to deal with a new situation",
+        "id": "Beradaptasi"
+      }
+    },
+    {
+      "text": "flood",
+      "meaning": {
+        "en": "To become covered with water",
+        "id": "Kebanjiran"
+      }
+    },
+    {
+      "text": "up to a point",
+      "meaning": {
+        "en": "To some degree, but not completely",
+        "id": "Sampai batas tertentu"
+      }
+    },
+    {
+      "text": "critic",
+      "meaning": {
+        "en": "A person who expresses disapproval of something",
+        "id": "Pengkritik"
+      }
+    },
+    {
+      "text": "point out",
+      "meaning": {
+        "en": "To mention something so that people notice it",
+        "id": "Menunjukkan, menyoroti"
+      }
+    },
+    {
+      "text": "take up",
+      "meaning": {
+        "en": "To use an amount of space or time",
+        "id": "Memakan tempat atau waktu"
+      }
+    },
+    {
+      "text": "tend to",
+      "meaning": {
+        "en": "To be likely to do something",
+        "id": "Cenderung"
+      }
+    },
+    {
+      "text": "purely",
+      "meaning": {
+        "en": "Only, and in no other way",
+        "id": "Semata-mata"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "speaker": 0,
+      "text": "When a city floods, the obvious response is to build a higher wall.",
+      "translation": {
+        "id": "Saat sebuah kota kebanjiran, respons yang paling jelas adalah membangun tembok yang lebih tinggi."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Walls do work, up to a point.",
+      "translation": {
+        "id": "Tembok memang berhasil, sampai batas tertentu."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "But they also encourage people to build right behind them, so when a wall finally fails, the damage is far greater.",
+      "translation": {
+        "id": "Namun, tembok juga mendorong orang membangun tepat di belakangnya. Jadi saat tembok akhirnya jebol, kerusakannya jauh lebih besar."
+      },
+      "answers": [
+        1
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Some cities have therefore changed the question.",
+      "translation": {
+        "id": "Karena itu, beberapa kota mengubah pertanyaannya."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Instead of asking how to keep water out, they ask where the water could safely go.",
+      "translation": {
+        "id": "Mereka tidak lagi bertanya bagaimana menahan air, melainkan ke mana air bisa mengalir dengan aman."
+      },
+      "answers": [
+        2
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Parks are designed to flood, and parking garages store rain during a storm.",
+      "translation": {
+        "id": "Taman dirancang untuk tergenang, dan gedung parkir menampung air hujan saat badai."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "On a dry day, you would never guess that these places are part of a defense system.",
+      "translation": {
+        "id": "Pada hari kering, kamu tidak akan menyangka tempat-tempat ini bagian dari sistem pertahanan."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Critics point out that such projects take up valuable land, and they’re right.",
+      "translation": {
+        "id": "Para pengkritik menyoroti bahwa proyek seperti ini memakan lahan berharga, dan mereka benar."
+      },
+      "answers": [
+        3
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Yet the same critics rarely mention what a single flood costs.",
+      "translation": {
+        "id": "Namun, para pengkritik yang sama jarang menyebut berapa biaya satu kali banjir."
+      },
+      "answers": [
+        4
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Engineering, of course, is only half of the story.",
+      "translation": {
+        "id": "Tentu saja, rekayasa teknik hanyalah separuh ceritanya."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "In the neighborhoods that recover fastest, people tend to know their neighbors’ names.",
+      "translation": {
+        "id": "Di lingkungan yang paling cepat pulih, orang-orang cenderung mengenal nama tetangganya."
+      },
+      "answers": [
+        5
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Keep that in mind the next time someone tells you that adaptation is purely a job for engineers.",
+      "translation": {
+        "id": "Ingatlah itu saat ada yang berkata bahwa adaptasi semata-mata tugas para insinyur."
+      },
+      "answers": [
+        5
+      ]
+    }
+  ],
+  "gist": [
+    {
+      "type": "choice",
+      "text": "What is the lecture mainly about?",
+      "translation": {
+        "id": "Apa pokok utama kuliah ini?"
+      },
+      "options": [
+        {
+          "text": "Why cities need to build higher walls",
+          "meaning": {
+            "id": "Mengapa kota perlu membangun tembok lebih tinggi"
+          }
+        },
+        {
+          "text": "How cities can rethink their response to floods",
+          "meaning": {
+            "id": "Bagaimana kota bisa memikirkan ulang cara menghadapi banjir"
+          }
+        },
+        {
+          "text": "How parks improve the health of city residents",
+          "meaning": {
+            "id": "Bagaimana taman meningkatkan kesehatan warga kota"
+          }
+        }
+      ],
+      "answers": [
+        "How cities can rethink their response to floods"
+      ],
+      "why": {
+        "en": "Walls are only the starting point. The lecturer then moves to other ways of living with water.",
+        "id": "Tembok hanya titik awalnya. Setelah itu dosen membahas cara lain untuk hidup berdampingan dengan air."
+      }
+    }
+  ],
+  "details": [
+    {
+      "type": "choice",
+      "text": "What problem with walls does the lecturer describe?",
+      "translation": {
+        "id": "Masalah apa tentang tembok yang dijelaskan dosen?"
+      },
+      "options": [
+        {
+          "text": "They cost too much to repair.",
+          "meaning": {
+            "id": "Biaya perbaikannya terlalu mahal."
+          }
+        },
+        {
+          "text": "They push the water into other cities.",
+          "meaning": {
+            "id": "Airnya terdorong ke kota lain."
+          }
+        },
+        {
+          "text": "They encourage building in risky places.",
+          "meaning": {
+            "id": "Orang jadi terdorong membangun di tempat berisiko."
+          }
+        }
+      ],
+      "answers": [
+        "They encourage building in risky places."
+      ],
+      "why": {
+        "en": "People build right behind the wall, so a failure does far more damage.",
+        "id": "Orang membangun tepat di belakang tembok, jadi kerusakannya jauh lebih besar saat tembok jebol."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "How have some cities changed their thinking?",
+      "translation": {
+        "id": "Bagaimana beberapa kota mengubah cara berpikirnya?"
+      },
+      "options": [
+        {
+          "text": "They plan where the water can go.",
+          "meaning": {
+            "id": "Mereka merencanakan ke mana air bisa mengalir."
+          }
+        },
+        {
+          "text": "They try to predict storms earlier.",
+          "meaning": {
+            "id": "Mereka berusaha memprediksi badai lebih awal."
+          }
+        },
+        {
+          "text": "They move people out of the city.",
+          "meaning": {
+            "id": "Mereka memindahkan warga dari kota."
+          }
+        }
+      ],
+      "answers": [
+        "They plan where the water can go."
+      ],
+      "why": {
+        "en": "They ask “where the water could safely go.”",
+        "id": "Mereka bertanya “where the water could safely go.”"
+      }
+    },
+    {
+      "type": "trueFalse",
+      "text": "The lecturer disagrees that these projects use valuable land.",
+      "translation": {
+        "id": "Dosen tidak setuju bahwa proyek ini memakai lahan berharga."
+      },
+      "options": [
+        {
+          "text": "True",
+          "meaning": {
+            "id": "Benar"
+          }
+        },
+        {
+          "text": "False",
+          "meaning": {
+            "id": "Salah"
+          }
+        }
+      ],
+      "answers": [
+        "False"
+      ],
+      "why": {
+        "en": "The lecturer says the critics are right about that.",
+        "id": "Dosen berkata para pengkritik benar soal itu."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "What does the lecturer imply about the critics?",
+      "translation": {
+        "id": "Apa yang tersirat dari ucapan dosen tentang para pengkritik?"
+      },
+      "options": [
+        {
+          "text": "They don’t live in cities that flood.",
+          "meaning": {
+            "id": "Mereka tidak tinggal di kota yang kebanjiran."
+          }
+        },
+        {
+          "text": "They leave out an important cost.",
+          "meaning": {
+            "id": "Mereka tidak menyebut satu biaya penting."
+          }
+        },
+        {
+          "text": "They would prefer to have more parks.",
+          "meaning": {
+            "id": "Mereka lebih suka ada lebih banyak taman."
+          }
+        }
+      ],
+      "answers": [
+        "They leave out an important cost."
+      ],
+      "why": {
+        "en": "They “rarely mention what a single flood costs,” so their comparison is incomplete.",
+        "id": "Mereka “rarely mention what a single flood costs,” jadi perbandingannya tidak lengkap."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "What conclusion is implied at the end?",
+      "translation": {
+        "id": "Kesimpulan apa yang tersirat di bagian akhir?"
+      },
+      "options": [
+        {
+          "text": "Engineers should make all the decisions.",
+          "meaning": {
+            "id": "Insinyur harus mengambil semua keputusan."
+          }
+        },
+        {
+          "text": "Small neighborhoods flood less often.",
+          "meaning": {
+            "id": "Lingkungan kecil lebih jarang kebanjiran."
+          }
+        },
+        {
+          "text": "Strong communities help cities adapt.",
+          "meaning": {
+            "id": "Komunitas yang kuat membantu kota beradaptasi."
+          }
+        }
+      ],
+      "answers": [
+        "Strong communities help cities adapt."
+      ],
+      "why": {
+        "en": "The lecturer links fast recovery to neighbors who know each other. The conclusion itself is never stated.",
+        "id": "Dosen mengaitkan pemulihan yang cepat dengan tetangga yang saling mengenal. Kesimpulannya sendiri tidak diucapkan."
+      }
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "speakers": [
+    {
+      "name": {
+        "en": "Nora",
+        "id": "Nora"
+      },
+      "voice": "female"
+    },
+    {
+      "name": {
+        "en": "Victor",
+        "id": "Victor"
+      },
+      "voice": "male"
+    }
+  ],
+  "words": [
+    {
+      "text": "the default",
+      "meaning": {
+        "en": "What happens unless you choose something else",
+        "id": "Pilihan utama"
+      }
+    },
+    {
+      "text": "commute",
+      "meaning": {
+        "en": "To travel between home and work",
+        "id": "Pulang pergi kerja"
+      }
+    },
+    {
+      "text": "I see your point.",
+      "meaning": {
+        "en": "You understand an opinion but may not agree.",
+        "id": "Saya paham maksudmu."
+      }
+    },
+    {
+      "text": "convinced",
+      "meaning": {
+        "en": "Sure that something is true",
+        "id": "Yakin"
+      }
+    },
+    {
+      "text": "colleague",
+      "meaning": {
+        "en": "A person you work with",
+        "id": "Rekan kerja"
+      }
+    },
+    {
+      "text": "mentoring",
+      "meaning": {
+        "en": "Regular help from someone with more experience",
+        "id": "Bimbingan dari yang lebih berpengalaman"
+      }
+    },
+    {
+      "text": "interrupt",
+      "meaning": {
+        "en": "To stop someone while they are doing something",
+        "id": "Mengganggu, menyela"
+      }
+    },
+    {
+      "text": "as long as",
+      "meaning": {
+        "en": "Only if",
+        "id": "Asalkan"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "speaker": 0,
+      "text": "I believe remote work should be the default for office jobs.",
+      "translation": {
+        "id": "Menurut saya, kerja jarak jauh seharusnya menjadi pilihan utama untuk pekerjaan kantor."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "My team used to lose two hours a day commuting. Now they spend that time on their work and their families.",
+      "translation": {
+        "id": "Dulu tim saya kehilangan dua jam sehari untuk pulang pergi kerja. Sekarang waktu itu dipakai untuk pekerjaan dan keluarga."
+      },
+      "answers": [
+        1
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "I see your point, but I’m not convinced it works for everyone.",
+      "translation": {
+        "id": "Saya paham maksudmu, tetapi saya tidak yakin itu cocok untuk semua orang."
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "New employees learn by watching experienced colleagues, and that’s hard to do on a screen.",
+      "translation": {
+        "id": "Karyawan baru belajar dengan mengamati rekan yang berpengalaman, dan itu sulit dilakukan lewat layar."
+      },
+      "answers": [
+        2
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "That’s fair, but regular online mentoring can solve that.",
+      "translation": {
+        "id": "Itu masuk akal, tetapi bimbingan daring yang rutin bisa mengatasinya."
+      },
+      "answers": [
+        3
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "Mentoring helps, although it doesn’t replace the quick conversations that solve problems in minutes.",
+      "translation": {
+        "id": "Bimbingan memang membantu, meskipun tidak menggantikan obrolan singkat yang menyelesaikan masalah dalam hitungan menit."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Those quick conversations also interrupt people. My team gets far more done in quiet.",
+      "translation": {
+        "id": "Obrolan singkat itu juga mengganggu orang lain. Tim saya jauh lebih produktif saat tenang."
+      },
+      "answers": [
+        4
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "So perhaps the answer is a mix: two days in the office for teamwork, and three at home for focused work.",
+      "translation": {
+        "id": "Jadi mungkin jawabannya campuran: dua hari di kantor untuk kerja tim, dan tiga hari di rumah untuk pekerjaan yang butuh fokus."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "I could accept that, as long as each team chooses its own days.",
+      "translation": {
+        "id": "Saya bisa menerimanya, asalkan tiap tim memilih harinya sendiri."
+      },
+      "answers": [
+        5
+      ]
+    }
+  ],
+  "gist": [
+    {
+      "type": "choice",
+      "text": "What is the debate mainly about?",
+      "translation": {
+        "id": "Apa pokok utama debat ini?"
+      },
+      "options": [
+        {
+          "text": "Whether office staff should work from home",
+          "meaning": {
+            "id": "Apakah karyawan kantor sebaiknya bekerja dari rumah"
+          }
+        },
+        {
+          "text": "How companies should train new managers",
+          "meaning": {
+            "id": "Bagaimana perusahaan sebaiknya melatih manajer baru"
+          }
+        },
+        {
+          "text": "How to make the trip to work faster",
+          "meaning": {
+            "id": "Bagaimana mempercepat perjalanan ke kantor"
+          }
+        }
+      ],
+      "answers": [
+        "Whether office staff should work from home"
+      ],
+      "why": {
+        "en": "Nora supports remote work, and Victor questions whether it suits everyone.",
+        "id": "Nora mendukung kerja jarak jauh, sedangkan Victor meragukan apakah itu cocok untuk semua orang."
+      }
+    }
+  ],
+  "details": [
+    {
+      "type": "choice",
+      "text": "What is Nora’s first reason for supporting remote work?",
+      "translation": {
+        "id": "Apa alasan pertama Nora mendukung kerja jarak jauh?"
+      },
+      "options": [
+        {
+          "text": "It lowers the cost of office space.",
+          "meaning": {
+            "id": "Biaya sewa kantor jadi lebih murah."
+          }
+        },
+        {
+          "text": "It saves the time people spend commuting.",
+          "meaning": {
+            "id": "Waktu untuk pulang pergi kerja jadi hemat."
+          }
+        },
+        {
+          "text": "It makes hiring new employees easier.",
+          "meaning": {
+            "id": "Merekrut karyawan baru jadi lebih mudah."
+          }
+        }
+      ],
+      "answers": [
+        "It saves the time people spend commuting."
+      ],
+      "why": {
+        "en": "Her team used to lose two hours a day commuting.",
+        "id": "Dulu timnya kehilangan dua jam sehari untuk pulang pergi kerja."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "Why is Victor worried about new employees?",
+      "translation": {
+        "id": "Mengapa Victor mengkhawatirkan karyawan baru?"
+      },
+      "options": [
+        {
+          "text": "They can’t easily watch experienced colleagues.",
+          "meaning": {
+            "id": "Mereka sulit mengamati rekan yang berpengalaman."
+          }
+        },
+        {
+          "text": "They often feel lonely when they work at home.",
+          "meaning": {
+            "id": "Mereka sering merasa kesepian saat bekerja di rumah."
+          }
+        },
+        {
+          "text": "They get interrupted too often by other people.",
+          "meaning": {
+            "id": "Mereka terlalu sering diganggu orang lain."
+          }
+        }
+      ],
+      "answers": [
+        "They can’t easily watch experienced colleagues."
+      ],
+      "why": {
+        "en": "He says they learn by watching others, which is hard on a screen.",
+        "id": "Menurut Victor, mereka belajar dengan mengamati orang lain, dan itu sulit lewat layar."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "How does Nora respond to that worry?",
+      "translation": {
+        "id": "Bagaimana Nora menanggapi kekhawatiran itu?"
+      },
+      "options": [
+        {
+          "text": "She says it isn’t a real problem.",
+          "meaning": {
+            "id": "Dia berkata itu bukan masalah nyata."
+          }
+        },
+        {
+          "text": "She agrees that they should be in the office.",
+          "meaning": {
+            "id": "Dia setuju mereka harus di kantor."
+          }
+        },
+        {
+          "text": "She offers online mentoring as a solution.",
+          "meaning": {
+            "id": "Dia menawarkan bimbingan daring sebagai solusi."
+          }
+        }
+      ],
+      "answers": [
+        "She offers online mentoring as a solution."
+      ],
+      "why": {
+        "en": "She accepts the point (“That’s fair”), then gives a solution.",
+        "id": "Dia menerima pendapat itu (“That’s fair”), lalu memberi solusi."
+      }
+    },
+    {
+      "type": "trueFalse",
+      "text": "Nora thinks quick office conversations have a downside.",
+      "translation": {
+        "id": "Menurut Nora, obrolan singkat di kantor punya kekurangan."
+      },
+      "options": [
+        {
+          "text": "True",
+          "meaning": {
+            "id": "Benar"
+          }
+        },
+        {
+          "text": "False",
+          "meaning": {
+            "id": "Salah"
+          }
+        }
+      ],
+      "answers": [
+        "True"
+      ],
+      "why": {
+        "en": "She says they “also interrupt people.”",
+        "id": "Dia berkata obrolan itu “also interrupt people.”"
+      }
+    },
+    {
+      "type": "choice",
+      "text": "What does Nora think of Victor’s final suggestion?",
+      "translation": {
+        "id": "Bagaimana pendapat Nora tentang usulan terakhir Victor?"
+      },
+      "options": [
+        {
+          "text": "She accepts it without any conditions.",
+          "meaning": {
+            "id": "Dia menerimanya tanpa syarat."
+          }
+        },
+        {
+          "text": "She accepts it on one condition.",
+          "meaning": {
+            "id": "Dia menerimanya dengan satu syarat."
+          }
+        },
+        {
+          "text": "She rejects it completely.",
+          "meaning": {
+            "id": "Dia menolaknya sama sekali."
+          }
+        }
+      ],
+      "answers": [
+        "She accepts it on one condition."
+      ],
+      "why": {
+        "en": "“As long as” introduces her condition: each team chooses its own days.",
+        "id": "“As long as” menunjukkan syaratnya: tiap tim memilih harinya sendiri."
+      }
+    }
+  ]
+}

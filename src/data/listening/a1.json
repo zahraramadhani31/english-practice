@@ -1,0 +1,377 @@
+{
+  "speakers": [
+    {
+      "name": {
+        "en": "Leo",
+        "id": "Leo"
+      },
+      "voice": "male"
+    },
+    {
+      "name": {
+        "en": "Rani",
+        "id": "Rani"
+      },
+      "voice": "female"
+    }
+  ],
+  "words": [
+    {
+      "text": "seat",
+      "meaning": {
+        "en": "A place to sit",
+        "id": "Tempat duduk"
+      }
+    },
+    {
+      "text": "free",
+      "meaning": {
+        "en": "Not being used",
+        "id": "Kosong, tidak dipakai"
+      }
+    },
+    {
+      "text": "Nice to meet you.",
+      "meaning": {
+        "en": "You say this when you meet someone for the first time.",
+        "id": "Senang bertemu denganmu."
+      }
+    },
+    {
+      "text": "Where are you from?",
+      "meaning": {
+        "en": "This asks about your city or country.",
+        "id": "Kamu berasal dari mana?"
+      }
+    },
+    {
+      "text": "live",
+      "meaning": {
+        "en": "To have your home in a place",
+        "id": "Tinggal"
+      }
+    },
+    {
+      "text": "Me too.",
+      "meaning": {
+        "en": "The same is true for me.",
+        "id": "Saya juga."
+      }
+    },
+    {
+      "text": "next",
+      "meaning": {
+        "en": "The one after this",
+        "id": "Berikutnya"
+      }
+    },
+    {
+      "text": "room",
+      "meaning": {
+        "en": "A part of a building, such as a classroom",
+        "id": "Ruangan"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "speaker": 0,
+      "text": "Hi! Is this seat free?",
+      "translation": {
+        "id": "Hai! Apakah kursi ini kosong?"
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Yes, it is. Please sit down.",
+      "translation": {
+        "id": "Ya, kosong. Silakan duduk."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Thanks. My name is Leo.",
+      "translation": {
+        "id": "Terima kasih. Nama saya Leo."
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Nice to meet you, Leo. I’m Rani.",
+      "translation": {
+        "id": "Senang bertemu denganmu, Leo. Saya Rani."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Where are you from, Rani?",
+      "translation": {
+        "id": "Kamu berasal dari mana, Rani?"
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "I’m from Bandung. And you?",
+      "translation": {
+        "id": "Saya dari Bandung. Kalau kamu?"
+      },
+      "answers": [
+        1
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "I’m from Canada, but I live in Jakarta now.",
+      "translation": {
+        "id": "Saya dari Kanada, tetapi sekarang tinggal di Jakarta."
+      },
+      "answers": [
+        2
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "How old are you?",
+      "translation": {
+        "id": "Berapa umurmu?"
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "I’m nineteen.",
+      "translation": {
+        "id": "Saya sembilan belas tahun."
+      },
+      "answers": [
+        3
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "Me too! What time is our next class?",
+      "translation": {
+        "id": "Saya juga! Jam berapa kelas kita berikutnya?"
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "It’s at ten thirty, in room twelve.",
+      "translation": {
+        "id": "Pukul setengah sebelas, di ruang dua belas."
+      },
+      "answers": [
+        4,
+        5
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "Great. Let’s go together.",
+      "translation": {
+        "id": "Bagus. Ayo pergi bersama."
+      }
+    }
+  ],
+  "gist": [
+    {
+      "type": "choice",
+      "text": "What is happening?",
+      "translation": {
+        "id": "Apa yang sedang terjadi?"
+      },
+      "options": [
+        {
+          "text": "Two students are meeting for the first time.",
+          "meaning": {
+            "id": "Dua mahasiswa baru pertama kali bertemu."
+          }
+        },
+        {
+          "text": "Two old friends are planning a trip together.",
+          "meaning": {
+            "id": "Dua teman lama sedang merencanakan perjalanan."
+          }
+        },
+        {
+          "text": "A teacher is starting a class.",
+          "meaning": {
+            "id": "Seorang guru sedang memulai kelas."
+          }
+        }
+      ],
+      "answers": [
+        "Two students are meeting for the first time."
+      ],
+      "why": {
+        "en": "They say their names and “Nice to meet you.”",
+        "id": "Mereka menyebutkan nama dan berkata “Nice to meet you.”"
+      }
+    }
+  ],
+  "details": [
+    {
+      "type": "choice",
+      "text": "Where is Rani from?",
+      "translation": {
+        "id": "Rani berasal dari mana?"
+      },
+      "options": [
+        {
+          "text": "Jakarta",
+          "meaning": {
+            "id": "Jakarta"
+          }
+        },
+        {
+          "text": "Bandung",
+          "meaning": {
+            "id": "Bandung"
+          }
+        },
+        {
+          "text": "Canada",
+          "meaning": {
+            "id": "Kanada"
+          }
+        }
+      ],
+      "answers": [
+        "Bandung"
+      ],
+      "why": {
+        "en": "She says “I’m from Bandung.”",
+        "id": "Rani berkata “I’m from Bandung.”"
+      }
+    },
+    {
+      "type": "trueFalse",
+      "text": "Leo lives in Canada now.",
+      "translation": {
+        "id": "Leo sekarang tinggal di Kanada."
+      },
+      "options": [
+        {
+          "text": "True",
+          "meaning": {
+            "id": "Benar"
+          }
+        },
+        {
+          "text": "False",
+          "meaning": {
+            "id": "Salah"
+          }
+        }
+      ],
+      "answers": [
+        "False"
+      ],
+      "why": {
+        "en": "He is from Canada, but he says “I live in Jakarta now.”",
+        "id": "Dia berasal dari Kanada, tetapi berkata “I live in Jakarta now.”"
+      }
+    },
+    {
+      "type": "choice",
+      "text": "How old is Leo?",
+      "translation": {
+        "id": "Berapa umur Leo?"
+      },
+      "options": [
+        {
+          "text": "Nine",
+          "meaning": {
+            "id": "Sembilan"
+          }
+        },
+        {
+          "text": "Nineteen",
+          "meaning": {
+            "id": "Sembilan belas"
+          }
+        },
+        {
+          "text": "Ninety",
+          "meaning": {
+            "id": "Sembilan puluh"
+          }
+        }
+      ],
+      "answers": [
+        "Nineteen"
+      ],
+      "why": {
+        "en": "He says “I’m nineteen.” Listen for the ending: nine-teen.",
+        "id": "Leo berkata “I’m nineteen.” Perhatikan akhirannya: nine-teen."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "What time is the next class?",
+      "translation": {
+        "id": "Jam berapa kelas berikutnya?"
+      },
+      "options": [
+        {
+          "text": "At ten thirty",
+          "meaning": {
+            "id": "Pukul setengah sebelas"
+          }
+        },
+        {
+          "text": "At ten",
+          "meaning": {
+            "id": "Pukul sepuluh"
+          }
+        },
+        {
+          "text": "At twelve thirty",
+          "meaning": {
+            "id": "Pukul setengah satu"
+          }
+        }
+      ],
+      "answers": [
+        "At ten thirty"
+      ],
+      "why": {
+        "en": "Leo says “at ten thirty.” Twelve is the room number.",
+        "id": "Leo berkata “at ten thirty.” Twelve adalah nomor ruangannya."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "Which room is the class in?",
+      "translation": {
+        "id": "Kelasnya di ruang berapa?"
+      },
+      "options": [
+        {
+          "text": "Room two",
+          "meaning": {
+            "id": "Ruang dua"
+          }
+        },
+        {
+          "text": "Room ten",
+          "meaning": {
+            "id": "Ruang sepuluh"
+          }
+        },
+        {
+          "text": "Room twelve",
+          "meaning": {
+            "id": "Ruang dua belas"
+          }
+        }
+      ],
+      "answers": [
+        "Room twelve"
+      ],
+      "why": {
+        "en": "Leo says “in room twelve.”",
+        "id": "Leo berkata “in room twelve.”"
+      }
+    }
+  ]
+}

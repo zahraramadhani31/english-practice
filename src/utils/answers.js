@@ -39,7 +39,7 @@ export function isTypedAnswerRight(typed, answers) {
 export const fillBlank = (text, answer) => text.replace(/____(?: \([^)]*\))?/, answer);
 
 export function isAnswerRight(question, given) {
-  if (question.type === 'choice') return given === question.answers[0];
+  if (question.options) return given === question.answers[0];
   if (isTypedAnswerRight(given, question.answers)) return true;
   // Untuk soal isian, mengetik seluruh kalimat yang benar juga diterima.
   return question.type === 'fill' && isTypedAnswerRight(given, question.answers.map((answer) => fillBlank(question.text, answer)));

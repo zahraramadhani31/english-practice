@@ -26,3 +26,8 @@ export const isLowScore = (correct, total) => correct / total < LOW_SCORE;
 export function buildGrammarQuiz(items, random = Math.random) {
   return items.map((item) => (item.options ? { ...item, options: shuffle(item.options, random) } : item));
 }
+
+// Urutan soal listening mengikuti urutan audio. True dan False tidak diacak supaya posisinya selalu sama.
+export function buildListeningQuiz(items, random = Math.random) {
+  return items.map((item) => (item.type === 'trueFalse' ? item : { ...item, options: shuffle(item.options, random) }));
+}

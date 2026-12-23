@@ -1,0 +1,359 @@
+{
+  "speakers": [
+    {
+      "name": {
+        "en": "Server",
+        "id": "Pelayan"
+      },
+      "voice": "male"
+    },
+    {
+      "name": {
+        "en": "Maya",
+        "id": "Maya"
+      },
+      "voice": "female"
+    }
+  ],
+  "words": [
+    {
+      "text": "What can I get you?",
+      "meaning": {
+        "en": "The server asks for your order.",
+        "id": "Mau pesan apa?"
+      }
+    },
+    {
+      "text": "for here",
+      "meaning": {
+        "en": "You eat or drink in the café.",
+        "id": "Makan atau minum di sini"
+      }
+    },
+    {
+      "text": "to go",
+      "meaning": {
+        "en": "You take it with you.",
+        "id": "Dibawa pulang"
+      }
+    },
+    {
+      "text": "Anything else?",
+      "meaning": {
+        "en": "The server asks if you want more.",
+        "id": "Ada lagi?"
+      }
+    },
+    {
+      "text": "order",
+      "meaning": {
+        "en": "The food and drink you ask for",
+        "id": "Pesanan"
+      }
+    },
+    {
+      "text": "change",
+      "meaning": {
+        "en": "The money you get back",
+        "id": "Uang kembalian"
+      }
+    },
+    {
+      "text": "ready",
+      "meaning": {
+        "en": "Finished, so you can take it",
+        "id": "Siap diambil"
+      }
+    },
+    {
+      "text": "Here’s ten.",
+      "meaning": {
+        "en": "You say this when you give ten dollars.",
+        "id": "Ini sepuluh dolar."
+      }
+    }
+  ],
+  "lines": [
+    {
+      "speaker": 0,
+      "text": "Hi! What can I get you?",
+      "translation": {
+        "id": "Hai! Mau pesan apa?"
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Can I have a small coffee, please?",
+      "translation": {
+        "id": "Boleh pesan kopi kecil?"
+      },
+      "answers": [
+        1
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Sure. For here or to go?",
+      "translation": {
+        "id": "Tentu. Diminum di sini atau dibawa pulang?"
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "To go, please.",
+      "translation": {
+        "id": "Dibawa pulang."
+      },
+      "answers": [
+        2
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Anything else?",
+      "translation": {
+        "id": "Ada lagi?"
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Yes, a cheese sandwich.",
+      "translation": {
+        "id": "Ya, roti lapis keju."
+      },
+      "answers": [
+        3
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "That’s seven dollars.",
+      "translation": {
+        "id": "Totalnya tujuh dolar."
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Here’s ten.",
+      "translation": {
+        "id": "Ini sepuluh dolar."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Thank you. Here’s your change, three dollars.",
+      "translation": {
+        "id": "Terima kasih. Ini kembaliannya, tiga dolar."
+      },
+      "answers": [
+        4
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Your order will be ready in five minutes.",
+      "translation": {
+        "id": "Pesanan Anda siap dalam lima menit."
+      },
+      "answers": [
+        5
+      ]
+    }
+  ],
+  "gist": [
+    {
+      "type": "choice",
+      "text": "What is happening?",
+      "translation": {
+        "id": "Apa yang sedang terjadi?"
+      },
+      "options": [
+        {
+          "text": "Maya is asking for directions.",
+          "meaning": {
+            "id": "Maya sedang menanyakan arah."
+          }
+        },
+        {
+          "text": "Maya is ordering food and a drink.",
+          "meaning": {
+            "id": "Maya sedang memesan makanan dan minuman."
+          }
+        },
+        {
+          "text": "Maya is complaining about her order.",
+          "meaning": {
+            "id": "Maya sedang mengeluhkan pesanannya."
+          }
+        }
+      ],
+      "answers": [
+        "Maya is ordering food and a drink."
+      ],
+      "why": {
+        "en": "She says “Can I have…” and the server asks “Anything else?”",
+        "id": "Maya berkata “Can I have…” dan pelayan bertanya “Anything else?”"
+      }
+    }
+  ],
+  "details": [
+    {
+      "type": "choice",
+      "text": "What does Maya order to drink?",
+      "translation": {
+        "id": "Maya memesan minuman apa?"
+      },
+      "options": [
+        {
+          "text": "A large coffee",
+          "meaning": {
+            "id": "Kopi besar"
+          }
+        },
+        {
+          "text": "A small coffee",
+          "meaning": {
+            "id": "Kopi kecil"
+          }
+        },
+        {
+          "text": "A cup of tea",
+          "meaning": {
+            "id": "Secangkir teh"
+          }
+        }
+      ],
+      "answers": [
+        "A small coffee"
+      ],
+      "why": {
+        "en": "She says “Can I have a small coffee, please?”",
+        "id": "Maya berkata “Can I have a small coffee, please?”"
+      }
+    },
+    {
+      "type": "trueFalse",
+      "text": "Maya wants to drink her coffee in the café.",
+      "translation": {
+        "id": "Maya ingin minum kopinya di kafe."
+      },
+      "options": [
+        {
+          "text": "True",
+          "meaning": {
+            "id": "Benar"
+          }
+        },
+        {
+          "text": "False",
+          "meaning": {
+            "id": "Salah"
+          }
+        }
+      ],
+      "answers": [
+        "False"
+      ],
+      "why": {
+        "en": "She says “To go, please.” She will take it with her.",
+        "id": "Maya berkata “To go, please.” Artinya kopinya dibawa pulang."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "What does she buy to eat?",
+      "translation": {
+        "id": "Dia membeli makanan apa?"
+      },
+      "options": [
+        {
+          "text": "A cheese sandwich",
+          "meaning": {
+            "id": "Roti lapis keju"
+          }
+        },
+        {
+          "text": "A piece of cake",
+          "meaning": {
+            "id": "Sepotong kue"
+          }
+        },
+        {
+          "text": "Nothing",
+          "meaning": {
+            "id": "Tidak ada"
+          }
+        }
+      ],
+      "answers": [
+        "A cheese sandwich"
+      ],
+      "why": {
+        "en": "After “Anything else?” she says “Yes, a cheese sandwich.”",
+        "id": "Setelah “Anything else?” Maya berkata “Yes, a cheese sandwich.”"
+      }
+    },
+    {
+      "type": "choice",
+      "text": "How much change does she get?",
+      "translation": {
+        "id": "Berapa uang kembaliannya?"
+      },
+      "options": [
+        {
+          "text": "Three dollars",
+          "meaning": {
+            "id": "Tiga dolar"
+          }
+        },
+        {
+          "text": "Seven dollars",
+          "meaning": {
+            "id": "Tujuh dolar"
+          }
+        },
+        {
+          "text": "Ten dollars",
+          "meaning": {
+            "id": "Sepuluh dolar"
+          }
+        }
+      ],
+      "answers": [
+        "Three dollars"
+      ],
+      "why": {
+        "en": "It costs seven dollars and she pays with ten.",
+        "id": "Harganya tujuh dolar dan Maya membayar sepuluh."
+      }
+    },
+    {
+      "type": "trueFalse",
+      "text": "Her order will be ready in five minutes.",
+      "translation": {
+        "id": "Pesanannya siap dalam lima menit."
+      },
+      "options": [
+        {
+          "text": "True",
+          "meaning": {
+            "id": "Benar"
+          }
+        },
+        {
+          "text": "False",
+          "meaning": {
+            "id": "Salah"
+          }
+        }
+      ],
+      "answers": [
+        "True"
+      ],
+      "why": {
+        "en": "The server says “ready in five minutes.”",
+        "id": "Pelayan berkata “ready in five minutes.”"
+      }
+    }
+  ]
+}

@@ -8,6 +8,6 @@ export function useSpeech() {
   const { t } = useI18n();
   const { message, showMessage } = useToast();
   useEffect(() => stopSpeaking, []);
-  const say = useCallback((text) => speak(text, () => showMessage(t('audio.missing'))), [showMessage, t]);
+  const say = useCallback((text) => speak([{ text }], { onUnavailable: () => showMessage(t('audio.missing')) }), [showMessage, t]);
   return { say, message };
 }

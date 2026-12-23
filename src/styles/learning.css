@@ -158,6 +158,20 @@
 .bars__item--right { background: var(--success); }
 .bars__item--wrong { background: var(--error); }
 
+/* Pemutar audio dan transkrip */
+.player { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
+.player__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+.player__status { flex: 1 1 180px; }
+.player__switch { align-self: flex-start; margin: -8px 0 -8px -20px; }
+.player h2 { font-size: 18px; line-height: 26px; }
+.transcript { padding: 8px 24px; }
+.transcript__line { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; }
+.transcript__line + .transcript__line { border-top: 1px solid var(--border); }
+.transcript__who { color: var(--text-muted); font-size: 15px; line-height: 26px; font-weight: 600; }
+.transcript__key { font-weight: 700; }
+.transcript--plain { padding: 8px 0 0; border-top: 1px solid var(--border); }
+.transcript--plain .transcript__line { padding: 6px 0; border: 0; }
+
 .flashcard {
   position: relative;
   display: flex;
@@ -258,7 +272,12 @@
   .lesson-actions .button { width: 100%; }
   .quiz { padding: 20px; }
   .quiz .lesson-actions { margin: 0 -20px -20px; padding-right: 20px; padding-left: 20px; border-radius: 0 0 var(--radius-card) var(--radius-card); background: var(--surface); }
-  .option { flex-wrap: wrap; }
+  .option { flex-wrap: wrap; row-gap: 2px; }
+  .option__tag { flex-basis: 100%; padding-left: 32px; }
   .result-card { padding: 24px 20px; }
+  .player { padding: 20px; }
+  .transcript { padding: 4px 20px; }
+  .transcript--plain { padding: 8px 0 0; }
+  .transcript__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .answer-list, .recent { padding-right: 20px; padding-left: 20px; }
 }

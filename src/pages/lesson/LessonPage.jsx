@@ -2,6 +2,7 @@
 import { Link, useParams } from 'react-router';
 import { STEP_COUNT } from '../../data/constants.js';
 import { getUnit, isUnitReady } from '../../data/units.js';
+import { listening } from '../../data/listening/index.js';
 import { vocabulary } from '../../data/vocabulary/index.js';
 import { useAppData } from '../../context/AppDataContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
@@ -11,7 +12,7 @@ import Icon from '../../components/common/Icon.jsx';
 import UnitPreview from './UnitPreview.jsx';
 
 // Awalan kunci teks untuk tiap modul, misalnya t('grammar.step.1').
-const TEXT_PREFIX = { vocabulary: 'vocab', grammar: 'grammar' };
+const TEXT_PREFIX = { vocabulary: 'vocab', grammar: 'grammar', listening: 'listening' };
 
 export default function LessonPage() {
   const unit = getUnit(useParams().unitId);
@@ -35,7 +36,7 @@ export default function LessonPage() {
   }
 
   const textPrefix = TEXT_PREFIX[unit.skill];
-  const wordCount = vocabulary[unit.id]?.length;
+  const wordCount = (vocabulary[unit.id] ?? listening[unit.id]?.words)?.length;
   const done = countStepsDone(records, unit.level, unit.skill);
   const nextStep = getNextStep(records, unit);
   const lastScore = getLastScore(records, unit);

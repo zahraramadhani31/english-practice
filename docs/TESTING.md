@@ -1,8 +1,8 @@
-# Catatan pengujian, tahap 1 sampai 3
+# Catatan pengujian, tahap 1 sampai 4
 
 Tanggal: 23 Desember 2026.
 
-## Tes otomatis (`npm test`): 44 lolos
+## Tes otomatis (`npm test`): 49 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -11,6 +11,7 @@ Tanggal: 23 Desember 2026.
 - Kuis: empat pilihan berbeda, satu jawaban benar, batas 60%.
 - Modul Vocabulary: dari dashboard sampai hasil kuis, nilai rendah, langkah yang dilompati, suara tersedia dan tidak tersedia.
 - Modul Grammar: semua soal bisa dijawab benar, soal perbaikan memang salah, jawaban ketik yang diterima dan ditolak, alur dari halaman unit sampai hasil.
+- Modul Listening: setiap soal detail punya baris jawaban di audio, alur sampai transkrip, putar dan berhenti, suara gagal, memilih membaca. Suaranya tiruan.
 - Learning path: melihat level lain, mengganti level, unit yang belum dibuka.
 - Alur: onboarding lengkap, level wajib dipilih, tidak bisa melompati langkah, Settings, hapus progres dengan konfirmasi.
 
@@ -23,6 +24,7 @@ Tanggal: 23 Desember 2026.
 
 - Seluruh langkah Vocabulary A2 diselesaikan di 320, 390, 768, 1000, dan 1440 px, dan langkah kartu serta kuis B2 di 320, 390, dan 1000 px.
 - Seluruh langkah Grammar diselesaikan sekali di setiap level: A2 di 1440, A1 di 1000, B1 di 768, B2 di 390, dan C1 di 320 px.
+- Seluruh langkah Listening diselesaikan sekali di setiap level: A2 di 1440, A1 di 1000, B1 di 768, B2 di 390, dan C1 di 320 px. Pemutar diuji dengan suara tiruan (A2, B1, B2) dan tanpa suara (A1, C1).
 - Penjelasan jawaban tidak tertutup tombol bawah di layar kecil.
 - Penyimpanan diblokir: belajar tetap bisa lanjut dan peringatan muncul.
 

@@ -1,0 +1,365 @@
+{
+  "speakers": [
+    {
+      "name": {
+        "en": "Dina",
+        "id": "Dina"
+      },
+      "voice": "female"
+    },
+    {
+      "name": {
+        "en": "Adam",
+        "id": "Adam"
+      },
+      "voice": "male"
+    }
+  ],
+  "words": [
+    {
+      "text": "divide the work",
+      "meaning": {
+        "en": "To give each person a part of the work",
+        "id": "Membagi tugas"
+      }
+    },
+    {
+      "text": "research",
+      "meaning": {
+        "en": "Finding information about a topic",
+        "id": "Riset"
+      }
+    },
+    {
+      "text": "notes",
+      "meaning": {
+        "en": "Short written information",
+        "id": "Catatan"
+      }
+    },
+    {
+      "text": "by Monday",
+      "meaning": {
+        "en": "On Monday or earlier",
+        "id": "Paling lambat hari Senin"
+      }
+    },
+    {
+      "text": "How about…?",
+      "meaning": {
+        "en": "You use this to suggest something.",
+        "id": "Bagaimana kalau…?"
+      }
+    },
+    {
+      "text": "miss a meeting",
+      "meaning": {
+        "en": "To not be at a meeting",
+        "id": "Tidak hadir di rapat"
+      }
+    },
+    {
+      "text": "text",
+      "meaning": {
+        "en": "To send someone a message by phone",
+        "id": "Mengirim pesan"
+      }
+    },
+    {
+      "text": "Sounds good.",
+      "meaning": {
+        "en": "You agree with a plan.",
+        "id": "Setuju, bagus."
+      }
+    }
+  ],
+  "lines": [
+    {
+      "speaker": 0,
+      "text": "Our presentation is next Thursday, so let’s divide the work.",
+      "translation": {
+        "id": "Presentasi kita Kamis depan, jadi ayo bagi tugas."
+      },
+      "answers": [
+        1
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "Good idea. I can do the research. I’ve already found three articles.",
+      "translation": {
+        "id": "Ide bagus. Saya bisa mengerjakan risetnya. Saya sudah menemukan tiga artikel."
+      },
+      "answers": [
+        2
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Perfect. Could you send me your notes by Monday?",
+      "translation": {
+        "id": "Bagus. Bisa kirim catatanmu paling lambat hari Senin?"
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Monday is difficult because I have an exam. How about Tuesday morning?",
+      "translation": {
+        "id": "Senin agak sulit karena saya ada ujian. Bagaimana kalau Selasa pagi?"
+      },
+      "answers": [
+        3
+      ]
+    },
+    {
+      "speaker": 0,
+      "text": "Tuesday is fine. I’ll make the slides that night.",
+      "translation": {
+        "id": "Selasa boleh. Saya buat slide-nya malam itu."
+      },
+      "answers": [
+        4
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "Who’s going to write the introduction?",
+      "translation": {
+        "id": "Siapa yang akan menulis pendahuluannya?"
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Let’s ask Sam. He missed the last meeting, so he doesn’t have a task yet.",
+      "translation": {
+        "id": "Ayo minta Sam. Dia tidak hadir di rapat terakhir, jadi belum punya tugas."
+      },
+      "answers": [
+        5
+      ]
+    },
+    {
+      "speaker": 1,
+      "text": "OK, I’ll text him today.",
+      "translation": {
+        "id": "Oke, saya kirim pesan kepadanya hari ini."
+      }
+    },
+    {
+      "speaker": 0,
+      "text": "Thanks. Then we can all practice together on Wednesday.",
+      "translation": {
+        "id": "Terima kasih. Lalu kita semua bisa berlatih bersama hari Rabu."
+      }
+    },
+    {
+      "speaker": 1,
+      "text": "Sounds good. Let’s meet in the library at four.",
+      "translation": {
+        "id": "Setuju. Ayo bertemu di perpustakaan pukul empat."
+      }
+    }
+  ],
+  "gist": [
+    {
+      "type": "choice",
+      "text": "What are Dina and Adam doing?",
+      "translation": {
+        "id": "Apa yang sedang dilakukan Dina dan Adam?"
+      },
+      "options": [
+        {
+          "text": "Choosing a topic for their presentation",
+          "meaning": {
+            "id": "Memilih topik presentasi"
+          }
+        },
+        {
+          "text": "Dividing the work for their presentation",
+          "meaning": {
+            "id": "Membagi tugas untuk presentasi"
+          }
+        },
+        {
+          "text": "Talking about the results of their presentation",
+          "meaning": {
+            "id": "Membahas hasil presentasi"
+          }
+        }
+      ],
+      "answers": [
+        "Dividing the work for their presentation"
+      ],
+      "why": {
+        "en": "They decide who does the research, the slides and the introduction.",
+        "id": "Mereka menentukan siapa yang mengerjakan riset, slide, dan pendahuluan."
+      }
+    }
+  ],
+  "details": [
+    {
+      "type": "choice",
+      "text": "When is the presentation?",
+      "translation": {
+        "id": "Kapan presentasinya?"
+      },
+      "options": [
+        {
+          "text": "Next Tuesday",
+          "meaning": {
+            "id": "Selasa depan"
+          }
+        },
+        {
+          "text": "Next Wednesday",
+          "meaning": {
+            "id": "Rabu depan"
+          }
+        },
+        {
+          "text": "Next Thursday",
+          "meaning": {
+            "id": "Kamis depan"
+          }
+        }
+      ],
+      "answers": [
+        "Next Thursday"
+      ],
+      "why": {
+        "en": "Dina says “next Thursday.” On Wednesday they only practice.",
+        "id": "Dina berkata “next Thursday.” Hari Rabu mereka hanya berlatih."
+      }
+    },
+    {
+      "type": "choice",
+      "text": "What is Adam’s task?",
+      "translation": {
+        "id": "Apa tugas Adam?"
+      },
+      "options": [
+        {
+          "text": "Doing the research",
+          "meaning": {
+            "id": "Mengerjakan riset"
+          }
+        },
+        {
+          "text": "Making the slides",
+          "meaning": {
+            "id": "Membuat slide"
+          }
+        },
+        {
+          "text": "Writing the introduction",
+          "meaning": {
+            "id": "Menulis pendahuluan"
+          }
+        }
+      ],
+      "answers": [
+        "Doing the research"
+      ],
+      "why": {
+        "en": "He says “I can do the research.”",
+        "id": "Adam berkata “I can do the research.”"
+      }
+    },
+    {
+      "type": "choice",
+      "text": "When will Adam send his notes?",
+      "translation": {
+        "id": "Kapan Adam akan mengirim catatannya?"
+      },
+      "options": [
+        {
+          "text": "On Monday morning",
+          "meaning": {
+            "id": "Senin pagi"
+          }
+        },
+        {
+          "text": "On Tuesday morning",
+          "meaning": {
+            "id": "Selasa pagi"
+          }
+        },
+        {
+          "text": "On Tuesday night",
+          "meaning": {
+            "id": "Selasa malam"
+          }
+        }
+      ],
+      "answers": [
+        "On Tuesday morning"
+      ],
+      "why": {
+        "en": "He has an exam on Monday, so he suggests Tuesday morning and Dina agrees.",
+        "id": "Senin dia ada ujian, jadi dia mengusulkan Selasa pagi dan Dina setuju."
+      }
+    },
+    {
+      "type": "trueFalse",
+      "text": "Dina will make the slides on Tuesday night.",
+      "translation": {
+        "id": "Dina akan membuat slide pada Selasa malam."
+      },
+      "options": [
+        {
+          "text": "True",
+          "meaning": {
+            "id": "Benar"
+          }
+        },
+        {
+          "text": "False",
+          "meaning": {
+            "id": "Salah"
+          }
+        }
+      ],
+      "answers": [
+        "True"
+      ],
+      "why": {
+        "en": "After they agree on Tuesday, she says “I’ll make the slides that night.”",
+        "id": "Setelah sepakat hari Selasa, Dina berkata “I’ll make the slides that night.”"
+      }
+    },
+    {
+      "type": "choice",
+      "text": "Why doesn’t Sam have a task yet?",
+      "translation": {
+        "id": "Mengapa Sam belum punya tugas?"
+      },
+      "options": [
+        {
+          "text": "He has an exam.",
+          "meaning": {
+            "id": "Dia ada ujian."
+          }
+        },
+        {
+          "text": "He missed the last meeting.",
+          "meaning": {
+            "id": "Dia tidak hadir di rapat terakhir."
+          }
+        },
+        {
+          "text": "He doesn’t want to help.",
+          "meaning": {
+            "id": "Dia tidak mau membantu."
+          }
+        }
+      ],
+      "answers": [
+        "He missed the last meeting."
+      ],
+      "why": {
+        "en": "Dina says he missed the last meeting. The exam is Adam’s.",
+        "id": "Dina berkata Sam tidak hadir di rapat terakhir. Yang ada ujian adalah Adam."
+      }
+    }
+  ]
+}

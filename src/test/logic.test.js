@@ -4,6 +4,7 @@ import levels from '../data/levels.json';
 import units from '../data/units.json';
 import { vocabulary } from '../data/vocabulary/index.js';
 import { grammar } from '../data/grammar/index.js';
+import { listening } from '../data/listening/index.js';
 import { isAnswerRight, isTypedAnswerRight } from '../utils/answers.js';
 import { buildGrammarQuiz, buildVocabularyQuiz, isLowScore } from '../utils/quiz.js';
 import { SKILLS } from '../data/constants.js';
@@ -211,5 +212,27 @@ describe('jawaban yang diketik', () => {
     expect(isAnswerRight(question, 'played')).toBe(true);
     expect(isAnswerRight(question, 'I played soccer yesterday.')).toBe(true);
     expect(isAnswerRight(question, 'I play soccer yesterday.')).toBe(false);
+  });
+});
+
+describe('materi listening', () => {
+  it('lengkap, bisa dijawab benar, dan setiap soal detail punya baris jawaban', () => {
+    expect(Object.keys(listening)).toEqual(units.filter((u) => u.skill === 'listening').map((u) => u.id));
+    for (const { speakers, words, lines, gist, details } of Object.values(listening)) {
+      expect([words.length, gist.length, details.length]).toEqual([8, 1, 5]);
+      for (const word of words) expect(word.meaning.en && word.meaning.id).toBeTruthy();
+      for (const line of lines) expect(speakers[line.speaker].name.id && line.translation.id, line.text).toBeTruthy();
+      expect(new Set(lines.map((line) => line.text)).size).toBe(lines.length);
+      expect([...new Set(lines.flatMap((line) => line.answers ?? []))].sort()).toEqual([1, 2, 3, 4, 5]);
+      for (const question of [...gist, ...details]) {
+        expect(question.translation.id && question.why.en && question.why.id).toBeTruthy();
+        expect(question.options.map((option) => option.text)).toContain(question.answers[0]);
+        expect(new Set(question.options.map((option) => option.text)).size).toBe(question.type === 'trueFalse' ? 2 : 3);
+        for (const option of question.options) expect(option.meaning.id).toBeTruthy();
+        // Kutipan di penjelasan harus benar-benar ada di audio.
+        const script = lines.map((line) => line.text).join(' ').toLowerCase();
+        for (const [, quote] of question.why.en.matchAll(/“([^”…]+)”/g)) expect(script, quote).toContain(quote.toLowerCase().replace(/[.,]$/, ''));
+      }
+    }
   });
 });

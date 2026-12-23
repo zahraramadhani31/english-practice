@@ -71,11 +71,24 @@ Alamatnya sama, misalnya `/learn/a2-grammar/3`.
 | 3 | `pages/grammar/GrammarQuizStep.jsx` | Pilih atau isi. Tidak menyimpan nilai |
 | 4 | `pages/grammar/GrammarQuizStep.jsx` | Perbaiki kalimat. Nilainya disimpan |
 
-## Bagian yang dipakai kedua modul
+## Alur modul Listening
 
-- `pages/lesson/StepPage.jsx` membaca langkah dari alamat, menolak langkah yang dilompati, dan mencatat hasilnya. Isinya diserahkan ke `VocabularyStepPage` atau `GrammarStepPage`.
+| Langkah | File | Isi |
+|---|---|---|
+| 1 | `pages/listening/ListeningWordStep.jsx` | Kata yang akan terdengar |
+| 2 | `pages/listening/ListeningQuizStep.jsx` | Gagasan utama, satu soal, langsung lanjut |
+| 3 | `pages/listening/ListeningQuizStep.jsx` | Detail, lima soal. Nilainya disimpan |
+| 4 | `pages/listening/TranscriptStep.jsx` | Teks lengkap, terjemahan, dan baris jawaban |
+
+Nilai diambil dari langkah 3, bukan 4, karena transkrip menunjukkan semua jawaban.
+
+`AudioPlayer.jsx` mengirim semua baris ke `services/speech.js`, yang membacakannya satu per satu. Kalau suara gagal atau tidak mulai dalam 4 detik, teksnya ditampilkan. Pengguna juga bisa memilih membaca.
+
+## Bagian yang dipakai semua modul
+
+- `pages/lesson/StepPage.jsx` membaca langkah dari alamat, menolak langkah yang dilompati, dan mencatat hasilnya. Isinya diserahkan ke `VocabularyStepPage`, `GrammarStepPage`, atau `ListeningStepPage`.
 - `components/learning/Quiz.jsx` menampilkan soal satu per satu, dan `QuizResult.jsx` menampilkan hasilnya.
-- Sebuah unit terbuka otomatis kalau materinya ada di `data/vocabulary/index.js` atau `data/grammar/index.js`.
+- Sebuah unit terbuka otomatis kalau materinya ada di `index.js` pada `data/vocabulary`, `data/grammar`, atau `data/listening`.
 
 ## Memeriksa jawaban yang diketik
 
@@ -87,8 +100,8 @@ Alamatnya sama, misalnya `/learn/a2-grammar/3`.
 - **Data tidak langsung dipercaya:** isi LocalStorage bisa diubah lewat DevTools, jadi `sanitizeData` memeriksanya setiap kali dibaca.
 - **Gagal menyimpan diberitahukan:** kalau penyimpanan penuh atau diblokir, pengguna melihat peringatan dan tombol coba lagi.
 - **Data rusak tidak dibuang:** salinannya disimpan di `english-practice-unreadable`.
-- **Audio:** memakai Speech Synthesis bawaan browser. Kalau tidak tersedia, pengguna diberi tahu dan teksnya tetap bisa dibaca.
-- **Kuis:** soal dan pilihan diacak setiap kali dibuka. Kalau halaman ditutup di tengah kuis, kuisnya mulai dari awal dan tidak ada nilai yang dicatat.
+- **Audio:** memakai Speech Synthesis bawaan browser. Kalau tidak tersedia, pengguna diberi tahu dan teksnya tetap bisa dibaca. Suara berbeda untuk tiap pembicara dipilih dari suara yang terpasang; kalau tidak ada, nadanya yang dibedakan.
+- **Kuis:** pilihan jawaban diacak setiap kali dibuka. Urutan soal hanya diacak di Vocabulary. Kalau halaman ditutup di tengah kuis, kuisnya mulai dari awal dan tidak ada nilai yang dicatat.
 
 ## Kalau nanti memakai Supabase
 

@@ -1,13 +1,16 @@
 // Kuis yang dipakai semua modul. Soal muncul satu per satu, lalu hasilnya ditampilkan.
 //
 // Bentuk satu soal:
-//   type         'choice' (pilih), 'fill' (isi bagian kosong), atau 'fix' (ketik ulang kalimat)
+//   type         'choice' (pilih), 'trueFalse' (benar atau salah), 'fill' (isi bagian kosong), atau 'fix' (ketik ulang kalimat)
 //   lead, text   petunjuk dan isi soal; textLang = bahasa isi soal
 //   translation  arti soal, hanya kalau antarmuka berbahasa Indonesia
 //   options      [{ text, meaning }] untuk 'choice'
 //   answers      jawaban yang diterima; yang pertama ditampilkan sebagai kunci
 //   why          penjelasan
 //   example, exampleTranslation   kalimat contoh (opsional)
+//
+// children        tampil di atas soal, misalnya pemutar audio
+// continueLabel   kalau diisi, kuis langsung lanjut tanpa halaman hasil (untuk kuis satu soal)
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../hooks/useI18n.js';
 import { isAnswerRight } from '../../utils/answers.js';
@@ -15,7 +18,7 @@ import ProgressBars from './ProgressBars.jsx';
 import QuestionText from './QuestionText.jsx';
 import QuizResult from './QuizResult.jsx';
 
-export default function Quiz({ title, help, buildQuestions, lastScore = null, onFinish, onStudyAgain, onContinue }) {
+export default function Quiz({ title, help, buildQuestions, lastScore = null, onFinish, onStudyAgain, onContinue, continueLabel, children }) {
   const { t } = useI18n();
   const [questions, setQuestions] = useState(buildQuestions);
   const [previousScore, setPreviousScore] = useState(lastScore);
@@ -51,7 +54,7 @@ export default function Quiz({ title, help, buildQuestions, lastScore = null, on
   }
 
   const question = questions[index];
-  const isChoice = question.type === 'choice';
+  const isChoice = Boolean(question.options);
   // Kalimat utuh memakai kolom yang bisa beberapa baris, supaya tidak terpotong di HP.
   const TypedField = question.type === 'fix' ? 'textarea' : 'input';
   const isRight = isAnswerRight(question, draft);
@@ -69,6 +72,10 @@ export default function Quiz({ title, help, buildQuestions, lastScore = null, on
     if (isLast) {
       const correct = answers.filter((answer, i) => isAnswerRight(questions[i], answer)).length;
       onFinish({ correct, total: questions.length });
+      if (continueLabel) {
+        onContinue();
+        return;
+      }
     }
     setDraft('');
     setIsChecked(false);
@@ -100,6 +107,7 @@ export default function Quiz({ title, help, buildQuestions, lastScore = null, on
         <h1 tabIndex={-1} className="step-title">{title}</h1>
         <p className="lead">{help}</p>
       </div>
+      {children}
       <form className="card quiz" onSubmit={handleSubmit}>
         <div>
           <p className="small muted bars-label">{t('quiz.count', { number: index + 1, total: questions.length })}</p>
@@ -162,7 +170,7 @@ export default function Quiz({ title, help, buildQuestions, lastScore = null, on
         </div>
         <div className="lesson-actions">
           <button type="submit" className="button button--primary" disabled={!canCheck}>
-            {t(!isChecked ? 'answer.check' : isLast ? 'quiz.see' : 'quiz.next')}
+            {isChecked && isLast && continueLabel ? continueLabel : t(!isChecked ? 'answer.check' : isLast ? 'quiz.see' : 'quiz.next')}
           </button>
         </div>
       </form>
