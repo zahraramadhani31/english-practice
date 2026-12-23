@@ -21,3 +21,8 @@ export function buildVocabularyQuiz(words, random = Math.random) {
 }
 
 export const isLowScore = (correct, total) => correct / total < LOW_SCORE;
+
+// Urutan soal grammar tetap, karena disusun dari yang mudah. Hanya urutan pilihannya yang diacak.
+export function buildGrammarQuiz(items, random = Math.random) {
+  return items.map((item) => (item.options ? { ...item, options: shuffle(item.options, random) } : item));
+}

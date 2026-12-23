@@ -1,0 +1,317 @@
+{
+  "learn": {
+    "title": {
+      "en": "Put the emphasis first",
+      "id": "Penekanan di awal kalimat"
+    },
+    "help": {
+      "en": "Mostly for formal writing and speeches. In conversation, normal word order sounds more natural.",
+      "id": "Terutama untuk tulisan formal dan pidato. Dalam percakapan, urutan biasa terdengar lebih alami."
+    },
+    "items": [
+      {
+        "text": "Rarely do we see such dedication.",
+        "translation": {
+          "id": "Jarang sekali kita melihat dedikasi seperti itu."
+        },
+        "note": {
+          "en": "Limiting adverb + do, does or did + subject + base verb. In conversation: “We rarely see…”",
+          "id": "Kata pembatas + do, does, atau did + subjek + kata kerja dasar. Dalam percakapan: “We rarely see…”"
+        }
+      },
+      {
+        "text": "Never have I felt so proud.",
+        "translation": {
+          "id": "Belum pernah saya merasa sebangga ini."
+        },
+        "note": {
+          "en": "If the sentence already has an auxiliary or be, move it before the subject.",
+          "id": "Kalau sudah ada auxiliary atau be, pindahkan ke depan subjek."
+        }
+      },
+      {
+        "text": "Not only did she win, but she also broke the record.",
+        "translation": {
+          "id": "Dia bukan hanya menang, tetapi juga memecahkan rekor."
+        },
+        "note": {
+          "en": "Invert only the first part. The part after but keeps its normal order.",
+          "id": "Hanya bagian pertama yang dibalik. Bagian setelah but tetap berurutan biasa."
+        }
+      },
+      {
+        "text": "No sooner had we sat down than the phone rang.",
+        "translation": {
+          "id": "Baru saja kami duduk, telepon langsung berdering."
+        },
+        "note": {
+          "en": "No sooner pairs with than. Hardly pairs with when.",
+          "id": "No sooner berpasangan dengan than. Hardly berpasangan dengan when."
+        }
+      },
+      {
+        "text": "Only after the meeting did I understand the problem.",
+        "translation": {
+          "id": "Baru setelah rapat itu saya memahami masalahnya."
+        },
+        "note": {
+          "en": "With only after, only when and not until, invert the main clause.",
+          "id": "Dengan only after, only when, dan not until, yang dibalik adalah klausa utamanya."
+        }
+      }
+    ]
+  },
+  "example": {
+    "title": {
+      "en": "Inversion in formal sentences",
+      "id": "Inversi dalam kalimat formal"
+    },
+    "help": {
+      "en": "Find the auxiliary that moved in front of the subject.",
+      "id": "Cari auxiliary yang berpindah ke depan subjek."
+    },
+    "items": [
+      {
+        "text": "Seldom does the committee reach a decision so quickly.",
+        "translation": {
+          "id": "Jarang sekali komite itu mengambil keputusan secepat ini."
+        },
+        "note": {
+          "en": "does + the committee + reach",
+          "id": "does + the committee + reach"
+        }
+      },
+      {
+        "text": "Under no circumstances should you share your password.",
+        "translation": {
+          "id": "Dalam keadaan apa pun, jangan bagikan kata sandimu."
+        },
+        "note": {
+          "en": "should + you + share, common in official warnings",
+          "id": "should + you + share, umum dalam peringatan resmi"
+        }
+      },
+      {
+        "text": "Hardly had the talk begun when the lights went out.",
+        "translation": {
+          "id": "Baru saja ceramah dimulai, lampunya langsung padam."
+        },
+        "note": {
+          "en": "had + the talk + begun, then when",
+          "id": "had + the talk + begun, lalu when"
+        }
+      },
+      {
+        "text": "Not until the next day did they announce the results.",
+        "translation": {
+          "id": "Baru keesokan harinya mereka mengumumkan hasilnya."
+        },
+        "note": {
+          "en": "did + they + announce, in the main clause",
+          "id": "did + they + announce, di klausa utama"
+        }
+      },
+      {
+        "text": "Little did he know that the plan had already failed.",
+        "translation": {
+          "id": "Dia sama sekali tidak tahu bahwa rencananya sudah gagal."
+        },
+        "note": {
+          "en": "A set phrase, common in stories: he had no idea",
+          "id": "Ungkapan tetap yang umum dalam cerita: dia sama sekali tidak tahu"
+        }
+      },
+      {
+        "text": "At no time was the public in danger.",
+        "translation": {
+          "id": "Masyarakat tidak pernah berada dalam bahaya."
+        },
+        "note": {
+          "en": "was + the public: be moves too",
+          "id": "was + the public: be juga berpindah"
+        }
+      }
+    ]
+  },
+  "practice": {
+    "title": {
+      "en": "Choose or type the right form",
+      "id": "Pilih atau ketik bentuk yang tepat"
+    },
+    "help": {
+      "en": "Five questions. You get an explanation after each one.",
+      "id": "Lima soal. Ada penjelasan setelah tiap jawaban."
+    },
+    "items": [
+      {
+        "type": "choice",
+        "text": "Rarely ____ such a clear explanation.",
+        "options": [
+          "we hear",
+          "do we hear",
+          "hear we"
+        ],
+        "answers": [
+          "do we hear"
+        ],
+        "translation": {
+          "id": "Jarang sekali kita mendengar penjelasan sejelas itu."
+        },
+        "why": {
+          "en": "After rarely at the start, use do + subject + base verb.",
+          "id": "Setelah rarely di awal kalimat, pakai do + subjek + kata kerja dasar."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "No sooner had the game started ____ it began to rain.",
+        "options": [
+          "when",
+          "than",
+          "that"
+        ],
+        "answers": [
+          "than"
+        ],
+        "translation": {
+          "id": "Baru saja pertandingan dimulai, hujan langsung turun."
+        },
+        "why": {
+          "en": "No sooner pairs with than.",
+          "id": "No sooner berpasangan dengan than."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "Never have I ____ (see) such a crowded station.",
+        "answers": [
+          "seen"
+        ],
+        "translation": {
+          "id": "Belum pernah saya melihat stasiun seramai itu."
+        },
+        "why": {
+          "en": "Have still needs a past participle: see, saw, seen.",
+          "id": "Have tetap memerlukan past participle: see, saw, seen."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "Only when I got home ____ that my wallet was missing.",
+        "options": [
+          "I realized",
+          "did I realize",
+          "did I realized"
+        ],
+        "answers": [
+          "did I realize"
+        ],
+        "translation": {
+          "id": "Baru saat tiba di rumah saya sadar dompet saya hilang."
+        },
+        "why": {
+          "en": "Invert the main clause: did + subject + base verb.",
+          "id": "Balik klausa utamanya: did + subjek + kata kerja dasar."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "Not only did he ____ (forget) my name, but he also arrived late.",
+        "answers": [
+          "forget"
+        ],
+        "translation": {
+          "id": "Dia bukan hanya lupa nama saya, tetapi juga datang terlambat."
+        },
+        "why": {
+          "en": "Did already shows the past, so use the base verb.",
+          "id": "Did sudah menunjukkan waktu lampau, jadi pakai kata kerja dasar."
+        }
+      }
+    ]
+  },
+  "check": {
+    "title": {
+      "en": "Correct the sentence",
+      "id": "Perbaiki kalimatnya"
+    },
+    "help": {
+      "en": "Each sentence has one mistake. Keep the emphasis at the start and type the whole sentence.",
+      "id": "Tiap kalimat punya satu kesalahan. Pertahankan penekanan di awal, lalu ketik seluruh kalimatnya."
+    },
+    "items": [
+      {
+        "type": "fix",
+        "text": "Rarely we see such talent.",
+        "answers": [
+          "Rarely do we see such talent.",
+          "Rarely did we see such talent."
+        ],
+        "translation": {
+          "id": "Jarang sekali kita melihat bakat seperti itu."
+        },
+        "why": {
+          "en": "See has no auxiliary, so add do before the subject.",
+          "id": "See tidak punya auxiliary, jadi tambahkan do sebelum subjek."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Never I have been so surprised.",
+        "answers": [
+          "Never have I been so surprised."
+        ],
+        "translation": {
+          "id": "Belum pernah saya sekaget ini."
+        },
+        "why": {
+          "en": "Move have in front of the subject.",
+          "id": "Pindahkan have ke depan subjek."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Not only she sings, but she also writes songs.",
+        "answers": [
+          "Not only does she sing, but she also writes songs."
+        ],
+        "translation": {
+          "id": "Dia bukan hanya menyanyi, tetapi juga menulis lagu."
+        },
+        "why": {
+          "en": "Add does before she, and use the base verb: sing.",
+          "id": "Tambahkan does sebelum she, dan pakai kata kerja dasar: sing."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Hardly had we arrived than it started to rain.",
+        "answers": [
+          "Hardly had we arrived when it started to rain.",
+          "No sooner had we arrived than it started to rain."
+        ],
+        "translation": {
+          "id": "Baru saja kami tiba, hujan langsung turun."
+        },
+        "why": {
+          "en": "Hardly pairs with when. Than goes with no sooner.",
+          "id": "Hardly berpasangan dengan when. Than untuk no sooner."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Only after the exam I noticed my mistake.",
+        "answers": [
+          "Only after the exam did I notice my mistake."
+        ],
+        "translation": {
+          "id": "Baru setelah ujian saya menyadari kesalahan saya."
+        },
+        "why": {
+          "en": "Invert the main clause: did I notice.",
+          "id": "Balik klausa utamanya: did I notice."
+        }
+      }
+    ]
+  }
+}

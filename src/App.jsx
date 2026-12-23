@@ -9,7 +9,7 @@ import OnboardingPage from './pages/onboarding/OnboardingPage.jsx';
 import DashboardPage from './pages/dashboard/DashboardPage.jsx';
 import LearningPathPage from './pages/path/LearningPathPage.jsx';
 import LessonPage from './pages/lesson/LessonPage.jsx';
-import VocabularyStepPage from './pages/vocabulary/VocabularyStepPage.jsx';
+import StepPage from './pages/lesson/StepPage.jsx';
 import SettingsPage from './pages/profile/SettingsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
@@ -61,7 +61,7 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
         <Route element={<AppLayout focus />}>
-          <Route path="/learn/:unitId/:step" element={<VocabularyStepPage />} />
+          <Route path="/learn/:unitId/:step" element={<StepPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

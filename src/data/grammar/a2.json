@@ -1,0 +1,316 @@
+{
+  "learn": {
+    "title": {
+      "en": "How the past simple works",
+      "id": "Cara kerja past simple"
+    },
+    "help": {
+      "en": "Use it for actions that are finished, such as what you did last weekend.",
+      "id": "Dipakai untuk kegiatan yang sudah selesai, misalnya yang kamu lakukan akhir pekan lalu."
+    },
+    "items": [
+      {
+        "text": "We watched a movie.",
+        "translation": {
+          "id": "Kami menonton film."
+        },
+        "note": {
+          "en": "Regular verb: add -ed.",
+          "id": "Kata kerja beraturan: tambah -ed."
+        }
+      },
+      {
+        "text": "I went to the market.",
+        "translation": {
+          "id": "Saya pergi ke pasar."
+        },
+        "note": {
+          "en": "Irregular verb: go becomes went. Learn these one by one.",
+          "id": "Kata kerja tak beraturan: go menjadi went. Perlu dihafal satu per satu."
+        }
+      },
+      {
+        "text": "I was at home. We were tired.",
+        "translation": {
+          "id": "Saya ada di rumah. Kami lelah."
+        },
+        "note": {
+          "en": "Be: was for I, he, she, it. Were for you, we, they.",
+          "id": "Be: was untuk I, he, she, it. Were untuk you, we, they."
+        }
+      },
+      {
+        "text": "I didn’t cook.",
+        "translation": {
+          "id": "Saya tidak memasak."
+        },
+        "note": {
+          "en": "Negative: didn’t + base verb, with no -ed.",
+          "id": "Kalimat negatif: didn’t + kata kerja dasar, tanpa -ed."
+        }
+      },
+      {
+        "text": "Did you go out?",
+        "translation": {
+          "id": "Apakah kamu pergi keluar?"
+        },
+        "note": {
+          "en": "Question: Did + subject + base verb.",
+          "id": "Kalimat tanya: Did + subjek + kata kerja dasar."
+        }
+      }
+    ]
+  },
+  "example": {
+    "title": {
+      "en": "A weekend in six sentences",
+      "id": "Akhir pekan dalam enam kalimat"
+    },
+    "help": {
+      "en": "Find the verb in each sentence and see how it changed.",
+      "id": "Cari kata kerjanya dan lihat perubahannya."
+    },
+    "items": [
+      {
+        "text": "On Saturday, I got up late.",
+        "translation": {
+          "id": "Pada hari Sabtu, saya bangun kesiangan."
+        },
+        "note": {
+          "en": "get becomes got",
+          "id": "get menjadi got"
+        }
+      },
+      {
+        "text": "My friends and I went to the beach.",
+        "translation": {
+          "id": "Saya dan teman-teman pergi ke pantai."
+        },
+        "note": {
+          "en": "go becomes went",
+          "id": "go menjadi went"
+        }
+      },
+      {
+        "text": "We played soccer.",
+        "translation": {
+          "id": "Kami bermain sepak bola."
+        },
+        "note": {
+          "en": "play + ed",
+          "id": "play + ed"
+        }
+      },
+      {
+        "text": "I didn’t take any photos.",
+        "translation": {
+          "id": "Saya tidak mengambil foto sama sekali."
+        },
+        "note": {
+          "en": "didn’t + take, not “took”",
+          "id": "didn’t + take, bukan “took”"
+        }
+      },
+      {
+        "text": "In the evening, we were tired.",
+        "translation": {
+          "id": "Malamnya, kami lelah."
+        },
+        "note": {
+          "en": "we + were",
+          "id": "we + were"
+        }
+      },
+      {
+        "text": "Did you have a good weekend?",
+        "translation": {
+          "id": "Apakah akhir pekanmu menyenangkan?"
+        },
+        "note": {
+          "en": "Did + you + have",
+          "id": "Did + you + have"
+        }
+      }
+    ]
+  },
+  "practice": {
+    "title": {
+      "en": "Choose or type the right form",
+      "id": "Pilih atau ketik bentuk yang tepat"
+    },
+    "help": {
+      "en": "Five questions. You get an explanation after each one.",
+      "id": "Lima soal. Ada penjelasan setelah tiap jawaban."
+    },
+    "items": [
+      {
+        "type": "choice",
+        "text": "We ____ a movie last Saturday.",
+        "options": [
+          "watch",
+          "watched",
+          "watching"
+        ],
+        "answers": [
+          "watched"
+        ],
+        "translation": {
+          "id": "Kami menonton film Sabtu lalu."
+        },
+        "why": {
+          "en": "“Last Saturday” is finished, and watch is regular: add -ed.",
+          "id": "“Last Saturday” sudah lewat, dan watch beraturan: tambah -ed."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "She ____ to the market last Sunday.",
+        "options": [
+          "goed",
+          "go",
+          "went"
+        ],
+        "answers": [
+          "went"
+        ],
+        "translation": {
+          "id": "Dia pergi ke pasar hari Minggu lalu."
+        },
+        "why": {
+          "en": "Go is irregular. Its past form is went.",
+          "id": "Go tidak beraturan. Bentuk lampaunya went."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "I ____ (play) soccer yesterday.",
+        "answers": [
+          "played"
+        ],
+        "translation": {
+          "id": "Saya bermain sepak bola kemarin."
+        },
+        "why": {
+          "en": "Play is regular: play + ed.",
+          "id": "Play beraturan: play + ed."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "They didn’t ____ (cook) dinner.",
+        "answers": [
+          "cook"
+        ],
+        "translation": {
+          "id": "Mereka tidak memasak makan malam."
+        },
+        "why": {
+          "en": "After didn’t, use the base verb. Didn’t already shows the past.",
+          "id": "Setelah didn’t, pakai kata kerja dasar. Didn’t sudah menunjukkan waktu lampau."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "____ you go out last night?",
+        "options": [
+          "Do",
+          "Were",
+          "Did"
+        ],
+        "answers": [
+          "Did"
+        ],
+        "translation": {
+          "id": "Apakah kamu pergi keluar tadi malam?"
+        },
+        "why": {
+          "en": "Past questions start with Did, then the subject and base verb.",
+          "id": "Kalimat tanya lampau diawali Did, lalu subjek dan kata kerja dasar."
+        }
+      }
+    ]
+  },
+  "check": {
+    "title": {
+      "en": "Correct the sentence",
+      "id": "Perbaiki kalimatnya"
+    },
+    "help": {
+      "en": "Each sentence has one mistake. Use the past simple and type the whole sentence.",
+      "id": "Tiap kalimat punya satu kesalahan. Pakai past simple, lalu ketik seluruh kalimatnya."
+    },
+    "items": [
+      {
+        "type": "fix",
+        "text": "He goed to Bandung.",
+        "answers": [
+          "He went to Bandung."
+        ],
+        "translation": {
+          "id": "Dia pergi ke Bandung."
+        },
+        "why": {
+          "en": "Go is irregular: go, went.",
+          "id": "Go tidak beraturan: go, went."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "I didn’t went out.",
+        "answers": [
+          "I didn’t go out."
+        ],
+        "translation": {
+          "id": "Saya tidak pergi keluar."
+        },
+        "why": {
+          "en": "After didn’t, use the base verb: go.",
+          "id": "Setelah didn’t, pakai kata kerja dasar: go."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "We was tired.",
+        "answers": [
+          "We were tired."
+        ],
+        "translation": {
+          "id": "Kami lelah."
+        },
+        "why": {
+          "en": "Use were with we, you and they.",
+          "id": "Pakai were untuk we, you, dan they."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Did you saw the movie?",
+        "answers": [
+          "Did you see the movie?"
+        ],
+        "translation": {
+          "id": "Apakah kamu menonton film itu?"
+        },
+        "why": {
+          "en": "After Did, use the base verb: see.",
+          "id": "Setelah Did, pakai kata kerja dasar: see."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Yesterday I watch TV.",
+        "answers": [
+          "Yesterday I watched TV.",
+          "I watched TV yesterday."
+        ],
+        "translation": {
+          "id": "Kemarin saya menonton TV."
+        },
+        "why": {
+          "en": "“Yesterday” is finished time, so add -ed.",
+          "id": "“Yesterday” waktu yang sudah lewat, jadi tambah -ed."
+        }
+      }
+    ]
+  }
+}

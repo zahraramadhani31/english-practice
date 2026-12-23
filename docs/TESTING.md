@@ -1,8 +1,8 @@
-# Catatan pengujian, tahap 1 dan 2
+# Catatan pengujian, tahap 1 sampai 3
 
-Tanggal: 22 Desember 2026.
+Tanggal: 23 Desember 2026.
 
-## Tes otomatis (`npm test`): 36 lolos
+## Tes otomatis (`npm test`): 44 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -10,6 +10,7 @@ Tanggal: 22 Desember 2026.
 - Materi: 12 kata lengkap di setiap level, tidak ada kata atau arti yang sama dalam satu unit.
 - Kuis: empat pilihan berbeda, satu jawaban benar, batas 60%.
 - Modul Vocabulary: dari dashboard sampai hasil kuis, nilai rendah, langkah yang dilompati, suara tersedia dan tidak tersedia.
+- Modul Grammar: semua soal bisa dijawab benar, soal perbaikan memang salah, jawaban ketik yang diterima dan ditolak, alur dari halaman unit sampai hasil.
 - Learning path: melihat level lain, mengganti level, unit yang belum dibuka.
 - Alur: onboarding lengkap, level wajib dipilih, tidak bisa melompati langkah, Settings, hapus progres dengan konfirmasi.
 
@@ -21,11 +22,13 @@ Tanggal: 22 Desember 2026.
 - Tidak ada error di konsol dan tidak ada permintaan ke server lain.
 
 - Seluruh langkah Vocabulary A2 diselesaikan di 320, 390, 768, 1000, dan 1440 px, dan langkah kartu serta kuis B2 di 320, 390, dan 1000 px.
+- Seluruh langkah Grammar diselesaikan sekali di setiap level: A2 di 1440, A1 di 1000, B1 di 768, B2 di 390, dan C1 di 320 px.
 - Penjelasan jawaban tidak tertutup tombol bawah di layar kecil.
 - Penyimpanan diblokir: belajar tetap bisa lanjut dan peringatan muncul.
 
 ## Belum diuji
 
+- Mengetik dengan keyboard layar di HP.
 - Suara yang benar-benar terdengar. Yang diuji hanya perintahnya.
 
 - Firefox, Safari, dan Edge.

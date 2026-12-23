@@ -29,7 +29,7 @@ Semua berjalan di browser. Tidak ada backend, akun, atau database, karena MVP ha
 | `context/` | Data yang dipakai bersama |
 | `hooks/` | Fungsi bantu React, misalnya `useI18n` |
 | `services/` | Penghubung ke luar aplikasi, LocalStorage (`storage.js`) dan suara browser (`speech.js`) |
-| `utils/` | Perhitungan, misalnya langkah berikutnya (`progress.js`) dan soal kuis (`quiz.js`) |
+| `utils/` | Perhitungan, misalnya langkah berikutnya (`progress.js`), soal kuis (`quiz.js`), dan pemeriksaan jawaban (`answers.js`) |
 | `styles/` | CSS. Warna ada di `tokens.css` |
 | `test/` | Tes otomatis |
 
@@ -59,9 +59,27 @@ Setiap langkah yang selesai menjadi satu catatan di `records`. Langkah kuis juga
 | `/learn/a2-vocabulary/1` | `pages/vocabulary/WordStep.jsx` | Tombol lanjut ditekan |
 | `/learn/a2-vocabulary/2` | `pages/vocabulary/WordStep.jsx` | Tombol lanjut ditekan |
 | `/learn/a2-vocabulary/3` | `pages/vocabulary/FlashcardStep.jsx` | Semua kartu dinilai |
-| `/learn/a2-vocabulary/4` | `pages/vocabulary/QuizStep.jsx`, `QuizResult.jsx` | Soal terakhir dijawab |
+| `/learn/a2-vocabulary/4` | `pages/vocabulary/QuizStep.jsx` | Soal terakhir dijawab |
 
-`VocabularyStepPage.jsx` memilih langkah dari alamat, menolak langkah yang dilompati, dan mencatat hasilnya. Sebuah unit terbuka otomatis kalau materinya ada di `data/vocabulary/index.js`.
+## Alur modul Grammar
+
+Alamatnya sama, misalnya `/learn/a2-grammar/3`.
+
+| Langkah | File | Isi |
+|---|---|---|
+| 1 dan 2 | `pages/grammar/PatternStep.jsx` | Pola dan contoh |
+| 3 | `pages/grammar/GrammarQuizStep.jsx` | Pilih atau isi. Tidak menyimpan nilai |
+| 4 | `pages/grammar/GrammarQuizStep.jsx` | Perbaiki kalimat. Nilainya disimpan |
+
+## Bagian yang dipakai kedua modul
+
+- `pages/lesson/StepPage.jsx` membaca langkah dari alamat, menolak langkah yang dilompati, dan mencatat hasilnya. Isinya diserahkan ke `VocabularyStepPage` atau `GrammarStepPage`.
+- `components/learning/Quiz.jsx` menampilkan soal satu per satu, dan `QuizResult.jsx` menampilkan hasilnya.
+- Sebuah unit terbuka otomatis kalau materinya ada di `data/vocabulary/index.js` atau `data/grammar/index.js`.
+
+## Memeriksa jawaban yang diketik
+
+`utils/answers.js` menyamakan huruf besar, spasi, koma, titik akhir, dan bentuk singkat (`didn't` = `did not`), lalu mencocokkannya dengan daftar jawaban di file materi. Jadi kalimat yang benar tetapi tidak ada di daftar tetap dianggap belum tepat. Kalau menemukan yang seperti itu, tambahkan ke `answers` pada soalnya.
 
 ## Keputusan penting
 

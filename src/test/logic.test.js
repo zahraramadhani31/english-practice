@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import levels from '../data/levels.json';
 import units from '../data/units.json';
 import { vocabulary } from '../data/vocabulary/index.js';
-import { buildVocabularyQuiz, isLowScore } from '../utils/quiz.js';
+import { grammar } from '../data/grammar/index.js';
+import { isAnswerRight, isTypedAnswerRight } from '../utils/answers.js';
+import { buildGrammarQuiz, buildVocabularyQuiz, isLowScore } from '../utils/quiz.js';
 import { SKILLS } from '../data/constants.js';
 import { dictionaries, translate } from '../i18n/translate.js';
 import { BACKUP_KEY, STORAGE_KEY, createDefaultData, detectLanguage, loadData, sanitizeData, saveData } from '../services/storage.js';
@@ -150,5 +152,64 @@ describe('kuis', () => {
   it('memakai batas 60%', () => {
     expect(isLowScore(7, 12)).toBe(true);
     expect(isLowScore(8, 12)).toBe(false);
+  });
+});
+
+describe('materi grammar', () => {
+  it('lengkap di setiap level', () => {
+    expect(Object.keys(grammar)).toEqual(units.filter((u) => u.skill === 'grammar').map((u) => u.id));
+    for (const content of Object.values(grammar)) {
+      expect([content.learn, content.example, content.practice, content.check].map((part) => part.items.length)).toEqual([5, 6, 5, 5]);
+      for (const part of Object.values(content)) {
+        for (const item of [part.title, part.help, ...part.items.map((i) => i.note ?? i.why)]) expect(item.en && item.id).toBeTruthy();
+        for (const item of part.items) expect(item.translation.id, item.text).toBeTruthy();
+      }
+    }
+  });
+
+  it('setiap soal bisa dijawab benar, dan soal perbaikan memang salah', () => {
+    for (const content of Object.values(grammar)) {
+      for (const question of buildGrammarQuiz([...content.practice.items, ...content.check.items])) {
+        for (const answer of question.answers) expect(isAnswerRight(question, answer), answer).toBe(true);
+        if (question.type === 'choice') {
+          expect(new Set(question.options).size).toBe(3);
+          expect(question.options).toContain(question.answers[0]);
+        }
+        if (question.type === 'fix') expect(isAnswerRight(question, question.text), question.text).toBe(false);
+        else expect(question.text).toContain('____');
+      }
+    }
+  });
+});
+
+describe('jawaban yang diketik', () => {
+  it('menerima perbedaan yang bukan kesalahan grammar', () => {
+    const right = [
+      ['i didnt go out'.replace('didnt', "didn't"), 'I didn’t go out.'],
+      ['  I  did not go out ', 'I didn’t go out.'],
+      ['Yesterday, I watched TV!', 'Yesterday I watched TV.'],
+      ['She’s lived here since 2020', 'She has lived here since 2020.'],
+      ["If he'd studied harder, he'd have passed", 'If he had studied harder, he would have passed.'],
+      ["We've met before", 'We have met before.'],
+    ];
+    for (const [typed, answer] of right) expect(isTypedAnswerRight(typed, [answer]), typed).toBe(true);
+  });
+
+  it('tetap menolak grammar yang salah', () => {
+    const wrong = [
+      ['I didn’t went out', 'I didn’t go out.'],
+      ['If I would more money', 'If I had more money'],
+      ['She have lived here', 'She has lived here'],
+      ['', 'went'],
+      ['wents', 'went'],
+    ];
+    for (const [typed, answer] of wrong) expect(isTypedAnswerRight(typed, [answer]), typed).toBe(false);
+  });
+
+  it('menerima seluruh kalimat untuk soal isian', () => {
+    const question = { type: 'fill', text: 'I ____ (play) soccer yesterday.', answers: ['played'] };
+    expect(isAnswerRight(question, 'played')).toBe(true);
+    expect(isAnswerRight(question, 'I played soccer yesterday.')).toBe(true);
+    expect(isAnswerRight(question, 'I play soccer yesterday.')).toBe(false);
   });
 });

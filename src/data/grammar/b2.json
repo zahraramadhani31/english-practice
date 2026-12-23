@@ -1,0 +1,315 @@
+{
+  "learn": {
+    "title": {
+      "en": "Unreal now, unreal then",
+      "id": "Tidak nyata: sekarang dan dulu"
+    },
+    "help": {
+      "en": "Use the second conditional for the present and the third for the past.",
+      "id": "Second conditional untuk masa kini, third conditional untuk masa lampau."
+    },
+    "items": [
+      {
+        "text": "If I had more time, I would learn Japanese.",
+        "translation": {
+          "id": "Kalau punya lebih banyak waktu, saya akan belajar bahasa Jepang."
+        },
+        "note": {
+          "en": "Second conditional, unreal now: if + past simple, would + base verb.",
+          "id": "Second conditional, tidak nyata sekarang: if + past simple, would + kata kerja dasar."
+        }
+      },
+      {
+        "text": "If I were you, I would take the job.",
+        "translation": {
+          "id": "Kalau saya jadi kamu, saya akan menerima pekerjaan itu."
+        },
+        "note": {
+          "en": "With be, use were for every subject. “Was” is common in casual speech.",
+          "id": "Untuk be, pakai were bagi semua subjek. “Was” umum dalam percakapan santai."
+        }
+      },
+      {
+        "text": "If we had left earlier, we would have caught the train.",
+        "translation": {
+          "id": "Seandainya kami berangkat lebih awal, kami pasti sempat naik kereta itu."
+        },
+        "note": {
+          "en": "Third conditional, unreal past: if + had + past participle, would have + past participle.",
+          "id": "Third conditional, tidak nyata di masa lampau: if + had + past participle, would have + past participle."
+        }
+      },
+      {
+        "text": "She could have passed if she had studied.",
+        "translation": {
+          "id": "Dia bisa saja lulus seandainya dia belajar."
+        },
+        "note": {
+          "en": "Use could or might when the result was only possible. No comma when if comes second.",
+          "id": "Pakai could atau might kalau hasilnya hanya mungkin. Tanpa koma kalau if di bagian kedua."
+        }
+      },
+      {
+        "text": "What would you do if you lost your phone?",
+        "translation": {
+          "id": "Apa yang akan kamu lakukan kalau ponselmu hilang?"
+        },
+        "note": {
+          "en": "Question: would + subject + base verb.",
+          "id": "Kalimat tanya: would + subjek + kata kerja dasar."
+        }
+      }
+    ]
+  },
+  "example": {
+    "title": {
+      "en": "What is the real situation?",
+      "id": "Apa kenyataannya?"
+    },
+    "help": {
+      "en": "Each sentence imagines something different from what is true.",
+      "id": "Tiap kalimat membayangkan hal yang berbeda dari kenyataan."
+    },
+    "items": [
+      {
+        "text": "If he spoke English, he would apply for that job.",
+        "translation": {
+          "id": "Kalau bisa berbahasa Inggris, dia akan melamar pekerjaan itu."
+        },
+        "note": {
+          "en": "In reality, he doesn’t speak English.",
+          "id": "Kenyataannya, dia tidak bisa berbahasa Inggris."
+        }
+      },
+      {
+        "text": "I would travel more if flights were cheaper.",
+        "translation": {
+          "id": "Saya akan lebih sering bepergian kalau tiket pesawat lebih murah."
+        },
+        "note": {
+          "en": "In reality, flights are expensive.",
+          "id": "Kenyataannya, tiket pesawat mahal."
+        }
+      },
+      {
+        "text": "If it hadn’t rained, we would have gone hiking.",
+        "translation": {
+          "id": "Seandainya tidak hujan, kami pasti sudah pergi mendaki."
+        },
+        "note": {
+          "en": "In reality, it rained and we didn’t go.",
+          "id": "Kenyataannya, hujan turun dan kami tidak pergi."
+        }
+      },
+      {
+        "text": "They would have won if their best player hadn’t been injured.",
+        "translation": {
+          "id": "Mereka pasti menang seandainya pemain terbaiknya tidak cedera."
+        },
+        "note": {
+          "en": "In reality, the player was injured and they lost.",
+          "id": "Kenyataannya, pemain itu cedera dan mereka kalah."
+        }
+      },
+      {
+        "text": "If I had known about the traffic, I might have taken the train.",
+        "translation": {
+          "id": "Seandainya tahu jalanan macet, saya mungkin sudah naik kereta."
+        },
+        "note": {
+          "en": "Might have: a possible result, not a certain one.",
+          "id": "Might have: hasil yang mungkin, belum tentu."
+        }
+      },
+      {
+        "text": "If she didn’t live so far away, we would see her more often.",
+        "translation": {
+          "id": "Kalau dia tidak tinggal sejauh itu, kami akan lebih sering bertemu dengannya."
+        },
+        "note": {
+          "en": "In reality, she lives far away.",
+          "id": "Kenyataannya, dia tinggal jauh."
+        }
+      }
+    ]
+  },
+  "practice": {
+    "title": {
+      "en": "Choose or type the right form",
+      "id": "Pilih atau ketik bentuk yang tepat"
+    },
+    "help": {
+      "en": "Five questions. You get an explanation after each one.",
+      "id": "Lima soal. Ada penjelasan setelah tiap jawaban."
+    },
+    "items": [
+      {
+        "type": "choice",
+        "text": "If I ____ rich, I would buy a house by the sea.",
+        "options": [
+          "am",
+          "were",
+          "would be"
+        ],
+        "answers": [
+          "were"
+        ],
+        "translation": {
+          "id": "Kalau kaya, saya akan membeli rumah di tepi laut."
+        },
+        "why": {
+          "en": "Unreal now: use the past form after if, and were with be.",
+          "id": "Tidak nyata sekarang: pakai bentuk lampau setelah if, dan were untuk be."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "If they had called last night, I ____ them.",
+        "options": [
+          "will help",
+          "would have helped",
+          "had helped"
+        ],
+        "answers": [
+          "would have helped"
+        ],
+        "translation": {
+          "id": "Seandainya mereka menelepon tadi malam, saya pasti sudah membantu mereka."
+        },
+        "why": {
+          "en": "Unreal past: would have + past participle.",
+          "id": "Tidak nyata di masa lampau: would have + past participle."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "If she ____ (have) a car, she would drive to work.",
+        "answers": [
+          "had"
+        ],
+        "translation": {
+          "id": "Kalau punya mobil, dia akan menyetir ke tempat kerja."
+        },
+        "why": {
+          "en": "Second conditional: if + past simple.",
+          "id": "Second conditional: if + past simple."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "If we had ____ (know) about the party, we would have gone.",
+        "answers": [
+          "known"
+        ],
+        "translation": {
+          "id": "Seandainya tahu ada pesta, kami pasti datang."
+        },
+        "why": {
+          "en": "After had, use the past participle: know, knew, known.",
+          "id": "Setelah had, pakai past participle: know, knew, known."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "What would you do if you ____ your job?",
+        "options": [
+          "lose",
+          "would lose",
+          "lost"
+        ],
+        "answers": [
+          "lost"
+        ],
+        "translation": {
+          "id": "Apa yang akan kamu lakukan kalau kehilangan pekerjaan?"
+        },
+        "why": {
+          "en": "Would is in the result, so the if clause takes the past simple.",
+          "id": "Would ada di bagian hasil, jadi bagian if memakai past simple."
+        }
+      }
+    ]
+  },
+  "check": {
+    "title": {
+      "en": "Correct the sentence",
+      "id": "Perbaiki kalimatnya"
+    },
+    "help": {
+      "en": "Each sentence has one mistake. Keep would where it is correct and type the whole sentence.",
+      "id": "Tiap kalimat punya satu kesalahan. Biarkan would yang sudah benar, lalu ketik seluruh kalimatnya."
+    },
+    "items": [
+      {
+        "type": "fix",
+        "text": "If I would have more money, I would travel.",
+        "answers": [
+          "If I had more money, I would travel."
+        ],
+        "translation": {
+          "id": "Kalau punya lebih banyak uang, saya akan bepergian."
+        },
+        "why": {
+          "en": "Don’t use would after if. Use the past simple: had.",
+          "id": "Jangan pakai would setelah if. Pakai past simple: had."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "If he studied harder, he would have passed the test last week.",
+        "answers": [
+          "If he had studied harder, he would have passed the test last week."
+        ],
+        "translation": {
+          "id": "Seandainya belajar lebih giat, dia pasti lulus tes minggu lalu."
+        },
+        "why": {
+          "en": "The test is in the past, so use had + past participle after if.",
+          "id": "Tesnya sudah lewat, jadi pakai had + past participle setelah if."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "If you will ask her, she would say yes.",
+        "answers": [
+          "If you asked her, she would say yes."
+        ],
+        "translation": {
+          "id": "Kalau kamu bertanya kepadanya, dia akan bilang ya."
+        },
+        "why": {
+          "en": "The result has would, so use the past simple after if: asked.",
+          "id": "Bagian hasilnya memakai would, jadi pakai past simple setelah if: asked."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "We would have arrived on time if we took a taxi.",
+        "answers": [
+          "We would have arrived on time if we had taken a taxi."
+        ],
+        "translation": {
+          "id": "Kami pasti tiba tepat waktu seandainya naik taksi."
+        },
+        "why": {
+          "en": "Would have shows the unreal past, so use had taken.",
+          "id": "Would have menunjukkan masa lampau yang tidak nyata, jadi pakai had taken."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "What would you did if you won?",
+        "answers": [
+          "What would you do if you won?"
+        ],
+        "translation": {
+          "id": "Apa yang akan kamu lakukan kalau menang?"
+        },
+        "why": {
+          "en": "After would, use the base verb: do.",
+          "id": "Setelah would, pakai kata kerja dasar: do."
+        }
+      }
+    ]
+  }
+}

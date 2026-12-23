@@ -29,7 +29,7 @@ fieldset {
 
 legend { padding: 0; }
 
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 
 a { color: inherit; }
 

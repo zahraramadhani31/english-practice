@@ -1,0 +1,316 @@
+{
+  "learn": {
+    "title": {
+      "en": "Finished time or not?",
+      "id": "Waktunya sudah lewat atau belum?"
+    },
+    "help": {
+      "en": "Say when it happened: past simple. Connect it to now: present perfect.",
+      "id": "Menyebut kapan terjadinya: past simple. Masih terkait dengan sekarang: present perfect."
+    },
+    "items": [
+      {
+        "text": "I’ve been to Bali.",
+        "translation": {
+          "id": "Saya pernah ke Bali."
+        },
+        "note": {
+          "en": "An experience, with no date: present perfect. Use have or has + past participle.",
+          "id": "Pengalaman tanpa menyebut waktunya: present perfect. Pakai have atau has + past participle."
+        }
+      },
+      {
+        "text": "I went to Bali last year.",
+        "translation": {
+          "id": "Saya pergi ke Bali tahun lalu."
+        },
+        "note": {
+          "en": "“Last year” is finished: past simple.",
+          "id": "“Last year” sudah lewat: past simple."
+        }
+      },
+      {
+        "text": "She has worked here since 2020.",
+        "translation": {
+          "id": "Dia sudah bekerja di sini sejak 2020."
+        },
+        "note": {
+          "en": "It started in the past and is still true. Use since + a starting point, for + a length of time.",
+          "id": "Dimulai di masa lalu dan masih berlaku. Pakai since + titik awal, for + lama waktu."
+        }
+      },
+      {
+        "text": "Have you ever tried sushi?",
+        "translation": {
+          "id": "Apakah kamu pernah mencoba sushi?"
+        },
+        "note": {
+          "en": "Ever, never, just, already and yet often go with the present perfect.",
+          "id": "Ever, never, just, already, dan yet sering dipakai dengan present perfect."
+        }
+      },
+      {
+        "text": "When did you start your job?",
+        "translation": {
+          "id": "Kapan kamu mulai bekerja?"
+        },
+        "note": {
+          "en": "“When” asks about a finished time: past simple.",
+          "id": "“When” menanyakan waktu yang sudah lewat: past simple."
+        }
+      }
+    ]
+  },
+  "example": {
+    "title": {
+      "en": "Two tenses, six sentences",
+      "id": "Dua tense dalam enam kalimat"
+    },
+    "help": {
+      "en": "Look for the time words. They tell you which tense to use.",
+      "id": "Cari kata penunjuk waktunya. Dari situ kelihatan tense yang dipakai."
+    },
+    "items": [
+      {
+        "text": "I’ve never flown before.",
+        "translation": {
+          "id": "Saya belum pernah naik pesawat."
+        },
+        "note": {
+          "en": "have + never + flown",
+          "id": "have + never + flown"
+        }
+      },
+      {
+        "text": "I met my best friend in 2019.",
+        "translation": {
+          "id": "Saya bertemu sahabat saya pada tahun 2019."
+        },
+        "note": {
+          "en": "“in 2019” is a finished time",
+          "id": "“in 2019” waktu yang sudah lewat"
+        }
+      },
+      {
+        "text": "We’ve lived in this house for ten years.",
+        "translation": {
+          "id": "Kami sudah tinggal di rumah ini selama sepuluh tahun."
+        },
+        "note": {
+          "en": "“for ten years”, and still true now",
+          "id": "“for ten years”, dan masih berlaku sekarang"
+        }
+      },
+      {
+        "text": "They moved to Surabaya two years ago.",
+        "translation": {
+          "id": "Mereka pindah ke Surabaya dua tahun lalu."
+        },
+        "note": {
+          "en": "“ago” goes with the past simple",
+          "id": "“ago” dipakai dengan past simple"
+        }
+      },
+      {
+        "text": "He has just finished his report.",
+        "translation": {
+          "id": "Dia baru saja menyelesaikan laporannya."
+        },
+        "note": {
+          "en": "has + just + finished",
+          "id": "has + just + finished"
+        }
+      },
+      {
+        "text": "Have you finished your homework yet?",
+        "translation": {
+          "id": "Apakah kamu sudah menyelesaikan PR-mu?"
+        },
+        "note": {
+          "en": "Have + you + finished, with yet at the end",
+          "id": "Have + you + finished, dengan yet di akhir"
+        }
+      }
+    ]
+  },
+  "practice": {
+    "title": {
+      "en": "Choose or type the right form",
+      "id": "Pilih atau ketik bentuk yang tepat"
+    },
+    "help": {
+      "en": "Five questions. You get an explanation after each one.",
+      "id": "Lima soal. Ada penjelasan setelah tiap jawaban."
+    },
+    "items": [
+      {
+        "type": "choice",
+        "text": "I ____ my keys yesterday.",
+        "options": [
+          "have lost",
+          "lost",
+          "lose"
+        ],
+        "answers": [
+          "lost"
+        ],
+        "translation": {
+          "id": "Saya kehilangan kunci kemarin."
+        },
+        "why": {
+          "en": "“Yesterday” is a finished time, so use the past simple.",
+          "id": "“Yesterday” waktu yang sudah lewat, jadi pakai past simple."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "She ____ here since January.",
+        "options": [
+          "worked",
+          "works",
+          "has worked"
+        ],
+        "answers": [
+          "has worked"
+        ],
+        "translation": {
+          "id": "Dia sudah bekerja di sini sejak Januari."
+        },
+        "why": {
+          "en": "“Since January” is still true now, so use the present perfect.",
+          "id": "“Since January” masih berlaku sekarang, jadi pakai present perfect."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "We ____ (visit) Yogyakarta last month.",
+        "answers": [
+          "visited"
+        ],
+        "translation": {
+          "id": "Kami mengunjungi Yogyakarta bulan lalu."
+        },
+        "why": {
+          "en": "“Last month” is finished: past simple.",
+          "id": "“Last month” sudah lewat: past simple."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "Have you ever ____ (eat) rendang?",
+        "answers": [
+          "eaten"
+        ],
+        "translation": {
+          "id": "Apakah kamu pernah makan rendang?"
+        },
+        "why": {
+          "en": "After have, use the past participle: eat, ate, eaten.",
+          "id": "Setelah have, pakai past participle: eat, ate, eaten."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "When ____ the course?",
+        "options": [
+          "have you started",
+          "did you start",
+          "you started"
+        ],
+        "answers": [
+          "did you start"
+        ],
+        "translation": {
+          "id": "Kapan kamu mulai kursusnya?"
+        },
+        "why": {
+          "en": "“When” asks about a finished time: did + subject + base verb.",
+          "id": "“When” menanyakan waktu yang sudah lewat: did + subjek + kata kerja dasar."
+        }
+      }
+    ]
+  },
+  "check": {
+    "title": {
+      "en": "Correct the sentence",
+      "id": "Perbaiki kalimatnya"
+    },
+    "help": {
+      "en": "Each sentence has one wrong verb form. Keep the time words and type the whole sentence.",
+      "id": "Tiap kalimat punya satu bentuk kata kerja yang salah. Biarkan kata waktunya, lalu ketik seluruh kalimatnya."
+    },
+    "items": [
+      {
+        "type": "fix",
+        "text": "I have seen that movie last night.",
+        "answers": [
+          "I saw that movie last night."
+        ],
+        "translation": {
+          "id": "Saya menonton film itu tadi malam."
+        },
+        "why": {
+          "en": "“Last night” is finished, so use the past simple: saw.",
+          "id": "“Last night” sudah lewat, jadi pakai past simple: saw."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "She lives here since 2020.",
+        "answers": [
+          "She has lived here since 2020.",
+          "She has been living here since 2020."
+        ],
+        "translation": {
+          "id": "Dia sudah tinggal di sini sejak 2020."
+        },
+        "why": {
+          "en": "With since, use the present perfect for something that is still true.",
+          "id": "Dengan since, pakai present perfect untuk hal yang masih berlaku."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Did you ever been to Bali?",
+        "answers": [
+          "Have you ever been to Bali?"
+        ],
+        "translation": {
+          "id": "Apakah kamu pernah ke Bali?"
+        },
+        "why": {
+          "en": "Been is a past participle, so it needs have.",
+          "id": "Been adalah past participle, jadi perlu have."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "We have meet before.",
+        "answers": [
+          "We have met before."
+        ],
+        "translation": {
+          "id": "Kami pernah bertemu sebelumnya."
+        },
+        "why": {
+          "en": "After have, use the past participle: meet, met, met.",
+          "id": "Setelah have, pakai past participle: meet, met, met."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "When have you arrived?",
+        "answers": [
+          "When did you arrive?"
+        ],
+        "translation": {
+          "id": "Kapan kamu tiba?"
+        },
+        "why": {
+          "en": "“When” asks about a finished time: did + subject + base verb.",
+          "id": "“When” menanyakan waktu yang sudah lewat: did + subjek + kata kerja dasar."
+        }
+      }
+    ]
+  }
+}

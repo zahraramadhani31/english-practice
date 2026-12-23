@@ -8,13 +8,15 @@ import { useI18n } from '../../hooks/useI18n.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { countStepsDone, getLastScore, getNextStep } from '../../utils/progress.js';
 import Icon from '../../components/common/Icon.jsx';
+import UnitPreview from './UnitPreview.jsx';
 
-const PREVIEW_COUNT = 3;
+// Awalan kunci teks untuk tiap modul, misalnya t('grammar.step.1').
+const TEXT_PREFIX = { vocabulary: 'vocab', grammar: 'grammar' };
 
 export default function LessonPage() {
   const unit = getUnit(useParams().unitId);
   const { records } = useAppData().data;
-  const { t, pick, language } = useI18n();
+  const { t, pick } = useI18n();
   usePageTitle(unit ? pick(unit.title) : t('notFound.title'));
 
   const backLink = <Link to={unit ? `/learn?level=${unit.level}` : '/learn'} className="back-link"><Icon name="back" /> {t('nav.path')}</Link>;
@@ -32,7 +34,8 @@ export default function LessonPage() {
     );
   }
 
-  const words = vocabulary[unit.id];
+  const textPrefix = TEXT_PREFIX[unit.skill];
+  const wordCount = vocabulary[unit.id]?.length;
   const done = countStepsDone(records, unit.level, unit.skill);
   const nextStep = getNextStep(records, unit);
   const lastScore = getLastScore(records, unit);
@@ -75,7 +78,7 @@ export default function LessonPage() {
                   </span>
                   <div>
                     <h3>{t(`step.${step}`)}</h3>
-                    <p className="small muted">{t(`vocab.step.${step}`, { count: words.length })}</p>
+                    <p className="small muted">{t(`${textPrefix}.step.${step}`, { count: wordCount })}</p>
                   </div>
                   <div className="step-list__end">
                     {isOpen && (
@@ -93,18 +96,9 @@ export default function LessonPage() {
         </section>
 
         <aside>
-          <h2 className="section-title">{t('lesson.words')}</h2>
-          <ul className="card preview">
-            {words.slice(0, PREVIEW_COUNT).map((item) => (
-              <li key={item.word}>
-                <p><strong lang="en">{item.word}</strong> <span className="small muted">{t(`pos.${item.pos}`)}</span></p>
-                <p lang="en" className="small">{item.example}</p>
-                {item.translation[language] && <p className="small muted">{item.translation[language]}</p>}
-              </li>
-            ))}
-          </ul>
+          <UnitPreview unit={unit} />
           <h3>{t('lesson.before')}</h3>
-          <p className="small muted">{t('vocab.before')}</p>
+          <p className="small muted">{t(`${textPrefix}.before`)}</p>
         </aside>
       </div>
     </div>

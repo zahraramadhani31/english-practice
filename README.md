@@ -2,7 +2,7 @@
 
 Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Listening, dan Speaking.
 
-**Status: coding tahap 2.** Learning path dan modul Vocabulary sudah bisa dipakai. Tiga modul lain belum ada, jadi ini belum siap dipakai umum.
+**Status: coding tahap 3.** Modul Vocabulary dan Grammar sudah bisa dipakai. Listening dan Speaking belum ada, jadi ini belum siap dipakai umum.
 
 | Bagian | Status |
 |---|---|
@@ -12,10 +12,11 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 | Profile & settings | Selesai |
 | Learning path | Selesai |
 | Modul Vocabulary, 12 kata di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |
-| Hasil kuis | Selesai untuk Vocabulary |
+| Modul Grammar, satu unit di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |
+| Hasil kuis | Selesai |
 | Dashboard | Selesai: langkah berikutnya, target, progres, aktivitas terbaru |
 | Kata favorit | Bisa ditandai, halaman daftarnya belum ada |
-| Modul Grammar, Listening, Speaking, dan My progress | Belum dibuat |
+| Modul Listening, Speaking, dan My progress | Belum dibuat |
 
 ## Yang perlu dipasang
 
@@ -42,6 +43,7 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 ## Mengubah isi
 
 - Kata, arti, dan contoh kalimat: `src/data/vocabulary/`, satu file untuk setiap level.
+- Pola, contoh, dan soal grammar: `src/data/grammar/`, satu file untuk setiap level.
 - Teks tombol dan judul: `src/i18n/en.js` dan `src/i18n/id.js`.
 
 ## Kalau ada masalah

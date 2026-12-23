@@ -1,0 +1,315 @@
+{
+  "learn": {
+    "title": {
+      "en": "How the present simple works",
+      "id": "Cara kerja present simple"
+    },
+    "help": {
+      "en": "Use it for habits and things that are always true.",
+      "id": "Dipakai untuk kebiasaan dan hal yang selalu benar."
+    },
+    "items": [
+      {
+        "text": "I drink coffee every morning.",
+        "translation": {
+          "id": "Saya minum kopi setiap pagi."
+        },
+        "note": {
+          "en": "With I, you, we and they: use the base verb.",
+          "id": "Untuk I, you, we, dan they: pakai kata kerja dasar."
+        }
+      },
+      {
+        "text": "She drinks tea.",
+        "translation": {
+          "id": "Dia minum teh."
+        },
+        "note": {
+          "en": "With he, she and it: add -s.",
+          "id": "Untuk he, she, dan it: tambah -s."
+        }
+      },
+      {
+        "text": "He watches TV at night.",
+        "translation": {
+          "id": "Dia menonton TV di malam hari."
+        },
+        "note": {
+          "en": "After -ch, -sh, -s, -x or -o, add -es: watches, goes.",
+          "id": "Setelah -ch, -sh, -s, -x, atau -o, tambah -es: watches, goes."
+        }
+      },
+      {
+        "text": "I don’t eat breakfast.",
+        "translation": {
+          "id": "Saya tidak sarapan."
+        },
+        "note": {
+          "en": "Negative: don’t + base verb. Use doesn’t with he, she and it.",
+          "id": "Kalimat negatif: don’t + kata kerja dasar. Pakai doesn’t untuk he, she, dan it."
+        }
+      },
+      {
+        "text": "Do you work on weekends?",
+        "translation": {
+          "id": "Apakah kamu bekerja di akhir pekan?"
+        },
+        "note": {
+          "en": "Question: Do + subject + base verb. Use Does with he, she and it.",
+          "id": "Kalimat tanya: Do + subjek + kata kerja dasar. Pakai Does untuk he, she, dan it."
+        }
+      }
+    ]
+  },
+  "example": {
+    "title": {
+      "en": "Daily life in six sentences",
+      "id": "Keseharian dalam enam kalimat"
+    },
+    "help": {
+      "en": "Look at who does the action, then look at the verb.",
+      "id": "Lihat siapa pelakunya, lalu lihat kata kerjanya."
+    },
+    "items": [
+      {
+        "text": "I get up at six every day.",
+        "translation": {
+          "id": "Saya bangun pukul enam setiap hari."
+        },
+        "note": {
+          "en": "I + get",
+          "id": "I + get"
+        }
+      },
+      {
+        "text": "My father goes to work by bus.",
+        "translation": {
+          "id": "Ayah saya pergi bekerja naik bus."
+        },
+        "note": {
+          "en": "My father = he, so go + es",
+          "id": "My father = he, jadi go + es"
+        }
+      },
+      {
+        "text": "We eat dinner at seven.",
+        "translation": {
+          "id": "Kami makan malam pukul tujuh."
+        },
+        "note": {
+          "en": "We + eat",
+          "id": "We + eat"
+        }
+      },
+      {
+        "text": "My sister doesn’t drink coffee.",
+        "translation": {
+          "id": "Saudara perempuan saya tidak minum kopi."
+        },
+        "note": {
+          "en": "doesn’t + drink, not “drinks”",
+          "id": "doesn’t + drink, bukan “drinks”"
+        }
+      },
+      {
+        "text": "They play soccer on Sundays.",
+        "translation": {
+          "id": "Mereka bermain sepak bola setiap hari Minggu."
+        },
+        "note": {
+          "en": "They + play",
+          "id": "They + play"
+        }
+      },
+      {
+        "text": "Does your brother live in Jakarta?",
+        "translation": {
+          "id": "Apakah saudara laki-lakimu tinggal di Jakarta?"
+        },
+        "note": {
+          "en": "Does + your brother + live",
+          "id": "Does + your brother + live"
+        }
+      }
+    ]
+  },
+  "practice": {
+    "title": {
+      "en": "Choose or type the right form",
+      "id": "Pilih atau ketik bentuk yang tepat"
+    },
+    "help": {
+      "en": "Five questions. You get an explanation after each one.",
+      "id": "Lima soal. Ada penjelasan setelah tiap jawaban."
+    },
+    "items": [
+      {
+        "type": "choice",
+        "text": "My mother ____ at a hospital.",
+        "options": [
+          "work",
+          "works",
+          "working"
+        ],
+        "answers": [
+          "works"
+        ],
+        "translation": {
+          "id": "Ibu saya bekerja di rumah sakit."
+        },
+        "why": {
+          "en": "“My mother” is the same as she, so add -s.",
+          "id": "“My mother” sama dengan she, jadi tambah -s."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "____ you like tea?",
+        "options": [
+          "Are",
+          "Do",
+          "Does"
+        ],
+        "answers": [
+          "Do"
+        ],
+        "translation": {
+          "id": "Apakah kamu suka teh?"
+        },
+        "why": {
+          "en": "With you, start the question with Do.",
+          "id": "Untuk you, kalimat tanya diawali Do."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "He ____ (watch) TV every night.",
+        "answers": [
+          "watches"
+        ],
+        "translation": {
+          "id": "Dia menonton TV setiap malam."
+        },
+        "why": {
+          "en": "Watch ends in -ch, so add -es.",
+          "id": "Watch berakhiran -ch, jadi tambah -es."
+        }
+      },
+      {
+        "type": "fill",
+        "text": "We ____ (eat) lunch at noon.",
+        "answers": [
+          "eat"
+        ],
+        "translation": {
+          "id": "Kami makan siang pukul dua belas."
+        },
+        "why": {
+          "en": "With we, use the base verb.",
+          "id": "Untuk we, pakai kata kerja dasar."
+        }
+      },
+      {
+        "type": "choice",
+        "text": "She ____ eat meat.",
+        "options": [
+          "don’t",
+          "doesn’t",
+          "isn’t"
+        ],
+        "answers": [
+          "doesn’t"
+        ],
+        "translation": {
+          "id": "Dia tidak makan daging."
+        },
+        "why": {
+          "en": "With she, use doesn’t before the base verb.",
+          "id": "Untuk she, pakai doesn’t sebelum kata kerja dasar."
+        }
+      }
+    ]
+  },
+  "check": {
+    "title": {
+      "en": "Correct the sentence",
+      "id": "Perbaiki kalimatnya"
+    },
+    "help": {
+      "en": "Each sentence has one mistake. Use the present simple and type the whole sentence.",
+      "id": "Tiap kalimat punya satu kesalahan. Pakai present simple, lalu ketik seluruh kalimatnya."
+    },
+    "items": [
+      {
+        "type": "fix",
+        "text": "She drink coffee every morning.",
+        "answers": [
+          "She drinks coffee every morning."
+        ],
+        "translation": {
+          "id": "Dia minum kopi setiap pagi."
+        },
+        "why": {
+          "en": "With she, add -s.",
+          "id": "Untuk she, tambah -s."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "He don’t like fish.",
+        "answers": [
+          "He doesn’t like fish."
+        ],
+        "translation": {
+          "id": "Dia tidak suka ikan."
+        },
+        "why": {
+          "en": "With he, use doesn’t.",
+          "id": "Untuk he, pakai doesn’t."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "Does she works here?",
+        "answers": [
+          "Does she work here?"
+        ],
+        "translation": {
+          "id": "Apakah dia bekerja di sini?"
+        },
+        "why": {
+          "en": "After Does, use the base verb: work.",
+          "id": "Setelah Does, pakai kata kerja dasar: work."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "They gets up early.",
+        "answers": [
+          "They get up early."
+        ],
+        "translation": {
+          "id": "Mereka bangun pagi-pagi."
+        },
+        "why": {
+          "en": "With they, use the base verb: get.",
+          "id": "Untuk they, pakai kata kerja dasar: get."
+        }
+      },
+      {
+        "type": "fix",
+        "text": "My father go to work at seven.",
+        "answers": [
+          "My father goes to work at seven."
+        ],
+        "translation": {
+          "id": "Ayah saya berangkat kerja pukul tujuh."
+        },
+        "why": {
+          "en": "“My father” is the same as he, and go takes -es.",
+          "id": "“My father” sama dengan he, dan go ditambah -es."
+        }
+      }
+    ]
+  }
+}
