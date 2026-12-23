@@ -2,7 +2,7 @@
 
 Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Listening, dan Speaking.
 
-**Status: coding tahap 4.** Modul Vocabulary, Grammar, dan Listening sudah bisa dipakai. Speaking belum ada, jadi ini belum siap dipakai umum.
+**Status: coding tahap 5.** Keempat modul sudah bisa dipakai di semua level. Ini masih MVP: halaman My progress belum ada, dan materinya belum diperiksa guru.
 
 | Bagian | Status |
 |---|---|
@@ -14,10 +14,11 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 | Modul Vocabulary, 12 kata di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |
 | Modul Grammar, satu unit di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |
 | Modul Listening, satu unit di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |
+| Modul Speaking, satu unit di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru. Pengguna menilai sendiri, tanpa skor |
 | Hasil kuis | Selesai |
 | Dashboard | Selesai: langkah berikutnya, target, progres, aktivitas terbaru |
 | Kata favorit | Bisa ditandai, halaman daftarnya belum ada |
-| Modul Speaking dan My progress | Belum dibuat |
+| My progress dan masukan AI | Belum dibuat |
 
 ## Yang perlu dipasang
 
@@ -46,6 +47,7 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 - Kata, arti, dan contoh kalimat: `src/data/vocabulary/`, satu file untuk setiap level.
 - Pola, contoh, dan soal grammar: `src/data/grammar/`, satu file untuk setiap level.
 - Kata, dialog, dan soal listening: `src/data/listening/`, satu file untuk setiap level.
+- Kalimat bantuan, pertanyaan, dan daftar periksa speaking: `src/data/speaking/`, satu file untuk setiap level.
 - Teks tombol dan judul: `src/i18n/en.js` dan `src/i18n/id.js`.
 
 ## Kalau ada masalah

@@ -1,0 +1,150 @@
+{
+  "prompt": {
+    "text": "What do you usually do in the morning?",
+    "translation": {
+      "id": "Apa yang biasanya kamu lakukan di pagi hari?"
+    }
+  },
+  "task": {
+    "en": "Answer in at least three complete sentences.",
+    "id": "Jawab dalam bahasa Inggris, minimal tiga kalimat lengkap."
+  },
+  "seconds": 60,
+  "minSentences": 3,
+  "learn": {
+    "title": {
+      "en": "Phrases for your morning",
+      "id": "Kalimat untuk menceritakan pagimu"
+    },
+    "help": {
+      "en": "Listen to each sentence, then say it out loud.",
+      "id": "Dengarkan tiap kalimat, lalu ucapkan dengan suara keras."
+    },
+    "items": [
+      {
+        "text": "I usually get up at six.",
+        "translation": {
+          "id": "Saya biasanya bangun pukul enam."
+        },
+        "note": {
+          "en": "Put “usually” before the verb.",
+          "id": "Letakkan “usually” sebelum kata kerja."
+        }
+      },
+      {
+        "text": "First, I take a shower.",
+        "translation": {
+          "id": "Pertama, saya mandi."
+        },
+        "note": {
+          "en": "“First” starts the order of events.",
+          "id": "“First” membuka urutan kegiatan."
+        }
+      },
+      {
+        "text": "After that, I have breakfast.",
+        "translation": {
+          "id": "Setelah itu, saya sarapan."
+        },
+        "note": {
+          "en": "“After that” connects one action to the next.",
+          "id": "“After that” menyambung dua kegiatan."
+        }
+      },
+      {
+        "text": "I always drink tea in the morning.",
+        "translation": {
+          "id": "Saya selalu minum teh di pagi hari."
+        },
+        "note": {
+          "en": "“Always” means every time.",
+          "id": "“Always” berarti selalu."
+        }
+      },
+      {
+        "text": "I leave home at seven thirty.",
+        "translation": {
+          "id": "Saya berangkat dari rumah pukul setengah delapan."
+        },
+        "note": {
+          "en": "Use “at” before a clock time.",
+          "id": "Pakai “at” sebelum jam."
+        }
+      },
+      {
+        "text": "On weekends, I sleep in.",
+        "translation": {
+          "id": "Di akhir pekan, saya bangun lebih siang."
+        },
+        "note": {
+          "en": "“Sleep in” means get up later than usual.",
+          "id": "“Sleep in” berarti bangun lebih siang dari biasanya."
+        }
+      }
+    ]
+  },
+  "sample": [
+    {
+      "text": "I usually get up at six.",
+      "translation": {
+        "id": "Saya biasanya bangun pukul enam."
+      }
+    },
+    {
+      "text": "First, I take a shower.",
+      "translation": {
+        "id": "Pertama, saya mandi."
+      }
+    },
+    {
+      "text": "After that, I have breakfast with my family.",
+      "translation": {
+        "id": "Setelah itu, saya sarapan bersama keluarga."
+      }
+    },
+    {
+      "text": "I leave home at seven thirty and take the bus to campus.",
+      "translation": {
+        "id": "Saya berangkat dari rumah pukul setengah delapan dan naik bus ke kampus."
+      }
+    },
+    {
+      "text": "On weekends, I sleep in.",
+      "translation": {
+        "id": "Di akhir pekan, saya bangun lebih siang."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "question": {
+        "en": "Did you answer the question?",
+        "id": "Apakah kamu menjawab pertanyaannya?"
+      },
+      "tip": {
+        "en": "Talk about your morning, not your whole day.",
+        "id": "Ceritakan pagimu, bukan seharian penuh."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you use the present simple?",
+        "id": "Apakah kamu memakai present simple?"
+      },
+      "tip": {
+        "en": "For habits, say “I get up”, not “I got up”.",
+        "id": "Untuk kebiasaan, katakan “I get up”, bukan “I got up”."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you give enough details?",
+        "id": "Apakah detailnya cukup?"
+      },
+      "tip": {
+        "en": "Add a time, a place or a person.",
+        "id": "Tambahkan jam, tempat, atau orang."
+      }
+    }
+  ]
+}

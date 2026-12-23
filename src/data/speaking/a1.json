@@ -1,0 +1,150 @@
+{
+  "prompt": {
+    "text": "Can you tell me about yourself?",
+    "translation": {
+      "id": "Bisa ceritakan tentang dirimu?"
+    }
+  },
+  "task": {
+    "en": "Answer in at least three complete sentences.",
+    "id": "Jawab dalam bahasa Inggris, minimal tiga kalimat lengkap."
+  },
+  "seconds": 30,
+  "minSentences": 3,
+  "learn": {
+    "title": {
+      "en": "Phrases to introduce yourself",
+      "id": "Kalimat untuk memperkenalkan diri"
+    },
+    "help": {
+      "en": "Listen to each sentence, then say it out loud.",
+      "id": "Dengarkan tiap kalimat, lalu ucapkan dengan suara keras."
+    },
+    "items": [
+      {
+        "text": "My name is Rani.",
+        "translation": {
+          "id": "Nama saya Rani."
+        },
+        "note": {
+          "en": "You can also say “I’m Rani.”",
+          "id": "Bisa juga “I’m Rani.”"
+        }
+      },
+      {
+        "text": "I’m nineteen years old.",
+        "translation": {
+          "id": "Saya berumur sembilan belas tahun."
+        },
+        "note": {
+          "en": "Use “am” with your age, not “have”.",
+          "id": "Untuk umur, pakai “am”, bukan “have”."
+        }
+      },
+      {
+        "text": "I’m from Bandung.",
+        "translation": {
+          "id": "Saya berasal dari Bandung."
+        },
+        "note": {
+          "en": "from + your city or country",
+          "id": "from + kota atau negara asalmu"
+        }
+      },
+      {
+        "text": "I live in Jakarta with my family.",
+        "translation": {
+          "id": "Saya tinggal di Jakarta bersama keluarga."
+        },
+        "note": {
+          "en": "live in + the name of a city",
+          "id": "live in + nama kota"
+        }
+      },
+      {
+        "text": "I’m a student.",
+        "translation": {
+          "id": "Saya seorang mahasiswa."
+        },
+        "note": {
+          "en": "Put “a” or “an” before a job or role.",
+          "id": "Pakai “a” atau “an” sebelum pekerjaan atau peran."
+        }
+      },
+      {
+        "text": "I like music and movies.",
+        "translation": {
+          "id": "Saya suka musik dan film."
+        },
+        "note": {
+          "en": "like + a thing or an activity",
+          "id": "like + benda atau kegiatan"
+        }
+      }
+    ]
+  },
+  "sample": [
+    {
+      "text": "Hi! My name is Rani.",
+      "translation": {
+        "id": "Hai! Nama saya Rani."
+      }
+    },
+    {
+      "text": "I’m nineteen years old.",
+      "translation": {
+        "id": "Saya berumur sembilan belas tahun."
+      }
+    },
+    {
+      "text": "I’m from Bandung, but I live in Jakarta now.",
+      "translation": {
+        "id": "Saya berasal dari Bandung, tetapi sekarang tinggal di Jakarta."
+      }
+    },
+    {
+      "text": "I’m a student.",
+      "translation": {
+        "id": "Saya seorang mahasiswa."
+      }
+    },
+    {
+      "text": "In my free time, I like music and movies.",
+      "translation": {
+        "id": "Di waktu luang, saya suka musik dan film."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "question": {
+        "en": "Did you say your name and where you live?",
+        "id": "Apakah kamu menyebut nama dan tempat tinggalmu?"
+      },
+      "tip": {
+        "en": "Start with “My name is…” or “I’m…”.",
+        "id": "Mulai dengan “My name is…” atau “I’m…”."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you use “am” and “live in” correctly?",
+        "id": "Apakah kamu memakai “am” dan “live in” dengan tepat?"
+      },
+      "tip": {
+        "en": "Say “I’m from Bandung”, not “I from Bandung”.",
+        "id": "Katakan “I’m from Bandung”, bukan “I from Bandung”."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you give enough details?",
+        "id": "Apakah detailnya cukup?"
+      },
+      "tip": {
+        "en": "Add your city, your studies or something you like.",
+        "id": "Tambahkan kotamu, kuliahmu, atau hal yang kamu suka."
+      }
+    }
+  ]
+}

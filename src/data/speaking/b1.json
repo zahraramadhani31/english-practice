@@ -1,0 +1,162 @@
+{
+  "prompt": {
+    "text": "Tell me about an experience that changed you.",
+    "translation": {
+      "id": "Ceritakan pengalaman yang mengubahmu."
+    }
+  },
+  "task": {
+    "en": "Tell the story in at least five complete sentences.",
+    "id": "Ceritakan dalam bahasa Inggris, minimal lima kalimat lengkap."
+  },
+  "seconds": 90,
+  "minSentences": 5,
+  "learn": {
+    "title": {
+      "en": "Phrases for telling a story",
+      "id": "Kalimat untuk bercerita"
+    },
+    "help": {
+      "en": "Listen to each sentence, then say it out loud.",
+      "id": "Dengarkan tiap kalimat, lalu ucapkan dengan suara keras."
+    },
+    "items": [
+      {
+        "text": "This happened two years ago.",
+        "translation": {
+          "id": "Ini terjadi dua tahun lalu."
+        },
+        "note": {
+          "en": "Start with when it happened, and use the past simple.",
+          "id": "Mulai dengan waktunya, dan pakai past simple."
+        }
+      },
+      {
+        "text": "At first, I was really nervous.",
+        "translation": {
+          "id": "Awalnya, saya sangat gugup."
+        },
+        "note": {
+          "en": "“At first” shows how things began, before they changed.",
+          "id": "“At first” menunjukkan keadaan awal sebelum berubah."
+        }
+      },
+      {
+        "text": "While I was working there, I met a great mentor.",
+        "translation": {
+          "id": "Saat bekerja di sana, saya bertemu pembimbing yang hebat."
+        },
+        "note": {
+          "en": "Past continuous for the background, past simple for the event.",
+          "id": "Past continuous untuk latar, past simple untuk kejadiannya."
+        }
+      },
+      {
+        "text": "In the end, everything went well.",
+        "translation": {
+          "id": "Pada akhirnya, semuanya berjalan lancar."
+        },
+        "note": {
+          "en": "“In the end” introduces the result.",
+          "id": "“In the end” membuka hasil akhirnya."
+        }
+      },
+      {
+        "text": "I learned that it’s OK to ask for help.",
+        "translation": {
+          "id": "Saya belajar bahwa meminta bantuan itu tidak apa-apa."
+        },
+        "note": {
+          "en": "“I learned that…” gives the lesson.",
+          "id": "“I learned that…” menyampaikan pelajarannya."
+        }
+      },
+      {
+        "text": "Since then, I’ve been more confident.",
+        "translation": {
+          "id": "Sejak itu, saya lebih percaya diri."
+        },
+        "note": {
+          "en": "since then + present perfect: still true now",
+          "id": "since then + present perfect: masih berlaku sekarang"
+        }
+      }
+    ]
+  },
+  "sample": [
+    {
+      "text": "Two years ago, I got my first part-time job in a bookstore.",
+      "translation": {
+        "id": "Dua tahun lalu, saya mendapat pekerjaan paruh waktu pertama di toko buku."
+      }
+    },
+    {
+      "text": "At first, I was really nervous because I’m a quiet person.",
+      "translation": {
+        "id": "Awalnya, saya sangat gugup karena saya orang yang pendiam."
+      }
+    },
+    {
+      "text": "One day, while I was working alone, a customer got angry about a late order.",
+      "translation": {
+        "id": "Suatu hari, saat saya bekerja sendirian, seorang pelanggan marah karena pesanannya terlambat."
+      }
+    },
+    {
+      "text": "I stayed calm, apologized and found a solution.",
+      "translation": {
+        "id": "Saya tetap tenang, meminta maaf, dan menemukan solusinya."
+      }
+    },
+    {
+      "text": "In the end, he thanked me and left with a smile.",
+      "translation": {
+        "id": "Pada akhirnya, dia berterima kasih dan pergi sambil tersenyum."
+      }
+    },
+    {
+      "text": "I learned that I can handle difficult situations.",
+      "translation": {
+        "id": "Saya belajar bahwa saya bisa menghadapi situasi sulit."
+      }
+    },
+    {
+      "text": "Since then, I’ve been more confident when I talk to strangers.",
+      "translation": {
+        "id": "Sejak itu, saya lebih percaya diri saat berbicara dengan orang asing."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "question": {
+        "en": "Did your story have a beginning, a middle and an end?",
+        "id": "Apakah ceritamu punya awal, tengah, dan akhir?"
+      },
+      "tip": {
+        "en": "Say when it happened, what went on and how it ended.",
+        "id": "Sebutkan kapan terjadinya, apa yang terjadi, dan bagaimana akhirnya."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you use past tenses for the story?",
+        "id": "Apakah kamu memakai bentuk lampau untuk ceritanya?"
+      },
+      "tip": {
+        "en": "Say “I met” and “I was working”, not “I meet”.",
+        "id": "Katakan “I met” dan “I was working”, bukan “I meet”."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you explain how it changed you?",
+        "id": "Apakah kamu menjelaskan perubahannya?"
+      },
+      "tip": {
+        "en": "Finish with “I learned that…” or “Since then…”.",
+        "id": "Tutup dengan “I learned that…” atau “Since then…”."
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "prompt": {
+    "text": "Should university students be required to attend every class?",
+    "translation": {
+      "id": "Haruskah mahasiswa wajib menghadiri setiap kelas?"
+    }
+  },
+  "task": {
+    "en": "Give your opinion and answer one objection, in at least five sentences.",
+    "id": "Sampaikan pendapatmu dan jawab satu sanggahan dalam bahasa Inggris, minimal lima kalimat."
+  },
+  "seconds": 90,
+  "minSentences": 5,
+  "learn": {
+    "title": {
+      "en": "Phrases for defending an opinion",
+      "id": "Kalimat untuk mempertahankan pendapat"
+    },
+    "help": {
+      "en": "Listen to each sentence, then say it out loud.",
+      "id": "Dengarkan tiap kalimat, lalu ucapkan dengan suara keras."
+    },
+    "items": [
+      {
+        "text": "In my view, attendance should be a choice.",
+        "translation": {
+          "id": "Menurut saya, kehadiran seharusnya menjadi pilihan."
+        },
+        "note": {
+          "en": "“In my view” is a little more formal than “I think”.",
+          "id": "“In my view” sedikit lebih formal daripada “I think”."
+        }
+      },
+      {
+        "text": "The main reason is that students learn in different ways.",
+        "translation": {
+          "id": "Alasan utamanya, mahasiswa belajar dengan cara yang berbeda-beda."
+        },
+        "note": {
+          "en": "Give your strongest reason first.",
+          "id": "Sampaikan alasan terkuatmu lebih dulu."
+        }
+      },
+      {
+        "text": "For example, some people prefer recorded lectures.",
+        "translation": {
+          "id": "Misalnya, sebagian orang lebih suka rekaman kuliah."
+        },
+        "note": {
+          "en": "A specific example makes the reason stronger.",
+          "id": "Contoh yang spesifik memperkuat alasanmu."
+        }
+      },
+      {
+        "text": "Some people argue that students would stop coming.",
+        "translation": {
+          "id": "Sebagian orang berpendapat bahwa mahasiswa akan berhenti datang."
+        },
+        "note": {
+          "en": "This presents an objection fairly.",
+          "id": "Ini menyampaikan sanggahan dengan adil."
+        }
+      },
+      {
+        "text": "That’s a valid concern, but there is a better solution.",
+        "translation": {
+          "id": "Itu kekhawatiran yang masuk akal, tetapi ada solusi yang lebih baik."
+        },
+        "note": {
+          "en": "Accept the point first, then answer it.",
+          "id": "Terima dulu pendapatnya, lalu jawab."
+        }
+      },
+      {
+        "text": "That’s why I still believe it should be optional.",
+        "translation": {
+          "id": "Karena itu, saya tetap yakin sebaiknya tidak wajib."
+        },
+        "note": {
+          "en": "“Still” shows the objection didn’t change your mind.",
+          "id": "“Still” menunjukkan sanggahan itu tidak mengubah pendapatmu."
+        }
+      }
+    ]
+  },
+  "sample": [
+    {
+      "text": "In my view, attendance should be a choice, not a rule.",
+      "translation": {
+        "id": "Menurut saya, kehadiran seharusnya menjadi pilihan, bukan aturan."
+      }
+    },
+    {
+      "text": "The main reason is that students learn in different ways.",
+      "translation": {
+        "id": "Alasan utamanya, mahasiswa belajar dengan cara yang berbeda-beda."
+      }
+    },
+    {
+      "text": "For example, some people understand more when they watch a recorded lecture twice.",
+      "translation": {
+        "id": "Misalnya, sebagian orang lebih paham saat menonton rekaman kuliah dua kali."
+      }
+    },
+    {
+      "text": "Some people argue that students would simply stop coming.",
+      "translation": {
+        "id": "Sebagian orang berpendapat bahwa mahasiswa akan berhenti datang begitu saja."
+      }
+    },
+    {
+      "text": "That’s a valid concern, but an empty classroom may also mean that the class needs to improve.",
+      "translation": {
+        "id": "Itu kekhawatiran yang masuk akal, tetapi kelas yang kosong bisa juga berarti kelasnya perlu diperbaiki."
+      }
+    },
+    {
+      "text": "That’s why I still believe attendance should be optional.",
+      "translation": {
+        "id": "Karena itu, saya tetap yakin kehadiran sebaiknya tidak wajib."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "question": {
+        "en": "Did you state your opinion clearly?",
+        "id": "Apakah pendapatmu jelas?"
+      },
+      "tip": {
+        "en": "A listener should know your position after the first sentence.",
+        "id": "Pendengar seharusnya tahu posisimu setelah kalimat pertama."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you give a reason and an example?",
+        "id": "Apakah kamu memberi alasan dan contoh?"
+      },
+      "tip": {
+        "en": "Use “The main reason is…” and “For example…”.",
+        "id": "Pakai “The main reason is…” dan “For example…”."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you answer an objection?",
+        "id": "Apakah kamu menjawab satu sanggahan?"
+      },
+      "tip": {
+        "en": "Accept the other side’s point, then respond to it.",
+        "id": "Terima dulu pendapat pihak lain, lalu tanggapi."
+      }
+    }
+  ]
+}

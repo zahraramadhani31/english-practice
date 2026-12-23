@@ -5,6 +5,8 @@ import units from '../data/units.json';
 import { vocabulary } from '../data/vocabulary/index.js';
 import { grammar } from '../data/grammar/index.js';
 import { listening } from '../data/listening/index.js';
+import { speaking } from '../data/speaking/index.js';
+import { countSentences, formatTime } from '../utils/speaking.js';
 import { isAnswerRight, isTypedAnswerRight } from '../utils/answers.js';
 import { buildGrammarQuiz, buildVocabularyQuiz, isLowScore } from '../utils/quiz.js';
 import { SKILLS } from '../data/constants.js';
@@ -234,5 +236,25 @@ describe('materi listening', () => {
         for (const [, quote] of question.why.en.matchAll(/“([^”…]+)”/g)) expect(script, quote).toContain(quote.toLowerCase().replace(/[.,]$/, ''));
       }
     }
+  });
+});
+
+describe('materi speaking', () => {
+  it('lengkap, dan contoh jawabannya memenuhi jumlah kalimat minimal', () => {
+    expect(Object.keys(speaking)).toEqual(units.filter((u) => u.skill === 'speaking').map((u) => u.id));
+    for (const { prompt, task, seconds, minSentences, learn, sample, checks } of Object.values(speaking)) {
+      expect([learn.items.length, checks.length]).toEqual([6, 3]);
+      expect(prompt.translation.id && task.en && task.id && seconds >= 30).toBeTruthy();
+      for (const line of [...learn.items, ...sample]) expect(line.translation.id, line.text).toBeTruthy();
+      for (const check of checks) expect(check.question.en && check.question.id && check.tip.en && check.tip.id).toBeTruthy();
+      expect(countSentences(sample.map((line) => line.text).join(' '))).toBeGreaterThanOrEqual(minSentences);
+    }
+  });
+
+  it('menghitung kalimat dan menulis waktu', () => {
+    expect(countSentences('I get up at 7.30 every day. Then I eat! OK. Do you?')).toBe(3);
+    expect(countSentences('I get up\nI eat rice')).toBe(2);
+    expect(countSentences('... . !')).toBe(0);
+    expect([0, 9, 75, 120].map(formatTime)).toEqual(['0:00', '0:09', '1:15', '2:00']);
   });
 });

@@ -84,11 +84,24 @@ Nilai diambil dari langkah 3, bukan 4, karena transkrip menunjukkan semua jawaba
 
 `AudioPlayer.jsx` mengirim semua baris ke `services/speech.js`, yang membacakannya satu per satu. Kalau suara gagal atau tidak mulai dalam 4 detik, teksnya ditampilkan. Pengguna juga bisa memilih membaca.
 
+## Alur modul Speaking
+
+| Langkah | File | Isi |
+|---|---|---|
+| 1 | `pages/grammar/PatternStep.jsx` | Kalimat bantuan. Tampilannya sama dengan pola Grammar |
+| 2 | `pages/speaking/SampleStep.jsx` | Contoh jawaban, bisa didengarkan |
+| 3 | `pages/speaking/SpeakStep.jsx` | Menjawab dengan timer, atau menulis |
+| 4 | `pages/speaking/SelfCheckStep.jsx` | Memeriksa sendiri. Tidak ada nilai yang disimpan |
+
+Jawaban tertulis dibawa dari langkah 3 ke 4 oleh `SpeakingStepPage.jsx`. Teksnya hanya ada di memori, jadi hilang saat halaman dimuat ulang. Mikrofon tidak dipakai.
+
+**Untuk masukan AI nanti:** tempatnya di `SelfCheckStep.jsx`, yang sudah menerima `answer.text`. Permintaannya harus lewat server, karena API key tidak boleh ada di kode React.
+
 ## Bagian yang dipakai semua modul
 
-- `pages/lesson/StepPage.jsx` membaca langkah dari alamat, menolak langkah yang dilompati, dan mencatat hasilnya. Isinya diserahkan ke `VocabularyStepPage`, `GrammarStepPage`, atau `ListeningStepPage`.
+- `pages/lesson/StepPage.jsx` membaca langkah dari alamat, menolak langkah yang dilompati, dan mencatat hasilnya. Isinya diserahkan ke `VocabularyStepPage`, `GrammarStepPage`, `ListeningStepPage`, atau `SpeakingStepPage`.
 - `components/learning/Quiz.jsx` menampilkan soal satu per satu, dan `QuizResult.jsx` menampilkan hasilnya.
-- Sebuah unit terbuka otomatis kalau materinya ada di `index.js` pada `data/vocabulary`, `data/grammar`, atau `data/listening`.
+- Sebuah unit terbuka otomatis kalau materinya ada di `index.js` pada `data/vocabulary`, `data/grammar`, `data/listening`, atau `data/speaking`.
 
 ## Memeriksa jawaban yang diketik
 

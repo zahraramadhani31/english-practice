@@ -126,24 +126,21 @@ describe('Learning path', () => {
     await click('button', /^B1/);
     screen.getByRole('heading', { name: 'B1 units' });
     screen.getByRole('link', { name: 'Start: Work and study' });
-    expect(screen.getAllByText('Coming soon')).toHaveLength(1);
+    expect(screen.queryByText('Coming soon')).toBeNull();
     expect(saved().settings.level).toBe('A2');
     await click('button', 'Make B1 my level');
     expect(saved().settings.level).toBe('B1');
     screen.getByRole('heading', { name: 'Your B1 units' });
   });
 
-  it('menjelaskan unit yang belum dibuka dan alamat yang salah', () => {
-    openApp('/learn/a2-speaking');
-    heading('This unit isn’t open yet');
-    cleanup();
+  it('menjelaskan alamat yang salah', () => {
     openApp('/learn/tidak-ada');
     heading('Page not found');
     expect(within(screen.getByRole('main')).getByRole('link', { name: 'Learning path' })).toBeTruthy();
   });
 
   it('dashboard memberi tahu kalau semua unit yang tersedia selesai', () => {
-    openApp('/dashboard', { records: [1, 2, 3, 4].flatMap((n) => [step(n), step(n, { skill: 'grammar' }), step(n, { skill: 'listening' })]) });
-    screen.getByText('You’ve finished every A2 unit that’s open');
+    openApp('/dashboard', { records: [1, 2, 3, 4].flatMap((n) => [step(n), step(n, { skill: 'grammar' }), step(n, { skill: 'listening' }), step(n, { skill: 'speaking' })]) });
+    screen.getByText('You’ve finished every A2 unit');
   });
 });

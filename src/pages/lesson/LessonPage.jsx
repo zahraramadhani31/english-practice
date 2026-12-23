@@ -12,7 +12,7 @@ import Icon from '../../components/common/Icon.jsx';
 import UnitPreview from './UnitPreview.jsx';
 
 // Awalan kunci teks untuk tiap modul, misalnya t('grammar.step.1').
-const TEXT_PREFIX = { vocabulary: 'vocab', grammar: 'grammar', listening: 'listening' };
+const TEXT_PREFIX = { vocabulary: 'vocab', grammar: 'grammar', listening: 'listening', speaking: 'speaking' };
 
 export default function LessonPage() {
   const unit = getUnit(useParams().unitId);

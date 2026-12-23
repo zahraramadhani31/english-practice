@@ -1,0 +1,156 @@
+{
+  "prompt": {
+    "text": "Does technology bring people closer together or push them apart?",
+    "translation": {
+      "id": "Apakah teknologi mendekatkan orang atau justru menjauhkan mereka?"
+    }
+  },
+  "task": {
+    "en": "Weigh both sides and reach a conclusion, in at least six sentences.",
+    "id": "Timbang kedua sisi dan beri kesimpulan dalam bahasa Inggris, minimal enam kalimat."
+  },
+  "seconds": 120,
+  "minSentences": 6,
+  "learn": {
+    "title": {
+      "en": "Phrases for a balanced argument",
+      "id": "Kalimat untuk argumen berimbang"
+    },
+    "help": {
+      "en": "Listen to each sentence, then say it out loud.",
+      "id": "Dengarkan tiap kalimat, lalu ucapkan dengan suara keras."
+    },
+    "items": [
+      {
+        "text": "There are convincing arguments on both sides.",
+        "translation": {
+          "id": "Ada argumen yang meyakinkan di kedua sisi."
+        },
+        "note": {
+          "en": "This tells listeners to expect a balanced answer.",
+          "id": "Ini memberi tahu pendengar bahwa jawabanmu akan berimbang."
+        }
+      },
+      {
+        "text": "On the one hand, video calls keep families in touch.",
+        "translation": {
+          "id": "Di satu sisi, panggilan video membuat keluarga tetap terhubung."
+        },
+        "note": {
+          "en": "Pair it with “On the other hand”.",
+          "id": "Pasangkan dengan “On the other hand”."
+        }
+      },
+      {
+        "text": "On the other hand, constant notifications can weaken real conversations.",
+        "translation": {
+          "id": "Di sisi lain, notifikasi yang terus-menerus bisa melemahkan percakapan langsung."
+        },
+        "note": {
+          "en": "“Can” keeps the claim careful: it happens, but not always.",
+          "id": "“Can” membatasi klaim: bisa terjadi, tetapi tidak selalu."
+        }
+      },
+      {
+        "text": "That may be true in some cases, but not in all.",
+        "translation": {
+          "id": "Itu mungkin benar dalam beberapa kasus, tetapi tidak semuanya."
+        },
+        "note": {
+          "en": "This limits a claim without rejecting it.",
+          "id": "Ini membatasi klaim tanpa menolaknya."
+        }
+      },
+      {
+        "text": "It largely depends on how people use it.",
+        "translation": {
+          "id": "Itu sebagian besar bergantung pada cara orang memakainya."
+        },
+        "note": {
+          "en": "“Largely” means mostly, not completely.",
+          "id": "“Largely” berarti sebagian besar, bukan sepenuhnya."
+        }
+      },
+      {
+        "text": "On balance, I would say the benefits outweigh the risks.",
+        "translation": {
+          "id": "Setelah ditimbang, menurut saya manfaatnya lebih besar daripada risikonya."
+        },
+        "note": {
+          "en": "“On balance” introduces a conclusion after weighing both sides.",
+          "id": "“On balance” membuka kesimpulan setelah kedua sisi ditimbang."
+        }
+      }
+    ]
+  },
+  "sample": [
+    {
+      "text": "There are convincing arguments on both sides.",
+      "translation": {
+        "id": "Ada argumen yang meyakinkan di kedua sisi."
+      }
+    },
+    {
+      "text": "On the one hand, video calls allow families to stay close even when they live in different countries.",
+      "translation": {
+        "id": "Di satu sisi, panggilan video membuat keluarga tetap dekat meskipun tinggal di negara yang berbeda."
+      }
+    },
+    {
+      "text": "On the other hand, constant notifications can interrupt the conversations we have face to face.",
+      "translation": {
+        "id": "Di sisi lain, notifikasi yang terus-menerus bisa mengganggu percakapan tatap muka kita."
+      }
+    },
+    {
+      "text": "It would be too simple, however, to blame the devices themselves.",
+      "translation": {
+        "id": "Namun, terlalu sederhana kalau kita menyalahkan perangkatnya."
+      }
+    },
+    {
+      "text": "The effect largely depends on how deliberately people use them.",
+      "translation": {
+        "id": "Dampaknya sebagian besar bergantung pada seberapa sadar orang memakainya."
+      }
+    },
+    {
+      "text": "On balance, I would say technology brings us closer, provided that we set clear limits.",
+      "translation": {
+        "id": "Setelah ditimbang, menurut saya teknologi mendekatkan kita, asalkan kita menetapkan batas yang jelas."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "question": {
+        "en": "Did you present both sides fairly?",
+        "id": "Apakah kedua sisi disampaikan dengan adil?"
+      },
+      "tip": {
+        "en": "Give each side at least one real argument.",
+        "id": "Beri tiap sisi setidaknya satu argumen yang kuat."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you limit your claims?",
+        "id": "Apakah kamu membatasi klaimmu?"
+      },
+      "tip": {
+        "en": "Use “can”, “may” or “largely” instead of “always”.",
+        "id": "Pakai “can”, “may”, atau “largely”, bukan “always”."
+      }
+    },
+    {
+      "question": {
+        "en": "Did you reach a conclusion?",
+        "id": "Apakah kamu menarik kesimpulan?"
+      },
+      "tip": {
+        "en": "Say which side is stronger, and under what condition.",
+        "id": "Sebutkan sisi mana yang lebih kuat, dan dengan syarat apa."
+      }
+    }
+  ]
+}

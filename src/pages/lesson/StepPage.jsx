@@ -9,9 +9,15 @@ import { getLastScore, getNextStep } from '../../utils/progress.js';
 import LessonFrame from '../../components/learning/LessonFrame.jsx';
 import GrammarStepPage from '../grammar/GrammarStepPage.jsx';
 import ListeningStepPage from '../listening/ListeningStepPage.jsx';
+import SpeakingStepPage from '../speaking/SpeakingStepPage.jsx';
 import VocabularyStepPage from '../vocabulary/VocabularyStepPage.jsx';
 
-const MODULES = { vocabulary: VocabularyStepPage, grammar: GrammarStepPage, listening: ListeningStepPage };
+const MODULES = {
+  vocabulary: VocabularyStepPage,
+  grammar: GrammarStepPage,
+  listening: ListeningStepPage,
+  speaking: SpeakingStepPage,
+};
 
 export default function StepPage() {
   const { unitId, step: stepText } = useParams();
