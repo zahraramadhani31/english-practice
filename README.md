@@ -2,7 +2,7 @@
 
 Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Listening, dan Speaking.
 
-**Status: coding tahap 7.** Keempat modul sudah bisa dipakai di semua level, dan pengguna bisa masuk dengan Google. Ini masih MVP: mikrofon dan masukan AI belum ada, dan materinya belum diperiksa guru.
+**Status: coding tahap 8.** Keempat modul sudah bisa dipakai di semua level, dan pengguna bisa masuk dengan Google. Ini masih MVP: masukan AI belum ada, dan materinya belum diperiksa guru.
 
 | Bagian | Status |
 |---|---|
@@ -21,7 +21,9 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 | Foto profil | Selesai: foto Google, unggah sendiri, karakter, atau huruf awal |
 | Progres saya | Selesai: 7 hari terakhir, ringkasan level, riwayat |
 | Kata favorit | Selesai |
-| Mikrofon dan masukan AI | Belum dibuat |
+| Rekam jawaban dan putar ulang | Selesai: rekamannya tidak disimpan, tanpa skor |
+| Dikte, ucapan jadi teks | Selesai, hanya di browser yang mendukung, terutama Chrome dan Edge |
+| Masukan AI | Belum dibuat |
 
 ## Yang perlu dipasang
 
@@ -63,6 +65,7 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 | `Could not read package.json` | Terminal ada di folder yang salah. Buka folder yang berisi `package.json` |
 | `Unsupported engine` | Versi Node terlalu lama. Pasang versi LTS terbaru |
 | `Port 5173 is in use` | Aplikasi lama masih berjalan. Hentikan dengan `Ctrl + C`, lalu jalankan lagi. Kalau memakai alamat lain, progresmu tidak terlihat di sana |
+| Mikrofon diblokir | Klik ikon di sebelah kiri alamat web, izinkan Mikrofon, lalu muat ulang halaman |
 | Suara tidak terdengar | Cek volume. Suara berasal dari browser dan perangkatmu, jadi coba Chrome atau Edge |
 
 ## Mengulang dari awal

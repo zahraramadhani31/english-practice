@@ -21,10 +21,18 @@ export const privacySections = [
     ],
   },
   {
+    title: { en: 'When you use the microphone', id: 'Saat kamu memakai mikrofon' },
+    items: [
+      { en: 'The microphone turns on only when you press a button and allow it. You can always answer without it.', id: 'Mikrofon hanya menyala kalau kamu menekan tombolnya dan mengizinkannya. Kamu selalu bisa menjawab tanpa mikrofon.' },
+      { en: 'A recording stays in your browser’s memory so you can listen to it. It isn’t sent to us, and it’s gone when you leave the unit.', id: 'Rekaman hanya ada di memori browsermu supaya bisa kamu dengarkan. Rekaman tidak dikirim ke kami, dan hilang saat kamu keluar dari unit.' },
+      { en: 'If you choose “Say a sentence”, your browser turns your voice into text. Some browsers, such as Chrome, send the audio to their own service to do this, under their own policies. This app receives only the text.', id: 'Kalau kamu memilih “Ucapkan satu kalimat”, browsermu mengubah suaramu menjadi teks. Sebagian browser, seperti Chrome, mengirim suaranya ke layanannya sendiri untuk itu, sesuai kebijakan mereka. Aplikasi ini hanya menerima teksnya.' },
+    ],
+  },
+  {
     title: { en: 'What we don’t do', id: 'Yang tidak kami lakukan' },
     items: [
       { en: 'We don’t sell your data, show ads or use visitor tracking.', id: 'Kami tidak menjual datamu, tidak menampilkan iklan, dan tidak memakai pelacak pengunjung.' },
-      { en: 'We don’t use your microphone. Answers you write in speaking practice aren’t saved.', id: 'Kami tidak memakai mikrofonmu. Jawaban yang kamu tulis di latihan berbicara tidak disimpan.' },
+      { en: 'We don’t save your voice or the answers you write in speaking practice.', id: 'Kami tidak menyimpan suaramu atau jawaban yang kamu tulis di latihan berbicara.' },
     ],
   },
   {

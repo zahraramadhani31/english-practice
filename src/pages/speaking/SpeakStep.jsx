@@ -1,20 +1,20 @@
-// Langkah 3: menjawab dengan suara (memakai timer) atau dengan tulisan. Mikrofon tidak dipakai.
+// Langkah 3: menjawab dengan suara (SpeakTimer) atau dengan tulisan (WriteAnswer).
 import { useI18n } from '../../hooks/useI18n.js';
-import { useTimer } from '../../hooks/useTimer.js';
-import { countSentences, formatTime } from '../../utils/speaking.js';
+import { canRecord } from '../../services/microphone.js';
+import SpeakTimer from './SpeakTimer.jsx';
+import WriteAnswer from './WriteAnswer.jsx';
 
 export default function SpeakStep({ content, answer, onAnswerChange, onFinish }) {
   const { t, pick, language } = useI18n();
   const { prompt, task, seconds: limit, minSentences, learn } = content;
-  const timer = useTimer(limit);
-  const { isWritten, text } = answer;
-  const sentences = countSentences(text);
-  const isEnough = sentences >= minSentences;
+  const { isWritten, text, recording } = answer;
 
-  function toggleMode() {
-    timer.reset();
-    onAnswerChange({ ...answer, isWritten: !isWritten });
-  }
+  // Memakai nilai terbaru, karena hasil rekaman dan dikte datang belakangan.
+  const change = (part) => onAnswerChange((current) => ({ ...current, ...part }));
+  const changeText = (update) => onAnswerChange((current) => ({ ...current, text: update(current.text) }));
+
+  let note = 'speaking.privacy.write';
+  if (!isWritten) note = canRecord() ? 'speaking.privacy.speak' : 'recording.unsupported';
 
   return (
     <>
@@ -24,29 +24,10 @@ export default function SpeakStep({ content, answer, onAnswerChange, onFinish })
           {prompt.translation[language] && <p>{prompt.translation[language]}</p>}
           <p><strong>{pick(task)}</strong></p>
         </div>
-        {!isWritten && <SpeakTimer timer={timer} limit={limit} onFinish={onFinish} />}
+        {!isWritten && <SpeakTimer limit={limit} recording={recording} onRecordingChange={(value) => change({ recording: value })} onFinish={onFinish} />}
       </section>
 
-      {isWritten && (
-        <div className="write">
-          <label htmlFor="answer">{t('speaking.answer')}</label>
-          <textarea
-            id="answer"
-            lang="en"
-            className="field"
-            value={text}
-            maxLength={3000}
-            aria-describedby="answer-count"
-            onChange={(event) => onAnswerChange({ ...answer, text: event.target.value })}
-          />
-          <p id="answer-count" className={isEnough ? 'small write__count--enough' : 'small muted'}>
-            {t(isEnough ? 'speaking.sentences.enough' : 'speaking.sentences', { count: sentences, min: minSentences })}
-          </p>
-          <div className="lesson-actions">
-            <button type="button" className="button button--primary" disabled={!isEnough} onClick={onFinish}>{t('speaking.toCheck')}</button>
-          </div>
-        </div>
-      )}
+      {isWritten && <WriteAnswer text={text} minSentences={minSentences} onTextChange={changeText} onFinish={onFinish} />}
 
       <details className="phrases">
         <summary>{t('speaking.phrases')}</summary>
@@ -61,36 +42,8 @@ export default function SpeakStep({ content, answer, onAnswerChange, onFinish })
       </details>
 
       <div className="speak-footer">
-        <p className="small muted">{t(isWritten ? 'speaking.privacy.write' : 'speaking.privacy.speak')}</p>
-        <button type="button" className="button button--quiet button--small" onClick={toggleMode}>{t(isWritten ? 'speaking.speak' : 'speaking.write')}</button>
-      </div>
-    </>
-  );
-}
-
-function SpeakTimer({ timer, limit, onFinish }) {
-  const { t } = useI18n();
-  const { phase, seconds, start, stop } = timer;
-  const left = limit - seconds;
-  const note = phase === 'stopped' && left === 0 ? 'over' : phase;
-
-  // Satu tombol yang berganti tugas, supaya fokus keyboard tidak hilang saat tahapnya berubah.
-  const main = {
-    ready: { label: 'speaking.start', action: start },
-    running: { label: 'speaking.stop', action: stop },
-    stopped: { label: 'speaking.toCheck', action: onFinish },
-  }[phase];
-
-  return (
-    <>
-      <div className="speak__clock">
-        <p role="timer" className="speak__time">{formatTime(phase === 'stopped' ? seconds : left)}</p>
-        <p role="status">{t(`speaking.timer.${note}`)}</p>
-      </div>
-      <div className="speak__bar" aria-hidden="true"><span style={{ width: `${(left / limit) * 100}%` }} /></div>
-      <div className="actions">
-        <button type="button" className="button button--inverse" onClick={main.action}>{t(main.label)}</button>
-        {phase === 'stopped' && <button type="button" className="button button--ghost" onClick={start}>{t('speaking.tryAgain')}</button>}
+        <p className="small muted">{t(note)}</p>
+        <button type="button" className="button button--quiet button--small" onClick={() => change({ isWritten: !isWritten })}>{t(isWritten ? 'speaking.speak' : 'speaking.write')}</button>
       </div>
     </>
   );

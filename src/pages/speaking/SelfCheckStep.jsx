@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useI18n } from '../../hooks/useI18n.js';
 import { useFocusOnMount } from '../../hooks/useFocusOnMount.js';
+import RecordingPlayer from '../../components/learning/RecordingPlayer.jsx';
 
 const CLEAR_POSITION = 2; // poin "jelas" sama untuk semua unit dan disisipkan di urutan ketiga
 
@@ -34,6 +35,15 @@ export default function SelfCheckStep({ content, answer, onFinish, onAnswerAgain
         <section>
           <h2 className="section-title">{t('speaking.answer')}</h2>
           <p lang="en" className="card written-answer">{answer.text.trim()}</p>
+        </section>
+      )}
+      {!answer.isWritten && answer.recording && (
+        <section className="card recording">
+          <div>
+            <h2 className="section-title">{t('speaking.answer')}</h2>
+            <p className="small muted">{t('recording.check')}</p>
+          </div>
+          <RecordingPlayer recording={answer.recording} />
         </section>
       )}
       <fieldset className="card checklist" aria-label={t('speaking.check')}>

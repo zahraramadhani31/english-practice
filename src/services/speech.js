@@ -1,4 +1,4 @@
-// Membacakan teks Inggris dengan suara bawaan browser (Web Speech API). Tidak memakai mikrofon.
+// Membacakan teks Inggris dengan suara bawaan browser (Web Speech API). Mikrofon ada di microphone.js dan dictation.js.
 const START_LIMIT = 4000; // kalau suara tidak mulai dalam 4 detik, anggap tidak tersedia
 const RATE = 0.9; // sedikit lebih pelan supaya mudah diikuti
 

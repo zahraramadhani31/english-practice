@@ -98,10 +98,14 @@ Nilai diambil dari langkah 3, bukan 4, karena transkrip menunjukkan semua jawaba
 |---|---|---|
 | 1 | `pages/grammar/PatternStep.jsx` | Kalimat bantuan. Tampilannya sama dengan pola Grammar |
 | 2 | `pages/speaking/SampleStep.jsx` | Contoh jawaban, bisa didengarkan |
-| 3 | `pages/speaking/SpeakStep.jsx` | Menjawab dengan timer, atau menulis |
+| 3 | `pages/speaking/SpeakStep.jsx` | Merekam (`SpeakTimer.jsx`), bicara tanpa rekaman, atau menulis dan mendikte (`WriteAnswer.jsx`) |
 | 4 | `pages/speaking/SelfCheckStep.jsx` | Memeriksa sendiri. Tidak ada nilai yang disimpan |
 
-Jawaban tertulis dibawa dari langkah 3 ke 4 oleh `SpeakingStepPage.jsx`. Teksnya hanya ada di memori, jadi hilang saat halaman dimuat ulang. Mikrofon tidak dipakai.
+Jawaban tertulis dan rekaman dibawa dari langkah 3 ke 4 oleh `SpeakingStepPage.jsx`. Keduanya hanya ada di memori, jadi hilang saat halaman dimuat ulang atau saat pengguna keluar dari unit.
+
+- **Rekaman** (`services/microphone.js`, `hooks/useRecorder.js`): izin baru diminta setelah tombol rekam ditekan. Mikrofon dimatikan saat selesai, saat waktu habis, dan saat halaman ditinggalkan.
+- **Dikte** (`services/dictation.js`): satu kali tekan untuk satu kalimat. Suaranya bisa dikirim browser ke layanannya sendiri, jadi penjelasannya ditulis di atas tombol. Tombolnya tidak muncul kalau browser tidak mendukung.
+- Rekam dan dikte sengaja dipisah, karena sebagian HP tidak bisa menjalankan keduanya bersamaan.
 
 **Untuk masukan AI nanti:** tempatnya di `SelfCheckStep.jsx`, yang sudah menerima `answer.text`. Permintaannya harus lewat server, karena API key tidak boleh ada di kode React.
 

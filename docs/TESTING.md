@@ -1,8 +1,8 @@
-# Catatan pengujian, tahap 1 sampai 7
+# Catatan pengujian, tahap 1 sampai 8
 
 Tanggal: 25 Desember 2026.
 
-## Tes otomatis (`npm test`): 85 lolos
+## Tes otomatis (`npm test`): 92 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -13,6 +13,8 @@ Tanggal: 25 Desember 2026.
 - Modul Grammar: semua soal bisa dijawab benar, soal perbaikan memang salah, jawaban ketik yang diterima dan ditolak, alur dari halaman unit sampai hasil.
 - Modul Listening: setiap soal detail punya baris jawaban di audio, alur sampai transkrip, putar dan berhenti, suara gagal, memilih membaca. Suaranya tiruan.
 - Modul Speaking: alur dengan jawaban tertulis, jumlah kalimat minimal, timer berjalan sampai habis, jawaban tidak tersimpan di browser.
+- Mikrofon: merekam, memutar, mengulang, izin ditolak, mikrofon dicabut, dan mikrofon mati saat halaman ditinggalkan. Mikrofonnya tiruan.
+- Dikte: menyusun kalimat, tidak ada suara, diblokir, dan layanan mati. Pengenal suaranya tiruan.
 - Akun: masuk, gagal masuk, penggabungan progres, offline, sesi berakhir, keluar, hapus akun, dan data akun lain tidak tercampur. Supabase diganti tiruan.
 - Tanpa akun: progres hilang saat tab ditutup, dan ikut ke akun kalau pengguna masuk.
 - Kebijakan privasi: bisa dibuka tanpa onboarding, dan ada di halaman masuk.
@@ -43,6 +45,11 @@ Tanggal: 25 Desember 2026.
 - File yang bukan foto: pesan muncul dan foto lama tetap dipakai.
 - Foto Google tampil. Kalau gagal dimuat, huruf awal yang muncul.
 
+## Tahap 8, di Chrome dengan mikrofon tiruan
+
+- Merekam 3 detik, memutar, lalu memutar lagi di langkah 4, di 320, 390, 768, dan 1440 px. Rekamannya berisi suara dan hilang setelah keluar dari unit.
+- Mikrofon tidak ada dan izin ditolak: pesannya muncul dan latihan tetap bisa lanjut.
+
 ## Login
 
 - Aturan di `supabase/setup.sql` dijalankan di PostgreSQL: pengguna lain tidak bisa membaca, mengubah, atau menghapus data orang, dan yang belum masuk ditolak.
@@ -51,6 +58,8 @@ Tanggal: 25 Desember 2026.
 
 ## Belum diuji
 
+- Merekam dengan mikrofon sungguhan, dan merekam di HP.
+- Hasil dikte yang sebenarnya, karena layanannya tidak bisa dijangkau dari tempat pengujian.
 - Foto Google sungguhan. Login sungguhan sudah dicoba pemilik proyek di laptop dan HP.
 - Mengetik dengan keyboard layar di HP.
 - Suara yang benar-benar terdengar. Yang diuji hanya perintahnya.
