@@ -1,8 +1,9 @@
 // Menjawab dengan tulisan. Kalau browser mendukung, kalimatnya juga bisa diucapkan.
-import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../hooks/useI18n.js';
-import { canDictate, startDictation } from '../../services/dictation.js';
+import { useDictation } from '../../hooks/useDictation.js';
+import { canDictate } from '../../services/dictation.js';
 import { addSentence, countSentences } from '../../utils/speaking.js';
+import DictationProblem from '../../components/learning/DictationProblem.jsx';
 import Icon from '../../components/common/Icon.jsx';
 
 const MAX_LENGTH = 3000;
@@ -37,32 +38,14 @@ export default function WriteAnswer({ text, minSentences, onTextChange, onFinish
 
 function Dictation({ onText }) {
   const { t } = useI18n();
-  const session = useRef(null);
-  const [isListening, setIsListening] = useState(false);
-  const [problem, setProblem] = useState(null);
-  useEffect(() => () => session.current?.cancel(), []);
-
-  function toggle() {
-    if (isListening) {
-      session.current.stop();
-      return;
-    }
-    setProblem(null);
-    setIsListening(true);
-    session.current = startDictation({
-      onText: (spoken) => { setIsListening(false); onText(spoken); },
-      onProblem: (reason) => { setIsListening(false); setProblem(reason); },
-    });
-  }
-
-  const isMicrophoneProblem = problem === 'denied' || problem === 'missing';
+  const { isListening, problem, toggle } = useDictation(onText);
   return (
     <div className="dictation">
       <p className="small muted">{t('dictation.help')}</p>
       <button type="button" className="button button--secondary" onClick={toggle}>
         <Icon name="speaking" /> {t(isListening ? 'dictation.listening' : 'dictation.start')}
       </button>
-      {problem && <p role="alert" className="error">{t(`${isMicrophoneProblem ? 'microphone' : 'dictation'}.${problem}`)}</p>}
+      <DictationProblem problem={problem} unavailableKey="dictation.unavailable" />
     </div>
   );
 }

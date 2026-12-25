@@ -23,6 +23,7 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 | Kata favorit | Selesai |
 | Rekam jawaban dan putar ulang | Selesai: rekamannya tidak disimpan, tanpa skor |
 | Dikte, ucapan jadi teks | Selesai, hanya di browser yang mendukung, terutama Chrome dan Edge |
+| Cek kata terdengar saat membaca contoh | Selesai, di browser yang sama. Bukan skor pelafalan |
 | Masukan AI | Belum dibuat |
 
 ## Yang perlu dipasang

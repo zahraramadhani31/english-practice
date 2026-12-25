@@ -7,6 +7,8 @@ import App from '../App.jsx';
 import { AccountProvider } from '../context/AccountContext.jsx';
 import { AppDataProvider } from '../context/AppDataContext.jsx';
 import { STORAGE_KEY, createDefaultData } from '../services/storage.js';
+import { compareReading } from '../utils/reading.js';
+import { speaking } from '../data/speaking/index.js';
 import { addSentence, countSentences } from '../utils/speaking.js';
 
 const track = { stop: vi.fn() };
@@ -21,12 +23,12 @@ class FakeRecorder {
   }
 }
 
-function openStep3() {
+function openStep3(step = 3) {
   const data = createDefaultData();
   data.settings = { ...data.settings, language: 'en', level: 'A2', onboarded: true };
   data.records = [1, 2].map((step) => ({ skill: 'speaking', level: 'A2', step, at: new Date().toISOString() }));
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  return render(<MemoryRouter initialEntries={['/learn/a2-speaking/3']}><AppDataProvider><AccountProvider><App /></AccountProvider></AppDataProvider></MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[`/learn/a2-speaking/${step}`]}><AppDataProvider><AccountProvider><App /></AccountProvider></AppDataProvider></MemoryRouter>);
 }
 const click = (name) => userEvent.click(screen.getByRole('button', { name }));
 
@@ -156,5 +158,49 @@ describe('Dikte', () => {
     expect(addSentence('', ' i like tea ')).toBe('I like tea.');
     expect(addSentence('Hi there. ', 'Do you?')).toBe('Hi there. Do you?');
     expect(countSentences(addSentence('I like tea', 'I like rice'))).toBe(2);
+  });
+});
+
+describe('Cek kata terdengar', () => {
+  const missed = (sentence, transcript) => compareReading(sentence, transcript).words.filter((word) => word.status === 'missed').map((word) => word.text);
+
+  it('menyamakan angka, bentuk singkat, dan tanda baca', () => {
+    expect(missed('I leave home at seven thirty and take the bus to campus.', 'I leave home at 7:30 and take the bus to campus')).toEqual([]);
+    expect(missed('I’m nineteen years old.', 'I am 19 years old')).toEqual([]);
+    expect(missed('That’s why I got a part-time job in a bookstore.', 'that is why I got a part time job in a book store')).toEqual([]);
+    expect(missed('I usually get up at six.', 'I usually get up at 6:00')).toEqual([]);
+    expect(missed('At twenty-one, I won’t.', 'at 21 I will not')).toEqual([]);
+  });
+
+  it('menandai kata yang terlewat, dan urutannya berpengaruh', () => {
+    expect(missed('After that, I have breakfast with my family.', 'after I have um breakfast with my family')).toEqual(['that,']);
+    expect(missed('I take the bus to the campus.', 'the I take')).toEqual(['the', 'bus', 'to', 'the', 'campus.']);
+    expect(compareReading('I like tea.', '')).toMatchObject({ heard: 0, total: 3 });
+  });
+
+  it('tidak menghitung nama orang', () => {
+    expect(compareReading('Hi! My name is Rani.', 'hi my name is Ronnie')).toMatchObject({ heard: 4, total: 4 });
+  });
+
+  it('semua kalimat contoh bisa mendapat hasil penuh', () => {
+    for (const { sample } of Object.values(speaking)) for (const { text } of sample) expect(missed(text, text.toLowerCase().replace(/[.,!?]/g, ''))).toEqual([]);
+  });
+
+  it('menampilkan hasil, lalu pindah ke kalimat berikutnya', async () => {
+    let recognition;
+    window.SpeechRecognition = class { constructor() { recognition = this; this.abort = vi.fn(); this.stop = vi.fn(); this.start = vi.fn(); } };
+    openStep3(2);
+    await click('Read this sentence');
+    act(() => { recognition.onresult({ results: [[{ transcript: 'I get up at 6' }]] }); recognition.onend(); });
+    screen.getByText('5 of 6 words heard');
+    screen.getByRole('button', { name: 'Listen: usually' });
+    screen.getByText(/isn’t a pronunciation score/);
+    await click('Next sentence');
+    expect(screen.queryByText(/words heard/)).toBeNull();
+    screen.getByText('Sentence 2 of 5');
+    await click('Read this sentence');
+    await click(/^Listen: First/); // suara contoh menghentikan mikrofon
+    expect(recognition.abort).toHaveBeenCalled();
+    expect(window.localStorage.getItem(STORAGE_KEY)).not.toContain('get up');
   });
 });

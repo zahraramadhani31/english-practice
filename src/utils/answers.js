@@ -16,7 +16,7 @@ const DOUBLE_FORMS = [
   [/(?<=\b(?:he|she|it|that|there|what|who))'s\b/, [' is', ' has']],
 ];
 
-function normalize(text) {
+export function normalize(text) {
   let result = text.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”",]/g, ' ');
   for (const [pattern, full] of SHORT_FORMS) result = result.replace(pattern, full);
   return result.replace(/[\s.!?]+$/, '').replace(/\s+/g, ' ').trim();

@@ -2,7 +2,7 @@
 
 Tanggal: 25 Desember 2026.
 
-## Tes otomatis (`npm test`): 92 lolos
+## Tes otomatis (`npm test`): 97 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -15,6 +15,7 @@ Tanggal: 25 Desember 2026.
 - Modul Speaking: alur dengan jawaban tertulis, jumlah kalimat minimal, timer berjalan sampai habis, jawaban tidak tersimpan di browser.
 - Mikrofon: merekam, memutar, mengulang, izin ditolak, mikrofon dicabut, dan mikrofon mati saat halaman ditinggalkan. Mikrofonnya tiruan.
 - Dikte: menyusun kalimat, tidak ada suara, diblokir, dan layanan mati. Pengenal suaranya tiruan.
+- Cek kata terdengar: angka, bentuk singkat, kata terlewat, kata tambahan, nama orang, dan semua kalimat contoh di setiap level.
 - Akun: masuk, gagal masuk, penggabungan progres, offline, sesi berakhir, keluar, hapus akun, dan data akun lain tidak tercampur. Supabase diganti tiruan.
 - Tanpa akun: progres hilang saat tab ditutup, dan ikut ke akun kalau pengguna masuk.
 - Kebijakan privasi: bisa dibuka tanpa onboarding, dan ada di halaman masuk.
@@ -48,6 +49,7 @@ Tanggal: 25 Desember 2026.
 ## Tahap 8, di Chrome dengan mikrofon tiruan
 
 - Merekam 3 detik, memutar, lalu memutar lagi di langkah 4, di 320, 390, 768, dan 1440 px. Rekamannya berisi suara dan hilang setelah keluar dari unit.
+- Cek kata terdengar dengan pengenal suara tiruan, di 320, 390, 768, dan 1440 px.
 - Mikrofon tidak ada dan izin ditolak: pesannya muncul dan latihan tetap bisa lanjut.
 
 ## Login
@@ -58,8 +60,8 @@ Tanggal: 25 Desember 2026.
 
 ## Belum diuji
 
-- Merekam dengan mikrofon sungguhan, dan merekam di HP.
-- Hasil dikte yang sebenarnya, karena layanannya tidak bisa dijangkau dari tempat pengujian.
+- Merekam di HP. Rekaman di perangkat pemilik proyek sudah dicoba dan berfungsi.
+- Hasil dikte dan cek kata terdengar yang sebenarnya, karena layanannya tidak bisa dijangkau dari tempat pengujian.
 - Foto Google sungguhan. Login sungguhan sudah dicoba pemilik proyek di laptop dan HP.
 - Mengetik dengan keyboard layar di HP.
 - Suara yang benar-benar terdengar. Yang diuji hanya perintahnya.

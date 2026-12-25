@@ -25,7 +25,7 @@ export const privacySections = [
     items: [
       { en: 'The microphone turns on only when you press a button and allow it. You can always answer without it.', id: 'Mikrofon hanya menyala kalau kamu menekan tombolnya dan mengizinkannya. Kamu selalu bisa menjawab tanpa mikrofon.' },
       { en: 'A recording stays in your browser’s memory so you can listen to it. It isn’t sent to us, and it’s gone when you leave the unit.', id: 'Rekaman hanya ada di memori browsermu supaya bisa kamu dengarkan. Rekaman tidak dikirim ke kami, dan hilang saat kamu keluar dari unit.' },
-      { en: 'If you choose “Say a sentence”, your browser turns your voice into text. Some browsers, such as Chrome, send the audio to their own service to do this, under their own policies. This app receives only the text.', id: 'Kalau kamu memilih “Ucapkan satu kalimat”, browsermu mengubah suaramu menjadi teks. Sebagian browser, seperti Chrome, mengirim suaranya ke layanannya sendiri untuk itu, sesuai kebijakan mereka. Aplikasi ini hanya menerima teksnya.' },
+      { en: 'If you choose “Say a sentence” or “Read this sentence”, your browser turns your voice into text. Some browsers, such as Chrome, send the audio to their own service to do this, under their own policies. This app receives only the text.', id: 'Kalau kamu memilih “Ucapkan satu kalimat” atau “Baca kalimat ini”, browsermu mengubah suaramu menjadi teks. Sebagian browser, seperti Chrome, mengirim suaranya ke layanannya sendiri untuk itu, sesuai kebijakan mereka. Aplikasi ini hanya menerima teksnya.' },
     ],
   },
   {

@@ -212,6 +212,16 @@
 .speak__problem { padding: 12px 16px; border-radius: var(--radius-control); background: #fff; color: var(--error-strong, #8f1d17); font-size: 15px; line-height: 23px; }
 .recording { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; }
 .dictation { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.reading { display: flex; flex-direction: column; gap: 20px; padding: 32px; }
+.reading__text { margin: 2px 0; font-size: 22px; line-height: 32px; font-weight: 600; }
+.reading__status { scroll-margin-bottom: 96px; }
+.reading__status:empty { display: none; }
+.reading__result { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+.reading__score { font-size: 20px; line-height: 28px; font-weight: 700; }
+.reading__words { font-size: 20px; line-height: 34px; }
+.reading__word--heard { color: var(--success-strong); }
+.reading__word--missed { color: var(--error); font-weight: 600; text-decoration: underline wavy; text-underline-offset: 5px; }
+.reading__missed { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .written-answer { margin-top: 12px; padding: 20px 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .flashcard {
@@ -320,7 +330,7 @@
   .option__tag { flex-basis: 100%; padding-left: 32px; }
   .result-card { padding: 24px 20px; }
   .player { padding: 20px; }
-  .sample { padding: 24px 20px; }
+  .sample, .reading { padding: 24px 20px; }
   .speak h1 { font-size: 26px; }
   .checklist label { padding: 14px 20px; }
   .transcript { padding: 4px 20px; }
