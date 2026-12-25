@@ -46,7 +46,7 @@ describe('Welcome dan onboarding', () => {
     await click('button', '5 activities a day');
     await click('button', 'Go to my dashboard');
     heading('Welcome, Zahra');
-    expect(saved().settings).toEqual({ language: 'en', name: 'Zahra', level: 'A2', goal: 5, onboarded: true });
+    expect(saved().settings).toEqual({ language: 'en', name: 'Zahra', level: 'A2', goal: 5, avatar: null, onboarded: true });
 
     cleanup();
     openApp();

@@ -7,6 +7,7 @@ import { useAppData } from '../../context/AppDataContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { LEVEL_STEP_TOTAL, countLevelSteps, countStepsDone, countToday, getCurrentUnit, getDayPart } from '../../utils/progress.js';
+import Avatar from '../../components/avatar/Avatar.jsx';
 import GoalCard from '../../components/progress/GoalCard.jsx';
 import RecentActivity from '../../components/progress/RecentActivity.jsx';
 import StepTrack from '../../components/learning/StepTrack.jsx';
@@ -28,9 +29,12 @@ export default function DashboardPage() {
   return (
     <div className="page">
       <header className="page-header">
-        <div>
-          <h1 tabIndex={-1} className="page-title">{t(`dashboard.${greeting}${name ? '.name' : ''}`, { name })}</h1>
-          <p className="muted">{t(isNew ? 'dashboard.lead.new' : 'dashboard.lead', { level })}</p>
+        <div className="greeting">
+          <Avatar size={56} />
+          <div>
+            <h1 tabIndex={-1} className="page-title">{t(`dashboard.${greeting}${name ? '.name' : ''}`, { name })}</h1>
+            <p className="muted">{t(isNew ? 'dashboard.lead.new' : 'dashboard.lead', { level })}</p>
+          </div>
         </div>
         <Link to="/settings" className="button button--secondary button--small">
           {t('dashboard.level', { level })} <span className="button__hint">{t('dashboard.change')}</span>

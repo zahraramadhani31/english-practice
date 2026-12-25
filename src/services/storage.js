@@ -3,7 +3,7 @@
 // Tanpa akun: SessionStorage, hilang saat tab ditutup. Isinya bertahan saat halaman dimuat ulang atau pindah ke Google untuk masuk.
 import levels from '../data/levels.json';
 import { isCloudEnabled } from './cloud.js';
-import { GOALS, SKILLS, STEP_COUNT, NAME_MAX } from '../data/constants.js';
+import { AVATAR_MAX_LENGTH, AVATAR_NAMES, GOALS, SKILLS, STEP_COUNT, NAME_MAX } from '../data/constants.js';
 
 export const STORAGE_KEY = 'english-practice';
 export const BACKUP_KEY = 'english-practice-unreadable';
@@ -18,13 +18,20 @@ export function detectLanguage(browserLanguage = globalThis.navigator?.language 
 export function createDefaultData() {
   return {
     version: VERSION,
-    settings: { language: detectLanguage(), name: '', level: null, goal: 3, onboarded: false },
+    settings: { language: detectLanguage(), name: '', level: null, goal: 3, avatar: null, onboarded: false },
     records: [], // satu langkah selesai = satu catatan
     favorites: [], // kata favorit (dipakai di modul Vocabulary)
     owner: null, // id akun pemilik data ini, null = tanpa akun
     changedAt: null, // kapan pengaturan atau favorit terakhir diubah
     clearedAt: null, // kapan progres terakhir dihapus pengguna
   };
+}
+
+// Hanya nama avatar yang dikenal, atau foto kecil hasil utils/image.js.
+function cleanAvatar(value) {
+  if (AVATAR_NAMES.includes(value)) return value;
+  const isPhoto = typeof value === 'string' && value.length <= AVATAR_MAX_LENGTH && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(value);
+  return isPhoto ? value : null;
 }
 
 const cleanDate = (value) => (typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null);
@@ -64,6 +71,7 @@ export function sanitizeData(raw) {
       name: typeof saved.name === 'string' ? saved.name.slice(0, NAME_MAX) : '',
       level,
       goal: GOALS.includes(saved.goal) ? saved.goal : defaults.settings.goal,
+      avatar: cleanAvatar(saved.avatar),
       onboarded: saved.onboarded === true && level !== null,
     },
     records: Array.isArray(raw.records) ? raw.records.filter(isValidRecord) : [],

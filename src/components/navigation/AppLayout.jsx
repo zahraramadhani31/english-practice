@@ -2,6 +2,8 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import { useAccount } from '../../context/AccountContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
+import Avatar from '../avatar/Avatar.jsx';
+import Credit from '../common/Credit.jsx';
 import Icon from '../common/Icon.jsx';
 import StorageNotice from '../common/StorageNotice.jsx';
 
@@ -9,6 +11,7 @@ import StorageNotice from '../common/StorageNotice.jsx';
 const NAV_ITEMS = [
   { to: '/dashboard', icon: 'home', label: 'nav.dashboard' },
   { to: '/learn', icon: 'learn', label: 'nav.path' },
+  { to: '/progress', icon: 'progress', label: 'nav.progress' },
   { to: '/settings', icon: 'profile', label: 'nav.settings' },
 ];
 
@@ -23,7 +26,7 @@ export default function AppLayout({ focus = false }) {
         <nav aria-label={t('nav.main')}>
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} className="nav-link">
-              <Icon name={item.icon} />
+              {item.icon === 'profile' ? <Avatar size={24} /> : <Icon name={item.icon} />}
               {t(item.label)}
             </NavLink>
           ))}
@@ -37,12 +40,13 @@ export default function AppLayout({ focus = false }) {
       <main className="content">
         <StorageNotice />
         <Outlet />
+        {!focus && <Credit />}
       </main>
 
       <nav className="tabbar" aria-label={t('nav.main')}>
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.to} to={item.to} className="tab-link">
-            <Icon name={item.icon} size={22} />
+            {item.icon === 'profile' ? <Avatar size={24} /> : <Icon name={item.icon} size={22} />}
             {t(`${item.label}.short`)}
           </NavLink>
         ))}

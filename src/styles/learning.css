@@ -259,12 +259,11 @@
 .hero__steps .is-done::before { background: #fff; }
 .hero__steps .is-next { font-weight: 700; }
 .skill-list h3 a { text-decoration-color: var(--control-border); text-underline-offset: 3px; }
-.recent__title { margin-bottom: 16px; }
 .recent { padding: 4px 24px; }
 .recent li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; }
 .recent li > span { flex: none; }
 .recent li + li { border-top: 1px solid var(--border); }
-.recent h3, .empty h3 { font-size: 16px; line-height: 24px; font-weight: 600; }
+.empty h3 { font-size: 16px; line-height: 24px; font-weight: 600; }
 .empty { padding: 32px 24px; border: 1px dashed var(--control-border); border-radius: var(--radius-card); }
 
 @media (max-width: 1080px) {

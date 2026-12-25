@@ -32,12 +32,14 @@ export async function signInWithGoogle() {
   );
 }
 
-// Mengembalikan { id, email }, atau null kalau tidak ada sesi yang masih berlaku.
+// Mengembalikan { id, email, photo }, atau null kalau tidak ada sesi yang masih berlaku.
 export async function getCurrentUser() {
   const client = await getClient();
   check(await client.auth.initialize()); // menunggu kode dari Google selesai ditukar
   const { session } = check(await client.auth.getSession());
-  return session ? { id: session.user.id, email: session.user.email ?? '' } : null;
+  if (!session) return null;
+  const { id, email, user_metadata: google } = session.user;
+  return { id, email: email ?? '', photo: google?.avatar_url ?? google?.picture ?? null };
 }
 
 export async function onSignedOut(callback) {

@@ -12,6 +12,8 @@ import SignInPage from './pages/account/SignInPage.jsx';
 import LearningPathPage from './pages/path/LearningPathPage.jsx';
 import LessonPage from './pages/lesson/LessonPage.jsx';
 import StepPage from './pages/lesson/StepPage.jsx';
+import ProgressPage from './pages/progress/ProgressPage.jsx';
+import FavoritesPage from './pages/favorites/FavoritesPage.jsx';
 import SettingsPage from './pages/profile/SettingsPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -61,6 +63,8 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/learn" element={<LearningPathPage />} />
           <Route path="/learn/:unitId" element={<LessonPage />} />
+          <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
         <Route element={<AppLayout focus />}>

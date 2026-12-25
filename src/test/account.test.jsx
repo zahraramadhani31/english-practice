@@ -25,7 +25,7 @@ const RANI = { id: 'rani', email: 'rani@example.com' };
 const record = (step, minute) => ({ skill: 'vocabulary', level: 'A2', step, at: `2026-12-23T08:${String(minute).padStart(2, '0')}:00.000Z` });
 function makeData({ settings, ...extra } = {}) {
   const data = createDefaultData();
-  return { ...data, settings: { language: 'en', name: '', level: 'A2', goal: 3, onboarded: true, ...settings }, ...extra };
+  return { ...data, settings: { language: 'en', name: '', level: 'A2', goal: 3, avatar: null, onboarded: true, ...settings }, ...extra };
 }
 
 let database; // isi tabel tiruan: { idPengguna: data }

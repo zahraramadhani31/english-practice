@@ -12,7 +12,10 @@ import { buildGrammarQuiz, buildVocabularyQuiz, isLowScore } from '../utils/quiz
 import { SKILLS } from '../data/constants.js';
 import { dictionaries, translate } from '../i18n/translate.js';
 import { BACKUP_KEY, STORAGE_KEY, createDefaultData, detectLanguage, loadData, sanitizeData, saveData } from '../services/storage.js';
-import { countLevelSteps, countStepsDone, countToday, getCurrentUnit, getDayPart, getLastScore, getNextStep, getRelativeDay } from '../utils/progress.js';
+import { countLevelSteps, countStepsDone, countToday, getCurrentUnit, getDayPart, getLastScore, getNextStep, getRelativeDay, countStreak, getLastWeek, groupByDay } from '../utils/progress.js';
+import { ANIMALS } from '../components/avatar/animals.jsx';
+import { AVATAR_NAMES } from '../data/constants.js';
+import { getCrop } from '../utils/image.js';
 
 const record = (changes) => ({ skill: 'vocabulary', level: 'A2', step: 1, at: '2026-12-22T10:00:00', ...changes });
 
@@ -28,7 +31,7 @@ describe('penyimpanan', () => {
 
   it('membaca kembali data yang disimpan', () => {
     const data = createDefaultData();
-    data.settings = { language: 'id', name: 'Rani', level: 'B1', goal: 5, onboarded: true };
+    data.settings = { language: 'id', name: 'Rani', level: 'B1', goal: 5, avatar: null, onboarded: true };
     data.records = [record()];
     expect(saveData(data)).toBe(true);
     expect(loadData()).toEqual({ data, status: 'ok' });
@@ -256,5 +259,42 @@ describe('materi speaking', () => {
     expect(countSentences('I get up\nI eat rice')).toBe(2);
     expect(countSentences('... . !')).toBe(0);
     expect([0, 9, 75, 120].map(formatTime)).toEqual(['0:00', '0:09', '1:15', '2:00']);
+  });
+});
+
+describe('halaman progres', () => {
+  const now = new Date('2026-12-25T10:00:00');
+  const on = (day, hour = 9) => ({ skill: 'vocabulary', level: 'A2', step: 1, at: `2026-12-${day}T${String(hour).padStart(2, '0')}:00:00` });
+
+  it('menghitung tujuh hari terakhir', () => {
+    const week = getLastWeek([on(18), on(19), on(25), on(25, 8)], now);
+    expect(week.map((day) => day.records.length)).toEqual([1, 0, 0, 0, 0, 0, 2]);
+    expect(week[6].date.getDate()).toBe(25);
+  });
+
+  it('menghitung hari berturut-turut, dan hari ini yang kosong belum memutusnya', () => {
+    expect(countStreak([on(23), on(24), on(25)], now)).toBe(3);
+    expect(countStreak([on(23), on(24)], now)).toBe(2);
+    expect(countStreak([on(22), on(23)], now)).toBe(0);
+    expect(countStreak([], now)).toBe(0);
+  });
+
+  it('mengelompokkan riwayat per hari, terbaru di atas', () => {
+    expect(groupByDay([on(24), on(25, 8), on(25, 9)]).map((day) => day.records.map((r) => r.at.slice(8, 13)))).toEqual([['25T09', '25T08'], ['24T09']]);
+  });
+});
+
+describe('foto profil', () => {
+  const clean = (avatar) => sanitizeData({ settings: { avatar } }).settings.avatar;
+  it('hanya menerima avatar yang dikenal dan foto kecil', () => {
+    expect(clean('cat')).toBe('cat');
+    expect(clean('data:image/jpeg;base64,/9j/4AA=')).toBe('data:image/jpeg;base64,/9j/4AA=');
+    for (const bad of ['https://contoh.com/a.jpg', 'data:text/html;base64,AAAA', 'data:image/svg+xml;base64,AAAA', `data:image/jpeg;base64,${'A'.repeat(60000)}`, 5, undefined]) expect(clean(bad)).toBeNull();
+    expect(AVATAR_NAMES).toEqual(['initial', ...Object.keys(ANIMALS)]);
+  });
+
+  it('memotong foto menjadi persegi', () => {
+    expect(getCrop(400, 200)).toEqual({ x: 100, y: 0, side: 200 });
+    expect(getCrop(200, 400)).toEqual({ x: 0, y: 60, side: 200 });
   });
 });

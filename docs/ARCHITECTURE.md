@@ -40,7 +40,7 @@ Kunci: `english-practice`. Dengan akun, datanya ada di LocalStorage dan Supabase
 ```json
 {
   "version": 1,
-  "settings": { "language": "id", "name": "Rani", "level": "A2", "goal": 3, "onboarded": true },
+  "settings": { "language": "id", "name": "Rani", "level": "A2", "goal": 3, "avatar": null, "onboarded": true },
   "records": [{ "skill": "vocabulary", "level": "A2", "step": 1, "at": "2026-12-22T13:00:00.000Z" }],
   "favorites": []
 }
@@ -49,6 +49,14 @@ Kunci: `english-practice`. Dengan akun, datanya ada di LocalStorage dan Supabase
 Setiap langkah yang selesai menjadi satu catatan di `records`. Langkah kuis juga membawa nilai, misalnya `"score": { "correct": 10, "total": 12 }`. `favorites` berisi kata yang ditandai bintang. `owner`, `changedAt`, dan `clearedAt` dipakai untuk akun. Angka seperti "3 dari 4 langkah" selalu dihitung dari catatan itu, tidak pernah disimpan terpisah. Jadi angka di semua halaman pasti sama.
 
 `version` disiapkan supaya data lama bisa diubah dengan aman kalau bentuknya berganti.
+
+## Progres, favorit, dan foto profil
+
+- `/progress` (`pages/progress/`) menghitung semuanya dari `records` lewat `utils/progress.js`. Hari dihitung menurut jam perangkat. Setiap langkah yang diselesaikan dihitung sebagai aktivitas, termasuk mengulang.
+- `/favorites` (`pages/favorites/`) mencocokkan kata berbintang dengan materi kosakata di semua level.
+- `settings.avatar` berisi `null` (otomatis: foto Google atau huruf awal), `initial`, nama karakter dari `components/avatar/animals.jsx`, atau foto unggahan.
+- Foto unggahan dikecilkan di browser oleh `utils/image.js` menjadi JPEG 192 x 192, lalu disimpan sebagai teks di `learning_data`. Jadi tidak perlu tempat penyimpanan file atau SQL baru. Data tersembunyi di foto, seperti lokasi, tidak ikut.
+- `sanitizeData` hanya menerima nama karakter yang dikenal dan foto JPEG kecil. Alamat gambar dari luar ditolak.
 
 ## Alur modul Vocabulary
 

@@ -45,9 +45,9 @@ export function toCloudData({ owner, ...data }) {
 
 // Ringkasan isi data, untuk tahu apakah ada yang perlu dikirim. Urutan kunci JSON tidak berpengaruh.
 export function getFingerprint({ settings, favorites, records, changedAt, clearedAt }) {
-  const { language, name, level, goal, onboarded } = settings;
+  const { language, name, level, goal, avatar, onboarded } = settings;
   return JSON.stringify([
-    [language, name, level, goal, onboarded],
+    [language, name, level, goal, avatar, onboarded],
     favorites,
     records.map((record) => [recordKey(record), record.score?.correct, record.score?.total]),
     time(changedAt),

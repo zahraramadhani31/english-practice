@@ -10,6 +10,7 @@ import { useToast } from '../../hooks/useToast.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { translate } from '../../i18n/translate.js';
 import AccountCard from '../../components/account/AccountCard.jsx';
+import AvatarPicker from '../../components/avatar/AvatarPicker.jsx';
 import ChipGroup from '../../components/common/ChipGroup.jsx';
 import ConfirmDialog from '../../components/common/ConfirmDialog.jsx';
 import Icon from '../../components/common/Icon.jsx';
@@ -63,6 +64,14 @@ export default function SettingsPage() {
             <p className="small muted">{t('settings.language.help')}</p>
           </div>
           <ChipGroup labelledBy="set-language" options={LANGUAGES} value={language} onChange={(value) => save({ language: value })} />
+        </section>
+
+        <section className="setting">
+          <div>
+            <h2 id="set-avatar" className="setting__title">{t('avatar.title')}</h2>
+            <p className="small muted">{t('avatar.help')}</p>
+          </div>
+          <AvatarPicker labelledBy="set-avatar" onChange={(value) => save({ avatar: value })} />
         </section>
 
         <section className="setting">

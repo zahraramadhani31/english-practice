@@ -54,3 +54,35 @@ export function getDayPart(hour) {
   if (hour >= 15 && hour < 18) return 'afternoon';
   return 'evening';
 }
+
+// Tujuh hari terakhir, dari yang paling lama sampai hari ini: [{ date, records }]
+export function getLastWeek(records, now = new Date()) {
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + index);
+    return { date, records: records.filter((record) => new Date(record.at).toDateString() === date.toDateString()) };
+  });
+}
+
+// Berapa hari berturut-turut ada langkah selesai. Hari ini yang masih kosong belum memutus hitungan.
+export function countStreak(records, now = new Date()) {
+  const days = new Set(records.map((record) => new Date(record.at).toDateString()));
+  const dayBefore = (count) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - count).toDateString();
+  let offset = days.has(dayBefore(0)) ? 0 : 1;
+  let streak = 0;
+  while (days.has(dayBefore(offset))) {
+    streak += 1;
+    offset += 1;
+  }
+  return streak;
+}
+
+// Riwayat per hari, terbaru di atas: [{ at, records }]
+export function groupByDay(records) {
+  const groups = [];
+  for (const record of [...records].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))) {
+    const last = groups.at(-1);
+    if (last && new Date(last.at).toDateString() === new Date(record.at).toDateString()) last.records.push(record);
+    else groups.push({ at: record.at, records: [record] });
+  }
+  return groups;
+}

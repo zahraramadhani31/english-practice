@@ -1,8 +1,8 @@
-# Catatan pengujian, tahap 1 sampai 6
+# Catatan pengujian, tahap 1 sampai 7
 
 Tanggal: 25 Desember 2026.
 
-## Tes otomatis (`npm test`): 74 lolos
+## Tes otomatis (`npm test`): 85 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -16,6 +16,9 @@ Tanggal: 25 Desember 2026.
 - Akun: masuk, gagal masuk, penggabungan progres, offline, sesi berakhir, keluar, hapus akun, dan data akun lain tidak tercampur. Supabase diganti tiruan.
 - Tanpa akun: progres hilang saat tab ditutup, dan ikut ke akun kalau pengguna masuk.
 - Kebijakan privasi: bisa dibuka tanpa onboarding, dan ada di halaman masuk.
+- Progres saya: tujuh hari terakhir, hari berturut-turut, riwayat, dan pengguna baru.
+- Foto profil: memilih karakter, mengunggah, foto rusak, dan data avatar yang tidak valid ditolak.
+- Kata favorit: daftar, melepas bintang, dan membatalkannya.
 - Learning path: melihat level lain, mengganti level, alamat yang salah.
 - Alur: onboarding lengkap, level wajib dipilih, tidak bisa melompati langkah, Settings, hapus progres dengan konfirmasi.
 
@@ -33,6 +36,13 @@ Tanggal: 25 Desember 2026.
 - Penjelasan jawaban tidak tertutup tombol bawah di layar kecil.
 - Penyimpanan diblokir: belajar tetap bisa lanjut dan peringatan muncul.
 
+## Tahap 7, di Chrome dengan server tiruan
+
+- Progres saya, Kata favorit, Settings, dan Dashboard di 320, 390, 768, dan 1440 px: tidak ada yang bergeser ke samping.
+- Foto 12 megapiksel yang tersimpan miring dan berisi lokasi: hasilnya tegak, 192 x 192 px, tanpa data lokasi, dan muncul di perangkat kedua.
+- File yang bukan foto: pesan muncul dan foto lama tetap dipakai.
+- Foto Google tampil. Kalau gagal dimuat, huruf awal yang muncul.
+
 ## Login
 
 - Aturan di `supabase/setup.sql` dijalankan di PostgreSQL: pengguna lain tidak bisa membaca, mengubah, atau menghapus data orang, dan yang belum masuk ditolak.
@@ -41,7 +51,7 @@ Tanggal: 25 Desember 2026.
 
 ## Belum diuji
 
-- Login dengan Supabase dan Google yang sungguhan.
+- Foto Google sungguhan. Login sungguhan sudah dicoba pemilik proyek di laptop dan HP.
 - Mengetik dengan keyboard layar di HP.
 - Suara yang benar-benar terdengar. Yang diuji hanya perintahnya.
 
