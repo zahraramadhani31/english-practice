@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { STORAGE_KEY, loadData, saveData } from '../services/storage.js';
 
 const AppDataContext = createContext(null);
+const now = () => new Date().toISOString();
 
 export function AppDataProvider({ children }) {
   const [loaded] = useState(loadData);
@@ -21,26 +22,31 @@ export function AppDataProvider({ children }) {
     return saved;
   }, []);
 
+  const getData = useCallback(() => latest.current, []);
+
   const value = useMemo(
     () => ({
       data,
+      getData, // data terbaru, untuk kode yang berjalan di luar tampilan
+      change: update, // dipakai AccountContext untuk menggabungkan data dari akun
       saveFailed,
       wasUnreadable,
       dismissUnreadable: () => setWasUnreadable(false),
       retrySave: () => update((current) => current),
       updateSettings: (changes) =>
-        update((current) => ({ ...current, settings: { ...current.settings, ...changes } })),
+        update((current) => ({ ...current, settings: { ...current.settings, ...changes }, changedAt: now() })),
       // Mencatat satu langkah selesai, misalnya { skill: 'vocabulary', level: 'A2', step: 4, score }
       addRecord: (record) =>
-        update((current) => ({ ...current, records: [...current.records, { ...record, at: new Date().toISOString() }] })),
+        update((current) => ({ ...current, records: [...current.records, { ...record, at: now() }] })),
       toggleFavorite: (word) =>
         update((current) => ({
           ...current,
           favorites: current.favorites.includes(word) ? current.favorites.filter((item) => item !== word) : [...current.favorites, word],
+          changedAt: now(),
         })),
-      deleteProgress: () => update((current) => ({ ...current, records: [], favorites: [] })),
+      deleteProgress: () => update((current) => ({ ...current, records: [], favorites: [], changedAt: now(), clearedAt: now() })),
     }),
-    [data, saveFailed, wasUnreadable, update],
+    [data, saveFailed, wasUnreadable, update, getData],
   );
 
   // Kalau aplikasi dibuka di dua tab, perubahan di tab lain ikut muncul di sini.

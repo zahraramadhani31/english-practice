@@ -1,5 +1,6 @@
 // Kerangka halaman utama: sidebar di layar lebar, menu bawah di HP.
 import { NavLink, Outlet } from 'react-router';
+import { useAccount } from '../../context/AccountContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
 import Icon from '../common/Icon.jsx';
 import StorageNotice from '../common/StorageNotice.jsx';
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
 // focus = halaman latihan: di HP menu bawahnya disembunyikan.
 export default function AppLayout({ focus = false }) {
   const { t } = useI18n();
+  const { isMember, sync } = useAccount();
   return (
     <div className={focus ? 'shell shell--focus' : 'shell'}>
       <aside className="sidebar">
@@ -26,7 +28,7 @@ export default function AppLayout({ focus = false }) {
             </NavLink>
           ))}
         </nav>
-        <p className="sidebar__note">{t('nav.saved')}</p>
+        <p className="sidebar__note">{t(isMember ? `nav.saved.${sync}` : 'nav.saved')}</p>
       </aside>
 
       <main className="content">

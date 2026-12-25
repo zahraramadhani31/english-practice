@@ -1,8 +1,8 @@
-# Catatan pengujian, tahap 1 sampai 5
+# Catatan pengujian, tahap 1 sampai 6
 
-Tanggal: 23 Desember 2026.
+Tanggal: 25 Desember 2026.
 
-## Tes otomatis (`npm test`): 53 lolos
+## Tes otomatis (`npm test`): 70 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -13,6 +13,8 @@ Tanggal: 23 Desember 2026.
 - Modul Grammar: semua soal bisa dijawab benar, soal perbaikan memang salah, jawaban ketik yang diterima dan ditolak, alur dari halaman unit sampai hasil.
 - Modul Listening: setiap soal detail punya baris jawaban di audio, alur sampai transkrip, putar dan berhenti, suara gagal, memilih membaca. Suaranya tiruan.
 - Modul Speaking: alur dengan jawaban tertulis, jumlah kalimat minimal, timer berjalan sampai habis, jawaban tidak tersimpan di browser.
+- Akun: masuk, gagal masuk, penggabungan progres, offline, sesi berakhir, keluar, hapus akun, dan data akun lain tidak tercampur. Supabase diganti tiruan.
+- Kebijakan privasi: bisa dibuka tanpa onboarding, dan ada di halaman masuk.
 - Learning path: melihat level lain, mengganti level, alamat yang salah.
 - Alur: onboarding lengkap, level wajib dipilih, tidak bisa melompati langkah, Settings, hapus progres dengan konfirmasi.
 
@@ -30,8 +32,15 @@ Tanggal: 23 Desember 2026.
 - Penjelasan jawaban tidak tertutup tombol bawah di layar kecil.
 - Penyimpanan diblokir: belajar tetap bisa lanjut dan peringatan muncul.
 
+## Login
+
+- Aturan di `supabase/setup.sql` dijalankan di PostgreSQL: pengguna lain tidak bisa membaca, mengubah, atau menghapus data orang, dan yang belum masuk ditolak.
+- Alur masuk diuji di Chrome dengan pustaka Supabase asli dan server tiruan: batal di Google, dua perangkat, offline lalu online, ganti akun, dua tab, dan hapus akun.
+- Tanpa akun, aplikasi tidak menghubungi Supabase.
+
 ## Belum diuji
 
+- Login dengan Supabase dan Google yang sungguhan.
 - Mengetik dengan keyboard layar di HP.
 - Suara yang benar-benar terdengar. Yang diuji hanya perintahnya.
 

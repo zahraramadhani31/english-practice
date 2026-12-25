@@ -224,6 +224,18 @@
   border-top: 1px solid var(--border);
 }
 
+/* Akun */
+.account-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.account-row__email { overflow-wrap: anywhere; }
+.account-error { margin-top: 16px; }
+.sign-in { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 520px; margin: 0 auto; }
+.sign-in__skip { align-self: center; }
+.start__footer { margin-top: 64px; text-align: center; }
+.privacy { display: flex; flex-direction: column; gap: 32px; max-width: 720px; margin: 0 auto; }
+.privacy ul { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding-left: 20px; list-style: disc; }
+.privacy__back { align-self: flex-start; }
+.inline-link { display: inline-block; padding: 12px 4px; margin: -12px 0; color: var(--primary); font-weight: 600; }
+
 /* Laptop kecil: kartu menumpuk */
 @media (max-width: 1080px) {
   .hero-row { grid-template-columns: minmax(0, 1fr); }

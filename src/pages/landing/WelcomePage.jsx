@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import levels from '../../data/levels.json';
+import { useAccount } from '../../context/AccountContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import StartLayout from '../../components/navigation/StartLayout.jsx';
@@ -7,6 +8,7 @@ import TryQuestion from './TryQuestion.jsx';
 
 export default function WelcomePage() {
   const { t, pick } = useI18n();
+  const { isEnabled } = useAccount();
   usePageTitle('');
 
   return (
@@ -18,6 +20,7 @@ export default function WelcomePage() {
             <p className="hero-lead">{t('welcome.lead')}</p>
             <Link to="/onboarding/name" className="button button--primary button--large">{t('welcome.start')}</Link>
             <p className="small muted">{t('welcome.noAccount')}</p>
+            {isEnabled && <p className="small">{t('account.have')} <Link to="/sign-in" className="inline-link">{t('account.signIn')}</Link></p>}
           </div>
           <TryQuestion />
         </section>

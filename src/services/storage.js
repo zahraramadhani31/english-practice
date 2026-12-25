@@ -1,5 +1,4 @@
-// Satu-satunya file yang boleh menyentuh LocalStorage.
-// Kalau nanti pindah ke Supabase, cukup file ini yang diganti.
+// Satu-satunya file aplikasi yang menyentuh LocalStorage. (Pustaka Supabase menyimpan sesi masuknya sendiri.)
 import levels from '../data/levels.json';
 import { GOALS, SKILLS, STEP_COUNT, NAME_MAX } from '../data/constants.js';
 
@@ -19,8 +18,13 @@ export function createDefaultData() {
     settings: { language: detectLanguage(), name: '', level: null, goal: 3, onboarded: false },
     records: [], // satu langkah selesai = satu catatan
     favorites: [], // kata favorit (dipakai di modul Vocabulary)
+    owner: null, // id akun pemilik data ini, null = tanpa akun
+    changedAt: null, // kapan pengaturan atau favorit terakhir diubah
+    clearedAt: null, // kapan progres terakhir dihapus pengguna
   };
 }
+
+const cleanDate = (value) => (typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null);
 
 // score hanya ada di langkah kuis, misalnya { correct: 10, total: 12 }.
 function isValidScore(score) {
@@ -61,6 +65,9 @@ export function sanitizeData(raw) {
     },
     records: Array.isArray(raw.records) ? raw.records.filter(isValidRecord) : [],
     favorites: Array.isArray(raw.favorites) ? raw.favorites.filter((word) => typeof word === 'string') : [],
+    owner: typeof raw.owner === 'string' ? raw.owner : null,
+    changedAt: cleanDate(raw.changedAt),
+    clearedAt: cleanDate(raw.clearedAt),
   };
 }
 

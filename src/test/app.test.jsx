@@ -4,13 +4,14 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import App from '../App.jsx';
+import { AccountProvider } from '../context/AccountContext.jsx';
 import { AppDataProvider } from '../context/AppDataContext.jsx';
 import { STORAGE_KEY, createDefaultData } from '../services/storage.js';
 
 function openApp(path = '/') {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <AppDataProvider><App /></AppDataProvider>
+      <AppDataProvider><AccountProvider><App /></AccountProvider></AppDataProvider>
     </MemoryRouter>,
   );
 }

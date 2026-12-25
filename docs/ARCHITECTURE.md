@@ -1,6 +1,6 @@
 # Arsitektur
 
-Semua berjalan di browser. Tidak ada backend, akun, atau database, karena MVP hanya menyimpan progres satu orang di satu perangkat.
+Aplikasi berjalan di browser dan bisa dipakai tanpa akun. Kalau pengguna masuk dengan Google, progresnya juga disimpan di Supabase.
 
 ```text
  Halaman (src/pages)
@@ -28,7 +28,7 @@ Semua berjalan di browser. Tidak ada backend, akun, atau database, karena MVP ha
 | `i18n/` | Teks antarmuka, `en.js` dan `id.js` |
 | `context/` | Data yang dipakai bersama |
 | `hooks/` | Fungsi bantu React, misalnya `useI18n` |
-| `services/` | Penghubung ke luar aplikasi, LocalStorage (`storage.js`) dan suara browser (`speech.js`) |
+| `services/` | Penghubung ke luar aplikasi, LocalStorage (`storage.js`), suara browser (`speech.js`), dan Supabase (`cloud.js`) |
 | `utils/` | Perhitungan, misalnya langkah berikutnya (`progress.js`), soal kuis (`quiz.js`), dan pemeriksaan jawaban (`answers.js`) |
 | `styles/` | CSS. Warna ada di `tokens.css` |
 | `test/` | Tes otomatis |
@@ -46,7 +46,7 @@ Kunci LocalStorage: `english-practice`.
 }
 ```
 
-Setiap langkah yang selesai menjadi satu catatan di `records`. Langkah kuis juga membawa nilai, misalnya `"score": { "correct": 10, "total": 12 }`. `favorites` berisi kata yang ditandai bintang. Angka seperti "3 dari 4 langkah" selalu dihitung dari catatan itu, tidak pernah disimpan terpisah. Jadi angka di semua halaman pasti sama.
+Setiap langkah yang selesai menjadi satu catatan di `records`. Langkah kuis juga membawa nilai, misalnya `"score": { "correct": 10, "total": 12 }`. `favorites` berisi kata yang ditandai bintang. `owner`, `changedAt`, dan `clearedAt` dipakai untuk akun. Angka seperti "3 dari 4 langkah" selalu dihitung dari catatan itu, tidak pernah disimpan terpisah. Jadi angka di semua halaman pasti sama.
 
 `version` disiapkan supaya data lama bisa diubah dengan aman kalau bentuknya berganti.
 
@@ -116,6 +116,17 @@ Jawaban tertulis dibawa dari langkah 3 ke 4 oleh `SpeakingStepPage.jsx`. Teksnya
 - **Audio:** memakai Speech Synthesis bawaan browser. Kalau tidak tersedia, pengguna diberi tahu dan teksnya tetap bisa dibaca. Suara berbeda untuk tiap pembicara dipilih dari suara yang terpasang; kalau tidak ada, nadanya yang dibedakan.
 - **Kuis:** pilihan jawaban diacak setiap kali dibuka. Urutan soal hanya diacak di Vocabulary. Kalau halaman ditutup di tengah kuis, kuisnya mulai dari awal dan tidak ada nilai yang dicatat.
 
-## Kalau nanti memakai Supabase
+## Akun dan sinkronisasi
 
-Ganti isi `services/storage.js`. `AppDataContext` juga perlu disesuaikan, karena membaca data dari server butuh waktu tunggu.
+```text
+ Halaman -> AppDataContext -> LocalStorage        (selalu, langsung)
+                  |
+                  v
+           AccountContext -> cloud.js -> Supabase  (hanya kalau pengguna masuk)
+```
+
+- **Browser disimpan lebih dulu**, lalu dikirim ke akun sekitar satu detik kemudian. Saat offline, belajar tetap bisa dan progresnya dikirim setelah online.
+- **Penggabungan ada di `utils/merge.js`.** Langkah selesai dari dua perangkat digabung. Pengaturan dan kata favorit mengikuti perubahan terbaru. Progres yang sudah dihapus tidak muncul lagi, karena waktu penghapusannya ikut disimpan (`clearedAt`).
+- **`owner`** menandai data di browser ini milik akun siapa. Keluar mengosongkan browser. Kalau akun lain masuk di browser yang sama, datanya tidak dicampur, dan progres akun lama yang belum terkirim di browser itu hilang.
+- **Kebijakan privasi** ada di `data/privacy.js`. Perbarui setiap kali aplikasi menyimpan atau mengirim data baru.
+- **Keamanan dijaga database, bukan tampilan.** Aturan di `supabase/setup.sql` membuat setiap orang hanya bisa membaca dan mengubah barisnya sendiri.

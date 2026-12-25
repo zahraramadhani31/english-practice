@@ -1,12 +1,15 @@
 // Pengaturan. Setiap perubahan langsung disimpan, jadi tidak ada tombol "Save" yang bisa terlupa.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import levels from '../../data/levels.json';
 import { GOALS, NAME_MAX } from '../../data/constants.js';
+import { useAccount } from '../../context/AccountContext.jsx';
 import { useAppData } from '../../context/AppDataContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
 import { useToast } from '../../hooks/useToast.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { translate } from '../../i18n/translate.js';
+import AccountCard from '../../components/account/AccountCard.jsx';
 import ChipGroup from '../../components/common/ChipGroup.jsx';
 import ConfirmDialog from '../../components/common/ConfirmDialog.jsx';
 import Icon from '../../components/common/Icon.jsx';
@@ -16,11 +19,15 @@ import { LANGUAGES } from '../../components/common/LanguageSwitch.jsx';
 export default function SettingsPage() {
   const { data, updateSettings, deleteProgress } = useAppData();
   const { language, t, pick } = useI18n();
+  const { isMember } = useAccount();
   const { settings, records, favorites } = data;
   const [name, setName] = useState(settings.name);
   const { message, showMessage } = useToast();
   const [isAsking, setIsAsking] = useState(false);
   usePageTitle(t('settings.title'));
+
+  // Nama bisa berubah dari perangkat lain saat halaman ini terbuka.
+  useEffect(() => setName(settings.name), [settings.name]);
 
   // "Saved" hanya muncul kalau penyimpanan benar-benar berhasil.
   function save(changes) {
@@ -112,14 +119,17 @@ export default function SettingsPage() {
         </section>
       </div>
 
+      <AccountCard />
+
       <section>
         <h2 className="section-title">{t('settings.data')}</h2>
         <div className="card data-card">
           <ul>
-            <li>{t('settings.data.local')}</li>
+            <li>{t(isMember ? 'settings.data.account' : 'settings.data.local')}</li>
             <li>{t('settings.data.mic')}</li>
-            <li>{t('settings.data.clear')}</li>
+            <li>{t(isMember ? 'settings.data.accountClear' : 'settings.data.clear')}</li>
           </ul>
+          <p><Link to="/privacy" className="inline-link small">{t('privacy.title')}</Link></p>
           <div className="data-card__delete">
             <p className="small muted">{isEmpty ? t('settings.data.none') : t('settings.data.count', { count: records.length })}</p>
             <button type="button" className="button button--danger-line" disabled={isEmpty} onClick={() => setIsAsking(true)}>
@@ -132,7 +142,7 @@ export default function SettingsPage() {
       {isAsking && (
         <ConfirmDialog
           title={t('settings.delete.title')}
-          body={t('settings.delete.body')}
+          body={t(isMember ? 'settings.delete.accountBody' : 'settings.delete.body')}
           cancelLabel={t('settings.delete.no')}
           confirmLabel={t('settings.delete.yes')}
           onCancel={() => setIsAsking(false)}

@@ -9,13 +9,16 @@ import './styles/components.css';
 import './styles/pages.css';
 import './styles/learning.css';
 import App from './App.jsx';
+import { AccountProvider } from './context/AccountContext.jsx';
 import { AppDataProvider } from './context/AppDataContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AppDataProvider>
-        <App />
+        <AccountProvider>
+          <App />
+        </AccountProvider>
       </AppDataProvider>
     </BrowserRouter>
   </StrictMode>,

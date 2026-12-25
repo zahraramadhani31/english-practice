@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import App from '../App.jsx';
 import { vocabulary } from '../data/vocabulary/index.js';
+import { AccountProvider } from '../context/AccountContext.jsx';
 import { AppDataProvider } from '../context/AppDataContext.jsx';
 import { STORAGE_KEY, createDefaultData } from '../services/storage.js';
 
@@ -16,7 +17,7 @@ function openApp(path, { records = [], language = 'en' } = {}) {
   data.settings = { language, name: 'Rani', level: 'A2', goal: 3, onboarded: true };
   data.records = records;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  render(<MemoryRouter initialEntries={[path]}><AppDataProvider><App /></AppDataProvider></MemoryRouter>);
+  render(<MemoryRouter initialEntries={[path]}><AppDataProvider><AccountProvider><App /></AccountProvider></AppDataProvider></MemoryRouter>);
 }
 
 const saved = () => JSON.parse(window.localStorage.getItem(STORAGE_KEY));

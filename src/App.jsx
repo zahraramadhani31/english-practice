@@ -7,10 +7,13 @@ import AppLayout from './components/navigation/AppLayout.jsx';
 import WelcomePage from './pages/landing/WelcomePage.jsx';
 import OnboardingPage from './pages/onboarding/OnboardingPage.jsx';
 import DashboardPage from './pages/dashboard/DashboardPage.jsx';
+import AuthCallbackPage from './pages/account/AuthCallbackPage.jsx';
+import SignInPage from './pages/account/SignInPage.jsx';
 import LearningPathPage from './pages/path/LearningPathPage.jsx';
 import LessonPage from './pages/lesson/LessonPage.jsx';
 import StepPage from './pages/lesson/StepPage.jsx';
 import SettingsPage from './pages/profile/SettingsPage.jsx';
+import PrivacyPage from './pages/PrivacyPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 // Halaman utama hanya bisa dibuka setelah onboarding selesai.
@@ -64,6 +67,9 @@ export default function App() {
           <Route path="/learn/:unitId/:step" element={<StepPage />} />
         </Route>
       </Route>
+      <Route path="/sign-in" element={<SignInPage />} />
+      <Route path="/auth/callback" element={<AuthCallbackPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

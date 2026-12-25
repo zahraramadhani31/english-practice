@@ -2,7 +2,7 @@
 
 Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Listening, dan Speaking.
 
-**Status: coding tahap 5.** Keempat modul sudah bisa dipakai di semua level. Ini masih MVP: halaman My progress belum ada, dan materinya belum diperiksa guru.
+**Status: coding tahap 6.** Keempat modul sudah bisa dipakai di semua level, dan pengguna bisa masuk dengan Google. Ini masih MVP: halaman My progress belum ada, dan materinya belum diperiksa guru.
 
 | Bagian | Status |
 |---|---|
@@ -17,6 +17,7 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 | Modul Speaking, satu unit di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru. Pengguna menilai sendiri, tanpa skor |
 | Hasil kuis | Selesai |
 | Dashboard | Selesai: langkah berikutnya, target, progres, aktivitas terbaru |
+| Masuk dengan Google, progres tersimpan di akun | Selesai, perlu diaktifkan: lihat [docs/LOGIN.md](docs/LOGIN.md) |
 | Kata favorit | Bisa ditandai, halaman daftarnya belum ada |
 | My progress dan masukan AI | Belum dibuat |
 
@@ -72,9 +73,10 @@ Untuk melihat Welcome lagi, buka DevTools (`F12`) > Application > Local Storage,
 | `react`, `react-dom` | Membangun tampilan |
 | `react-router` | Pindah halaman |
 | `@fontsource-variable/inter` | Font Inter ikut di aplikasi, tidak diambil dari server lain |
+| `@supabase/supabase-js` | Masuk dengan Google dan menyimpan progres ke akun |
 | `vite`, `@vitejs/plugin-react` | Menjalankan dan membangun proyek |
 | `vitest`, `jsdom`, `@testing-library/*` | Tes otomatis, tidak ikut ke pengguna |
 
-Tidak ada API key atau file `.env`, karena aplikasi ini belum memakai layanan luar.
+Pengaturan Supabase ada di `.env.local`, yang tidak ikut ke GitHub. Tanpa file itu aplikasi tetap berjalan, hanya tanpa login.
 
 Penjelasan cara kerjanya ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), catatan pengujian di [docs/TESTING.md](docs/TESTING.md).
