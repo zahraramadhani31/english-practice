@@ -47,17 +47,18 @@ beforeEach(() => {
 });
 
 function openApp(path, data) {
-  if (data) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  if (data) (data.owner ? window.localStorage : window.sessionStorage).setItem(STORAGE_KEY, JSON.stringify(data));
   render(<MemoryRouter initialEntries={[path]}><AppDataProvider><AccountProvider><App /></AccountProvider></AppDataProvider></MemoryRouter>);
 }
-const local = () => sanitizeData(JSON.parse(window.localStorage.getItem(STORAGE_KEY)));
+const local = () => sanitizeData(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? window.sessionStorage.getItem(STORAGE_KEY)));
+const isKept = () => window.localStorage.getItem(STORAGE_KEY) !== null; // masih ada setelah browser ditutup
 const steps = (data) => data.records.map((item) => item.step);
 const click = (role, name) => userEvent.click(screen.getByRole(role, { name }));
 
 describe('Masuk', () => {
   it('membuka Google dari halaman masuk, dan memberi tahu progres yang akan dibawa', async () => {
     openApp('/sign-in', makeData({ records: [record(1, 1), record(2, 2)] }));
-    screen.getByText('The 2 finished steps in this browser will be added to your account.');
+    screen.getByText('The 2 finished steps in this tab will be added to your account.');
     await click('button', 'Continue with Google');
     expect(cloud.signInWithGoogle).toHaveBeenCalledOnce();
   });
@@ -192,6 +193,42 @@ describe('penggabungan data', () => {
 });
 
 describe('tanpa akun', () => {
+  it('progres hanya ada di tab ini, bertahan saat dimuat ulang, dan hilang saat tab ditutup', async () => {
+    openApp('/learn/a2-vocabulary/1', makeData());
+    await click('button', 'Continue: Example');
+    expect(steps(local())).toEqual([1]);
+    expect(isKept()).toBe(false);
+    cleanup();
+    openApp('/dashboard'); // dimuat ulang
+    screen.getByRole('heading', { name: 'Your progress isn’t saved yet' });
+    cleanup();
+    window.sessionStorage.clear(); // tab ditutup
+    openApp('/dashboard');
+    screen.getByRole('link', { name: /^(Start learning|Mulai belajar)$/ });
+  });
+
+  it('setelah masuk, progres tab ini tersimpan permanen dan salinan tamunya dihapus', async () => {
+    openApp('/auth/callback', makeData({ records: [record(1, 1)] }));
+    await waitFor(() => expect(isKept()).toBe(true));
+    expect(steps(database.rani)).toEqual([1]);
+    expect(window.sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(screen.queryByText('Your progress isn’t saved yet')).toBeNull();
+  });
+
+  it('progres lama tanpa akun dari versi sebelumnya masih terbaca dan bisa dibawa ke akun', async () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(makeData({ records: [record(1, 1), record(2, 2)] })));
+    openApp('/sign-in');
+    screen.getByText('The 2 finished steps in this tab will be added to your account.');
+  });
+
+  it('keluar tidak meninggalkan data akun di browser', async () => {
+    openApp('/settings', makeData({ owner: 'rani', records: [record(1, 1)] }));
+    await screen.findByText('rani@example.com');
+    await click('button', 'Sign out');
+    await waitFor(() => expect(isKept()).toBe(false));
+    expect(local().records).toEqual([]);
+  });
+
   it('aplikasi tidak menghubungi Supabase sama sekali', async () => {
     cloud.getCurrentUser.mockClear();
     openApp('/learn/a2-vocabulary/1', makeData());

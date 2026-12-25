@@ -18,9 +18,11 @@ export default function WelcomePage() {
           <div className="welcome__intro">
             <h1 tabIndex={-1} className="hero-title">{t('welcome.title')}</h1>
             <p className="hero-lead">{t('welcome.lead')}</p>
-            <Link to="/onboarding/name" className="button button--primary button--large">{t('welcome.start')}</Link>
-            <p className="small muted">{t('welcome.noAccount')}</p>
-            {isEnabled && <p className="small">{t('account.have')} <Link to="/sign-in" className="inline-link">{t('account.signIn')}</Link></p>}
+            <div className="actions">
+              <Link to="/onboarding/name" className="button button--primary button--large">{t('welcome.start')}</Link>
+              {isEnabled && <Link to="/sign-in" className="button button--secondary button--large">{t('account.signIn')}</Link>}
+            </div>
+            <p className="small muted">{t(isEnabled ? 'welcome.unsaved' : 'welcome.noAccount')}</p>
           </div>
           <TryQuestion />
         </section>

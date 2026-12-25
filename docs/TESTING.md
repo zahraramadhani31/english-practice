@@ -2,7 +2,7 @@
 
 Tanggal: 25 Desember 2026.
 
-## Tes otomatis (`npm test`): 70 lolos
+## Tes otomatis (`npm test`): 74 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -14,6 +14,7 @@ Tanggal: 25 Desember 2026.
 - Modul Listening: setiap soal detail punya baris jawaban di audio, alur sampai transkrip, putar dan berhenti, suara gagal, memilih membaca. Suaranya tiruan.
 - Modul Speaking: alur dengan jawaban tertulis, jumlah kalimat minimal, timer berjalan sampai habis, jawaban tidak tersimpan di browser.
 - Akun: masuk, gagal masuk, penggabungan progres, offline, sesi berakhir, keluar, hapus akun, dan data akun lain tidak tercampur. Supabase diganti tiruan.
+- Tanpa akun: progres hilang saat tab ditutup, dan ikut ke akun kalau pengguna masuk.
 - Kebijakan privasi: bisa dibuka tanpa onboarding, dan ada di halaman masuk.
 - Learning path: melihat level lain, mengganti level, alamat yang salah.
 - Alur: onboarding lengkap, level wajib dipilih, tidak bisa melompati langkah, Settings, hapus progres dengan konfirmasi.

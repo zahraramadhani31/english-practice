@@ -19,7 +19,7 @@ import { LANGUAGES } from '../../components/common/LanguageSwitch.jsx';
 export default function SettingsPage() {
   const { data, updateSettings, deleteProgress } = useAppData();
   const { language, t, pick } = useI18n();
-  const { isMember } = useAccount();
+  const { isMember, isUnsaved } = useAccount();
   const { settings, records, favorites } = data;
   const [name, setName] = useState(settings.name);
   const { message, showMessage } = useToast();
@@ -32,7 +32,7 @@ export default function SettingsPage() {
   // "Saved" hanya muncul kalau penyimpanan benar-benar berhasil.
   function save(changes) {
     const saved = updateSettings(changes);
-    if (saved) showMessage(translate(changes.language ?? language, 'settings.saved'));
+    if (saved) showMessage(translate(changes.language ?? language, isUnsaved ? 'settings.changed' : 'settings.saved'));
   }
 
   function saveName() {
@@ -53,7 +53,7 @@ export default function SettingsPage() {
     <div className="page page--narrow">
       <header>
         <h1 tabIndex={-1} className="page-title">{t('settings.title')}</h1>
-        <p className="muted">{t('settings.lead')}</p>
+        <p className="muted">{t(isUnsaved ? 'settings.lead.guest' : 'settings.lead')}</p>
       </header>
 
       <div className="card settings">
@@ -125,13 +125,13 @@ export default function SettingsPage() {
         <h2 className="section-title">{t('settings.data')}</h2>
         <div className="card data-card">
           <ul>
-            <li>{t(isMember ? 'settings.data.account' : 'settings.data.local')}</li>
+            <li>{t(isMember ? 'settings.data.account' : isUnsaved ? 'settings.data.guest' : 'settings.data.local')}</li>
             <li>{t('settings.data.mic')}</li>
-            <li>{t(isMember ? 'settings.data.accountClear' : 'settings.data.clear')}</li>
+            {!isUnsaved && <li>{t(isMember ? 'settings.data.accountClear' : 'settings.data.clear')}</li>}
           </ul>
           <p><Link to="/privacy" className="inline-link small">{t('privacy.title')}</Link></p>
           <div className="data-card__delete">
-            <p className="small muted">{isEmpty ? t('settings.data.none') : t('settings.data.count', { count: records.length })}</p>
+            <p className="small muted">{isEmpty ? t('settings.data.none') : t(isUnsaved ? 'settings.data.guestCount' : 'settings.data.count', { count: records.length })}</p>
             <button type="button" className="button button--danger-line" disabled={isEmpty} onClick={() => setIsAsking(true)}>
               {t('settings.delete')}
             </button>

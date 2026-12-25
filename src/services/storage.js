@@ -1,5 +1,8 @@
-// Satu-satunya file aplikasi yang menyentuh LocalStorage. (Pustaka Supabase menyimpan sesi masuknya sendiri.)
+// Satu-satunya file aplikasi yang menyentuh penyimpanan browser. (Pustaka Supabase menyimpan sesi masuknya sendiri.)
+// Dengan akun: LocalStorage, tetap ada setelah browser ditutup.
+// Tanpa akun: SessionStorage, hilang saat tab ditutup. Isinya bertahan saat halaman dimuat ulang atau pindah ke Google untuk masuk.
 import levels from '../data/levels.json';
+import { isCloudEnabled } from './cloud.js';
 import { GOALS, SKILLS, STEP_COUNT, NAME_MAX } from '../data/constants.js';
 
 export const STORAGE_KEY = 'english-practice';
@@ -71,6 +74,16 @@ export function sanitizeData(raw) {
   };
 }
 
+// Data tamu yang masih berlaku di tab ini, atau null.
+function readGuestData() {
+  try {
+    const text = window.sessionStorage.getItem(STORAGE_KEY);
+    return text === null ? null : sanitizeData(JSON.parse(text));
+  } catch {
+    return null;
+  }
+}
+
 // status: 'ok' | 'new' | 'unreadable' (data rusak) | 'blocked' (browser menolak penyimpanan)
 export function loadData() {
   let text;
@@ -79,9 +92,11 @@ export function loadData() {
   } catch {
     return { data: createDefaultData(), status: 'blocked' };
   }
-  if (text === null) return { data: createDefaultData(), status: 'new' };
+  const guest = isCloudEnabled ? readGuestData() : null;
+  if (text === null) return { data: guest ?? createDefaultData(), status: guest ? 'ok' : 'new' };
   try {
-    return { data: sanitizeData(JSON.parse(text)), status: 'ok' };
+    const saved = sanitizeData(JSON.parse(text));
+    return { data: saved.owner === null && guest ? guest : saved, status: 'ok' };
   } catch {
     // Simpan salinan data rusak sebelum tertimpa, supaya masih bisa diselamatkan.
     try {
@@ -95,8 +110,12 @@ export function loadData() {
 
 // Mengembalikan true kalau berhasil, false kalau penyimpanan penuh atau diblokir.
 export function saveData(data) {
+  // Kalau login belum diatur, tidak ada akun yang bisa dipakai, jadi data tamu tetap disimpan seperti biasa.
+  const isGuest = isCloudEnabled && data.owner === null;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const [target, other] = isGuest ? [window.sessionStorage, window.localStorage] : [window.localStorage, window.sessionStorage];
+    target.setItem(STORAGE_KEY, JSON.stringify(data));
+    other.removeItem(STORAGE_KEY);
     return true;
   } catch {
     return false;

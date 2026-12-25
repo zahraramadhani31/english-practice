@@ -53,7 +53,9 @@ export function AppDataProvider({ children }) {
   useEffect(() => {
     const onStorage = (event) => {
       if (event.key !== STORAGE_KEY && event.key !== null) return;
-      const fresh = loadData().data;
+      let fresh = loadData().data;
+      // Keluar dari tab lain: data akunnya hilang, tetapi bahasa tampilan tidak perlu ikut berubah.
+      if (latest.current.owner && !fresh.owner) fresh = { ...fresh, settings: { ...fresh.settings, language: latest.current.settings.language } };
       latest.current = fresh;
       setData(fresh);
     };

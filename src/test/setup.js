@@ -10,5 +10,8 @@ HTMLDialogElement.prototype.close ??= function close() {
   this.open = false;
 };
 
-beforeEach(() => window.localStorage.clear());
+beforeEach(() => {
+  window.localStorage.clear();
+  window.sessionStorage.clear();
+});
 afterEach(cleanup);

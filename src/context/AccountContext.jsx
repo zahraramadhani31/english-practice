@@ -141,6 +141,7 @@ export function AccountProvider({ children }) {
     return {
       isEnabled: cloud.isCloudEnabled,
       isMember: cloud.isCloudEnabled && Boolean(owner), // data di browser ini milik sebuah akun
+      isUnsaved: cloud.isCloudEnabled && !owner, // tanpa akun: progres hilang saat tab ditutup
       user: user?.id === owner ? user : null,
       sync,
       isExpired: Boolean(owner) && isExpired,

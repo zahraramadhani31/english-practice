@@ -225,6 +225,10 @@
 }
 
 /* Akun */
+.save-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 24px; border-radius: var(--radius-card); background: var(--primary-soft); }
+.save-note > div { flex: 1 1 260px; }
+.save-note__title { font-size: 17px; line-height: 26px; }
+.sidebar__link { display: flex; align-items: center; min-height: 44px; color: var(--primary); font-size: 15px; font-weight: 600; }
 .account-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 .account-row__email { overflow-wrap: anywhere; }
 .account-error { margin-top: 16px; }

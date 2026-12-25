@@ -8,7 +8,7 @@ Aplikasi web untuk latihan bahasa Inggris A1 sampai C1: Vocabulary, Grammar, Lis
 |---|---|
 | Welcome dan onboarding | Selesai |
 | Pilihan bahasa (English dan Indonesia) | Selesai |
-| Penyimpanan data di browser | Selesai |
+| Penyimpanan progres | Selesai: tersimpan kalau masuk, tanpa akun hilang saat tab ditutup |
 | Profile & settings | Selesai |
 | Learning path | Selesai |
 | Modul Vocabulary, 12 kata di setiap level A1 sampai C1 | Selesai, isi belum diperiksa guru |

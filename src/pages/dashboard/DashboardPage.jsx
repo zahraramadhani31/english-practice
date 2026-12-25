@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 import { STEP_COUNT } from '../../data/constants.js';
 import { getLevelUnits, isUnitReady } from '../../data/units.js';
+import { useAccount } from '../../context/AccountContext.jsx';
 import { useAppData } from '../../context/AppDataContext.jsx';
 import { useI18n } from '../../hooks/useI18n.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
@@ -14,6 +15,7 @@ import NextStepCard from './NextStepCard.jsx';
 
 export default function DashboardPage() {
   const { data } = useAppData();
+  const { isUnsaved } = useAccount();
   const { t, pick } = useI18n();
   const { name, level, goal } = data.settings;
   const { records } = data;
@@ -34,6 +36,16 @@ export default function DashboardPage() {
           {t('dashboard.level', { level })} <span className="button__hint">{t('dashboard.change')}</span>
         </Link>
       </header>
+
+      {isUnsaved && !isNew && (
+        <section className="save-note" aria-labelledby="save-note">
+          <div>
+            <h2 id="save-note" className="save-note__title">{t('dashboard.unsaved')}</h2>
+            <p className="small">{t('dashboard.unsaved.help', { count: records.length })}</p>
+          </div>
+          <Link to="/sign-in" className="button button--secondary">{t('account.signIn')}</Link>
+        </section>
+      )}
 
       <div className="hero-row">
         <NextStepCard unit={getCurrentUnit(records, levelUnits.filter(isUnitReady))} level={level} records={records} />

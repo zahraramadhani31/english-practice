@@ -1,6 +1,6 @@
 # Arsitektur
 
-Aplikasi berjalan di browser dan bisa dipakai tanpa akun. Kalau pengguna masuk dengan Google, progresnya juga disimpan di Supabase.
+Aplikasi berjalan di browser dan bisa dicoba tanpa akun, tetapi progres hanya disimpan kalau pengguna masuk dengan Google.
 
 ```text
  Halaman (src/pages)
@@ -13,7 +13,7 @@ Aplikasi berjalan di browser dan bisa dipakai tanpa akun. Kalau pengguna masuk d
  storage.js (src/services)     -- memeriksa, membaca, menyimpan
    |
    v
- LocalStorage browser
+ LocalStorage (dengan akun) atau SessionStorage (tanpa akun)
 ```
 
 ## Isi folder `src`
@@ -35,7 +35,7 @@ Aplikasi berjalan di browser dan bisa dipakai tanpa akun. Kalau pengguna masuk d
 
 ## Data yang disimpan
 
-Kunci LocalStorage: `english-practice`.
+Kunci: `english-practice`. Dengan akun, datanya ada di LocalStorage dan Supabase. Tanpa akun, datanya ada di SessionStorage: bertahan saat halaman dimuat ulang atau saat pergi ke Google untuk masuk, dan hilang saat tab ditutup. Kalau login belum diatur di `.env.local`, data tamu tetap memakai LocalStorage.
 
 ```json
 {

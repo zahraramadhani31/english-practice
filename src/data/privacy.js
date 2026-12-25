@@ -8,7 +8,7 @@ export const privacySections = [
   {
     title: { en: 'Without an account', id: 'Tanpa akun' },
     items: [
-      { en: 'Your name, level, goal, finished steps, quiz results and favorite words stay in your browser. We can’t see them.', id: 'Nama, level, target, langkah selesai, hasil kuis, dan kata favoritmu hanya ada di browsermu. Kami tidak bisa melihatnya.' },
+      { en: 'Your name, level, goal, finished steps, quiz results and favorite words stay in the open tab and are gone when you close it. We can’t see them.', id: 'Nama, level, target, langkah selesai, hasil kuis, dan kata favoritmu hanya ada di tab yang sedang terbuka, dan hilang saat tabnya ditutup. Kami tidak bisa melihatnya.' },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const privacySections = [
     title: { en: 'Deleting your data', id: 'Menghapus datamu' },
     items: [
       { en: 'We keep your account data until you delete it. To do that, open Profile & settings and choose “Delete my account”.', id: 'Data akunmu disimpan sampai kamu menghapusnya. Caranya, buka Profil & pengaturan, lalu pilih “Hapus akun saya”.' },
-      { en: 'Without an account, choose “Delete my progress” on the same page, or clear this site’s data in your browser.', id: 'Kalau tanpa akun, pilih “Hapus progres saya” di halaman yang sama, atau bersihkan data situs ini di browsermu.' },
+      { en: 'Without an account, just close the tab.', id: 'Kalau tanpa akun, cukup tutup tabnya.' },
     ],
   },
 ];
