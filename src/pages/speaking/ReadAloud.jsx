@@ -4,7 +4,7 @@ import { useI18n } from '../../hooks/useI18n.js';
 import { useDictation } from '../../hooks/useDictation.js';
 import { canDictate } from '../../services/dictation.js';
 import { compareReading, stripPunctuation } from '../../utils/reading.js';
-import DictationProblem from '../../components/learning/DictationProblem.jsx';
+import { DictationButton, DictationStatus } from '../../components/learning/DictationButton.jsx';
 import Icon from '../../components/common/Icon.jsx';
 
 // say(teks) membacakan, stopSound() menghentikan suara, isPlaying = contoh lengkap sedang diputar.
@@ -12,7 +12,8 @@ export default function ReadAloud({ sentences, say, stopSound, isPlaying }) {
   const { t, language } = useI18n();
   const [index, setIndex] = useState(0);
   const [transcript, setTranscript] = useState(null);
-  const { isListening, problem, toggle, cancel } = useDictation(setTranscript);
+  const dictation = useDictation(setTranscript);
+  const { isListening, toggle, cancel } = dictation;
   const resultRef = useRef(null);
 
   // Suara dari speaker tidak boleh ikut terdengar mikrofon.
@@ -43,10 +44,6 @@ export default function ReadAloud({ sentences, say, stopSound, isPlaying }) {
     setIndex((index + 1) % sentences.length);
   }
 
-  let label = 'reading.start';
-  if (isListening) label = 'dictation.listening';
-  else if (transcript !== null) label = 'speaking.tryAgain';
-
   return (
     <section className="card reading" aria-labelledby="reading-title">
       <div>
@@ -59,11 +56,15 @@ export default function ReadAloud({ sentences, say, stopSound, isPlaying }) {
         {translation[language] && <p className="small muted">{translation[language]}</p>}
       </div>
       <div className="actions">
-        <button type="button" className="button button--primary" onClick={read}><Icon name="speaking" /> {t(label)}</button>
+        <DictationButton
+          dictation={{ ...dictation, toggle: read }}
+          label={t(transcript === null ? 'reading.start' : 'speaking.tryAgain')}
+          className="button--primary"
+        />
         <button type="button" className="button button--secondary" aria-label={t('audio.listenTo', { text })} onClick={() => listen(text)}><Icon name="sound" /> {t('audio.listen')}</button>
         <button type="button" className="button button--quiet" onClick={goNext}>{t('reading.next')}</button>
       </div>
-      <DictationProblem problem={problem} unavailableKey="reading.unavailable" />
+      <DictationStatus dictation={dictation} unavailableKey="reading.unavailable" />
       <div role="status" ref={resultRef} className="reading__status">
         {transcript !== null && <ReadingResult sentence={text} transcript={transcript} onListen={listen} />}
       </div>

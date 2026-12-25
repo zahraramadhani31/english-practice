@@ -8,7 +8,8 @@ const PROBLEMS = { 'not-allowed': 'denied', 'audio-capture': 'missing', 'no-spee
 
 // Satu kali jalan untuk satu ucapan, berhenti sendiri saat pengguna diam. Cara ini paling stabil di HP.
 // Tepat satu dari onText atau onProblem dipanggil, kecuali kalau dibatalkan.
-export function startDictation({ onText, onProblem }) {
+// onReady dipanggil saat mikrofon mulai mendengar, onSpeech saat ada suara orang bicara.
+export function startDictation({ onReady, onSpeech, onText, onProblem }) {
   const recognition = new (getRecognition())();
   recognition.lang = 'en-US';
   let isDone = false;
@@ -17,6 +18,8 @@ export function startDictation({ onText, onProblem }) {
     isDone = true;
     callback(value);
   };
+  recognition.onstart = () => !isDone && onReady();
+  recognition.onspeechstart = () => !isDone && onSpeech();
   recognition.onresult = (event) => {
     const text = event.results[0][0].transcript.trim();
     if (text) finish(onText, text);

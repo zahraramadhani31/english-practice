@@ -206,9 +206,24 @@
 .checklist input:focus-visible { outline: none; }
 .checklist__text { display: flex; flex-direction: column; }
 .speak__note { display: flex; align-items: center; gap: 8px; }
-.speak__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: pulse 1.4s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { .speak__dot { animation: none; } }
+.speak__note--on { padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--error-strong); font-weight: 600; }
+.speak__time--count { min-width: 1ch; animation: count-in 0.3s ease-out; }
+.rec-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--error); }
+.speak__note--on .rec-dot, .listening--on .rec-dot { animation: pulse 1.2s ease-in-out infinite; }
+.mic-level { display: flex; align-items: center; gap: 10px; }
+.mic-level svg { flex: none; }
+.mic-level__track { flex: 1; overflow: hidden; height: 8px; border-radius: 4px; background: rgb(255 255 255 / 25%); }
+.mic-level__track span { display: block; height: 100%; border-radius: 4px; background: #fff; transform: scaleX(0); transform-origin: left; }
+.button--recording { border-color: var(--error); background: var(--error); color: #fff; }
+.button--recording:hover { background: var(--error-strong); }
+.listening-status { scroll-margin-bottom: 96px; }
+.listening-status:empty { display: none; }
+.listening { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--radius-control); background: var(--background); color: var(--text-muted); font-weight: 600; }
+.listening:not(.listening--on) .rec-dot { background: var(--control-border); }
+.listening--on { background: var(--error-soft); color: var(--error-strong); }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@keyframes count-in { from { opacity: 0; transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .rec-dot, .speak__time--count { animation: none !important; } }
 .speak__problem { padding: 12px 16px; border-radius: var(--radius-control); background: #fff; color: var(--error-strong, #8f1d17); font-size: 15px; line-height: 23px; }
 .recording { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; }
 .dictation { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }

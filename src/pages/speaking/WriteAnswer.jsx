@@ -3,8 +3,7 @@ import { useI18n } from '../../hooks/useI18n.js';
 import { useDictation } from '../../hooks/useDictation.js';
 import { canDictate } from '../../services/dictation.js';
 import { addSentence, countSentences } from '../../utils/speaking.js';
-import DictationProblem from '../../components/learning/DictationProblem.jsx';
-import Icon from '../../components/common/Icon.jsx';
+import { DictationButton, DictationStatus } from '../../components/learning/DictationButton.jsx';
 
 const MAX_LENGTH = 3000;
 
@@ -38,14 +37,12 @@ export default function WriteAnswer({ text, minSentences, onTextChange, onFinish
 
 function Dictation({ onText }) {
   const { t } = useI18n();
-  const { isListening, problem, toggle } = useDictation(onText);
+  const dictation = useDictation(onText);
   return (
     <div className="dictation">
       <p className="small muted">{t('dictation.help')}</p>
-      <button type="button" className="button button--secondary" onClick={toggle}>
-        <Icon name="speaking" /> {t(isListening ? 'dictation.listening' : 'dictation.start')}
-      </button>
-      <DictationProblem problem={problem} unavailableKey="dictation.unavailable" />
+      <DictationButton dictation={dictation} label={t('dictation.start')} className="button--secondary" />
+      <DictationStatus dictation={dictation} unavailableKey="dictation.unavailable" />
     </div>
   );
 }

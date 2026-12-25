@@ -5,6 +5,7 @@ import { useRecorder } from '../../hooks/useRecorder.js';
 import { useTimer } from '../../hooks/useTimer.js';
 import { canRecord } from '../../services/microphone.js';
 import { formatTime } from '../../utils/speaking.js';
+import MicLevel from '../../components/learning/MicLevel.jsx';
 import RecordingPlayer from '../../components/learning/RecordingPlayer.jsx';
 
 export default function SpeakTimer({ limit, recording, onRecordingChange, onFinish }) {
@@ -19,7 +20,7 @@ export default function SpeakTimer({ limit, recording, onRecordingChange, onFini
     const length = Math.min(limit, Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)));
     onRecordingChange(blob && { url: URL.createObjectURL(blob), seconds: length });
   });
-  const { status, problem, stop: stopRecorder } = recorder;
+  const { status, count, level, problem, stop: stopRecorder } = recorder;
 
   useEffect(() => {
     if (phase === 'stopped') stopRecorder(); // tombol ditekan atau waktunya habis
@@ -47,14 +48,13 @@ export default function SpeakTimer({ limit, recording, onRecordingChange, onFini
   }
 
   const left = limit - seconds;
-  const isAsking = status === 'asking';
+  const isPreparing = status === 'asking' || status === 'countdown';
   const isDone = phase === 'stopped';
   let note = `speaking.timer.${isDone && left === 0 ? 'over' : phase}`;
-  if (isAsking) note = 'recording.asking';
-  else if (status === 'recording') note = 'recording.running';
+  if (status !== 'idle') note = `recording.${status}`;
 
   // Satu tombol yang berganti tugas, supaya fokus keyboard tidak hilang saat tahapnya berubah.
-  const main = {
+  const main = isPreparing ? { label: 'recording.cancel', action: recorder.cancel } : {
     ready: isSupported ? { label: 'recording.start', action: record } : { label: 'speaking.start', action: speakOnly },
     running: { label: 'speaking.stop', action: stop },
     stopped: { label: 'speaking.toCheck', action: onFinish },
@@ -63,19 +63,22 @@ export default function SpeakTimer({ limit, recording, onRecordingChange, onFini
   return (
     <>
       <div className="speak__clock">
-        <p role="timer" className="speak__time">{formatTime(isDone ? seconds : left)}</p>
-        <p role="status" className="speak__note">
-          {status === 'recording' && <span className="speak__dot" aria-hidden="true" />}
+        {status === 'countdown'
+          ? <p key={count} className="speak__time speak__time--count" aria-hidden="true">{count}</p>
+          : <p role="timer" className="speak__time">{formatTime(isDone ? seconds : left)}</p>}
+        <p role="status" className={status === 'recording' ? 'speak__note speak__note--on' : 'speak__note'}>
+          {status === 'recording' && <span className="rec-dot" aria-hidden="true" />}
           {t(note)}
         </p>
       </div>
+      {level && <MicLevel level={level} />}
       <div className="speak__bar" aria-hidden="true"><span style={{ width: `${(left / limit) * 100}%` }} /></div>
       {problem && <p role="alert" className="speak__problem">{t(`microphone.${problem}`)}</p>}
       <div className="actions">
-        <button ref={mainRef} type="button" className="button button--inverse" aria-disabled={isAsking} onClick={isAsking ? undefined : main.action}>{t(main.label)}</button>
-        {isDone && recording && <RecordingPlayer recording={recording} className="button--ghost" />}
-        {isDone && <button type="button" className="button button--ghost" onClick={tryAgain}>{t('speaking.tryAgain')}</button>}
-        {phase === 'ready' && isSupported && <button type="button" className="button button--ghost" onClick={speakOnly}>{t('recording.skip')}</button>}
+        <button ref={mainRef} type="button" className="button button--inverse" onClick={main.action}>{t(main.label)}</button>
+        {isDone && !isPreparing && recording && <RecordingPlayer recording={recording} className="button--ghost" />}
+        {isDone && !isPreparing && <button type="button" className="button button--ghost" onClick={tryAgain}>{t('speaking.tryAgain')}</button>}
+        {phase === 'ready' && isSupported && !isPreparing && <button type="button" className="button button--ghost" onClick={speakOnly}>{t('recording.skip')}</button>}
       </div>
     </>
   );

@@ -11,6 +11,12 @@ import { compareReading } from '../utils/reading.js';
 import { speaking } from '../data/speaking/index.js';
 import { addSentence, countSentences } from '../utils/speaking.js';
 
+vi.mock('../utils/wait.js', () => ({ wait: vi.fn(async () => {}) })); // hitung mundur dilewati
+vi.mock('../services/cue.js', () => ({ prepareCue: vi.fn(), playCue: vi.fn(), measureLevel: () => null }));
+const { wait } = await import('../utils/wait.js');
+const { playCue } = await import('../services/cue.js');
+const cues = () => playCue.mock.calls.map(([name]) => name);
+
 const track = { stop: vi.fn() };
 let getUserMedia;
 let recorder;
@@ -34,6 +40,8 @@ const click = (name) => userEvent.click(screen.getByRole('button', { name }));
 
 beforeEach(() => {
   track.stop.mockClear();
+  playCue.mockClear();
+  wait.mockImplementation(async () => {});
   getUserMedia = vi.fn(async () => ({ getTracks: () => [track] }));
   Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
   window.MediaRecorder = FakeRecorder;
@@ -55,14 +63,17 @@ describe('Rekam jawaban', () => {
     const { unmount } = openStep3();
     expect(getUserMedia).not.toHaveBeenCalled(); // tidak meminta mikrofon sebelum tombolnya ditekan
     await click('Record my answer');
-    screen.getByText(/^Recording\./);
+    await screen.findByText('Recording. Speak now.');
+    expect(cues()).toEqual(['start']);
     await click('I’m finished');
     await userEvent.click(await screen.findByRole('button', { name: /Play recording/ }));
     expect(track.stop).toHaveBeenCalled(); // mikrofon dimatikan
-    await click(/Stop/);
+    await click(/^Stop/);
     screen.getByRole('button', { name: /Play recording/ });
 
     await click('Try again');
+    await screen.findByText('Recording. Speak now.');
+    expect(cues()).toEqual(['start', 'stop', 'start']);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:1');
     await click('I’m finished');
     await screen.findByRole('button', { name: /Play recording/ });
@@ -95,6 +106,7 @@ describe('Rekam jawaban', () => {
   it('mikrofon mati saat pengguna keluar, termasuk kalau izinnya baru diberikan setelah itu', async () => {
     const first = openStep3();
     await click('Record my answer');
+    await screen.findByText('Recording. Speak now.');
     first.unmount();
     expect(recorder.state).toBe('inactive');
     expect(track.stop).toHaveBeenCalled();
@@ -111,9 +123,28 @@ describe('Rekam jawaban', () => {
     expect(URL.createObjectURL).not.toHaveBeenCalled();
   });
 
+  it('ada hitung mundur sebelum merekam, dan bisa dibatalkan', async () => {
+    let next;
+    wait.mockImplementation(() => new Promise((resolve) => { next = resolve; }));
+    recorder = null;
+    openStep3();
+    await click('Record my answer');
+    await screen.findByText(/Get ready/);
+    expect(document.querySelector('.speak__time--count').textContent).toBe('3');
+    await act(async () => next());
+    expect(document.querySelector('.speak__time--count').textContent).toBe('2');
+    await click('Cancel');
+    await act(async () => next());
+    expect(track.stop).toHaveBeenCalled();
+    expect(recorder).toBeNull();
+    expect(cues()).toEqual([]);
+    screen.getByRole('button', { name: 'Record my answer' });
+  });
+
   it('kalau mikrofon dicabut, timer ikut berhenti', async () => {
     openStep3();
     await click('Record my answer');
+    await screen.findByText('Recording. Speak now.');
     recorder.stop();
     await screen.findByRole('button', { name: /Play recording/ });
     screen.getByText('The time you used');
@@ -133,10 +164,16 @@ describe('Dikte', () => {
     await userEvent.type(screen.getByRole('textbox'), 'I eat rice.');
     for (const text of ['i get up at six', 'then I go to campus']) {
       await click('Say a sentence');
-      screen.getByRole('button', { name: /Listening/ });
+      screen.getByText('Turning on the microphone…');
+      act(() => recognition.onstart());
+      screen.getByText('Speak now');
+      act(() => recognition.onspeechstart());
+      screen.getByText(/We can hear you/);
+      screen.getByRole('button', { name: 'I’m done speaking' });
       hear(text);
     }
     expect(screen.getByRole('textbox').value).toBe('I eat rice. I get up at six. Then I go to campus.');
+    expect(cues()).toEqual(['start', 'stop', 'start', 'stop']);
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByRole('button', { name: 'Check my answer' }).disabled).toBe(false);
   });

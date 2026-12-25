@@ -2,7 +2,7 @@
 
 Tanggal: 25 Desember 2026.
 
-## Tes otomatis (`npm test`): 97 lolos
+## Tes otomatis (`npm test`): 98 lolos
 
 - Penyimpanan: data baru, simpan dan baca ulang, nilai tidak valid, data rusak, penyimpanan diblokir.
 - Progres: langkah berulang, aktivitas hari ini, sapaan menurut jam.
@@ -14,6 +14,7 @@ Tanggal: 25 Desember 2026.
 - Modul Listening: setiap soal detail punya baris jawaban di audio, alur sampai transkrip, putar dan berhenti, suara gagal, memilih membaca. Suaranya tiruan.
 - Modul Speaking: alur dengan jawaban tertulis, jumlah kalimat minimal, timer berjalan sampai habis, jawaban tidak tersimpan di browser.
 - Mikrofon: merekam, memutar, mengulang, izin ditolak, mikrofon dicabut, dan mikrofon mati saat halaman ditinggalkan. Mikrofonnya tiruan.
+- Penanda mikrofon: hitung mundur, membatalkannya, dan urutan bunyi mulai dan selesai.
 - Dikte: menyusun kalimat, tidak ada suara, diblokir, dan layanan mati. Pengenal suaranya tiruan.
 - Cek kata terdengar: angka, bentuk singkat, kata terlewat, kata tambahan, nama orang, dan semua kalimat contoh di setiap level.
 - Akun: masuk, gagal masuk, penggabungan progres, offline, sesi berakhir, keluar, hapus akun, dan data akun lain tidak tercampur. Supabase diganti tiruan.

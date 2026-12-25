@@ -104,6 +104,7 @@ Nilai diambil dari langkah 3, bukan 4, karena transkrip menunjukkan semua jawaba
 Jawaban tertulis dan rekaman dibawa dari langkah 3 ke 4 oleh `SpeakingStepPage.jsx`. Keduanya hanya ada di memori, jadi hilang saat halaman dimuat ulang atau saat pengguna keluar dari unit.
 
 - **Rekaman** (`services/microphone.js`, `hooks/useRecorder.js`): izin baru diminta setelah tombol rekam ditekan. Mikrofon dimatikan saat selesai, saat waktu habis, dan saat halaman ditinggalkan.
+- **Penanda mikrofon** (`services/cue.js`): bunyi naik saat mulai, bunyi turun saat selesai, ditambah tanda merah di layar. Rekaman didahului hitung mundur 3 detik, dan garis yang bergerak menunjukkan suara asli dari mikrofon.
 - **Dikte** (`services/dictation.js`): satu kali tekan untuk satu kalimat. Suaranya bisa dikirim browser ke layanannya sendiri, jadi penjelasannya ditulis di atas tombol. Tombolnya tidak muncul kalau browser tidak mendukung.
 - **Cek kata terdengar** (`utils/reading.js`): teks dari browser dibandingkan dengan kalimat contoh sesuai urutan kata. Bentuk singkat dan angka disamakan dulu, misalnya "7:30" dan "seven thirty". Nama orang tidak dihitung. Hasilnya tidak disimpan dan bukan skor pelafalan.
 - Rekam dan dikte sengaja dipisah, karena sebagian HP tidak bisa menjalankan keduanya bersamaan.
